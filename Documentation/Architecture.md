@@ -82,3 +82,25 @@ Where computation is used, state semantics and numerical assumptions; record par
 ## Architecture evolution
 
 Material changes require an Architecture Decision Record under `Documentation/Decisions/`.
+
+
+## Specialist libraries and upstream reuse
+
+BioLib is a compositional layer over Mathlib and selected specialist Lean libraries, not a replacement for them. The default is to reuse an upstream definition directly when its semantics fit. BioLib may add adapters, aliases, bridge theorems or domain-specific extensions, but must not introduce structurally duplicate types solely to obtain a local namespace.
+
+The current integration posture is:
+
+- Mathlib remains the mandatory mathematical foundation.
+- Physlib is the first specialist dependency candidate because its current Lean/Mathlib 4.37.1 pin matches BioLib; adoption remains gated on a minimal clean build and module-level review.
+- CRNT-Lean is the preferred existing formalisation for finite chemical reaction networks and their kinetics, but its current 4.34.0 pin must be reconciled with BioLib before direct dependency.
+- GRN-Lean is the specialist reference for LOICA-compatible Hill-kinetic gene-regulatory circuits; its 4.31.0 toolchain and pinned CRNT-Lean dependency must be migrated and verified before adoption.
+- The genetic-code work is currently a paper-level reference pending verification of its exact source repository and licence.
+- The deprecated SciLean repository is not a dependency candidate; successor projects require separate review.
+
+The detailed declaration, semantic, licence and compatibility assessments are maintained in [Integration Strategy](Integration-Strategy.md).
+
+### Dependency admission gates
+
+A specialist dependency is admitted only when a concrete BioLib module uses it, its licence is compatible, its Lean/Mathlib graph is compatible, its required imports build from a clean checkout, its relevant declarations and theorem hypotheses have been inspected, and the exact revisions are pinned in the Lake manifest.
+
+Do not resolve incompatible toolchains by silently copying upstream code or maintaining duplicate local definitions. Prefer an upstream migration or a thin, documented bridge. Keep specialist imports out of the public BioLib root unless they are stable and intentionally part of the public API.
