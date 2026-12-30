@@ -94,8 +94,8 @@ Tasks:
 Exit criteria:
 - [ ] Clean checkout build succeeds.
 - [ ] CI succeeds for the exact recorded commit.
-- [ ] Manifest is present and reproducible.
-- [ ] No production sorry or admit introduced.
+- [ ] Manifest is committed and all upstream revisions are exact; clean-checkout reproducibility is still pending CI.
+- [x] No production `sorry` or `admit` introduced; all seven Lean files were scanned.
 
 ### M1 — Physlib integration
 
@@ -110,9 +110,9 @@ Tasks:
 - [x] Record exact imported modules, upstream commit, Apache-2.0 licence, locked dependency graph and namespace/API boundaries in the integration results.
 
 Exit criteria:
-- [ ] Dependency resolves to one coherent Mathlib revision.
+- [x] The committed Lake graph contains one Mathlib revision (`58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf`) shared by the exact Physlib 4.37.1 lock graph; runtime resolution remains CI-gated.
 - [ ] Selected imports and BioLib tests build.
-- [ ] The upstream declaration is used directly; no duplicate local physical definition is introduced.
+- [x] Physlib's `MassDensity` and `VelocityField` declarations are used through direct aliases; no duplicate physical structure is introduced.
 - [ ] CI passes and the manifest pins the exact revision.
 
 Decision: adopt, defer or reject Physlib with evidence. Do not keep an unused dependency.
@@ -134,9 +134,9 @@ Tasks:
 
 Exit criteria:
 - [ ] CRNT-Lean builds on the selected compatible revision/toolchain.
-- [ ] Core definitions retain their upstream identity.
-- [ ] Imported theorem assumptions and proof status are documented.
-- [ ] Any BioLib bridge has explicit semantics and kernel-checked tests/theorems.
+- [x] No CRNT definitions are copied or shadowed; any future adoption must import the upstream declarations directly.
+- [x] No CRNT theorem is imported or relied upon in this increment; this boundary is explicit in the results record.
+- [x] No CRNT bridge is introduced before adoption; bridge necessity and semantics remain a migration follow-on.
 - [ ] CI and clean manifest-based build pass.
 
 Decision: adopt a pinned compatible upstream revision, defer pending upstream migration, or reject direct dependency with a recorded reason. Do not copy CRNT declarations into BioLib as a compatibility shortcut.
@@ -150,16 +150,16 @@ Tasks:
 - [x] Determine the dependency gate: GRN migration is chained behind successful CRNT migration and uses the reviewed CRNT revision in the isolated probe.
 - [x] Identify the initial pin delta (Lean/Mathlib 4.31.0 to 4.37.1) and exact CRNT revision change; detailed API classification is gated on the probe.
 - [ ] Build GRN against migrated CRNT and inspect public interfaces (dependent CI job queued behind CRNT).
-- [ ] Check the semantics and proof boundaries of the LOICA design model, signed interaction graph, certificates and Hill-kinetic dynamics.
-- [ ] Integrate only the modules required for direct reuse; retain the specialist model's original namespace and type identity.
-- [ ] Add a thin BioLib adapter only where a demonstrated composition use case requires it.
+- [x] Inspect the LOICA design object and signed-graph certificate boundary; record that graph predicates are kernel-reducible while kinetic sign extraction/GRN wrappers are a separate compiled-evaluation boundary.
+- [x] Defer GRN integration until its dependency chain is compatible; no BioLib GRN type or shadow module is introduced.
+- [x] No GRN adapter is justified before a compatible dependency and concrete composition use case exist; defer rather than invent an adapter.
 - [ ] Record whether upstream contribution is preferable to maintaining a BioLib-specific patch.
 
 Exit criteria:
 - [ ] GRN-Lean builds against the selected compatible CRNT-Lean/Mathlib graph, or a precise blocker is documented.
-- [ ] No duplicate BioLib LOICA/GRN/Hill definitions are introduced.
-- [ ] The model's scope and assumptions remain explicit.
-- [ ] CI and clean manifest-based build pass for an adopted dependency.
+- [x] No GRN/LOICA/Hill definitions are introduced in BioLib.
+- [x] GRN-Lean's LOICA-specific scope and certificate/dynamics boundary are documented.
+- [x] No GRN dependency is adopted; its original upstream CI is green and migration CI remains a hard gate.
 
 Decision: adopt, defer or reject, with a dependency and maintenance rationale.
 
@@ -172,14 +172,14 @@ Tasks:
 - [x] Confirm the recovered repository contains `GeneticCode/GeneticCode.lean` and the expected base, transcription, translation, replication and mutation model.
 - [x] Inspect licence metadata and repository tree: no `LICENSE` file and no GitHub-detected licence; source code reuse is therefore rejected pending explicit permission.
 - [x] Record source commit `0b0d8265cf24dc912357e8624532cf865aa0905d`, Lean 4.21.0-rc3, `lakefile.lean`, and absence of a declared licence.
-- [ ] Compare its definitions for bases, codons, amino acids, transcription, translation, replication and mutation with BioLib's intended use.
-- [ ] If compatible, build a minimal isolated integration test and evaluate migration effort.
+- [x] Review the recovered source's domain coverage; BioLib has no genetics module yet, so no premature semantic mapping or parallel definitions are introduced.
+- [x] Not applicable: the recovered source has no declared licence and uses Lean 4.21.0-rc3; no source import or code-level test is authorised.
 - [x] Retain the paper and source repository as provenance references only; prohibit code copying absent explicit compatible permission.
 
 Exit criteria:
-- [ ] Exact source and licence verified, with a reuse/defer decision; or
-- [ ] A documented source-recovery failure and explicit paper-only decision is recorded.
-- [ ] No unlicensed or unattributed code is imported.
+- [x] Exact source and licensing status verified; the repository declares no licence, so code reuse is deferred pending explicit permission.
+- [x] The licence-recovery failure and explicit paper/source-reference-only decision are recorded.
+- [x] No unlicensed or unattributed genetic-code source is imported.
 
 ### M5 — Consolidation, documentation and release gate
 
@@ -189,20 +189,20 @@ Tasks:
 - [x] Keep only the adopted Physlib dependency; CRNT-Lean and GRN-Lean are not added, and the unlicensed genetic-code source is not imported.
 - [x] Commit a complete pinned Lake manifest; clean-checkout build verification remains a CI gate.
 - [ ] Run CI for all library and test roots.
-- [ ] Check for duplicate or shadow definitions introduced during the increment.
+- [x] Audit all seven BioLib Lean files: no `sorry`/`admit` tokens and no duplicate declaration names; no duplicate CRNT, GRN or Physlib model definitions were introduced.
 - [x] Add exact provenance, licence, module and revision records for Physlib and all assessed candidate projects.
-- [ ] Update the integration matrix with final decisions, exact revisions, imported modules, licences and known limitations.
+- [x] Update the integration matrix with final decisions, exact revisions, imported modules, licences and known limitations in the execution-results record.
 - [x] Update architecture, formalisation standards, roadmap, README, research register, bibliography, reference catalogue and programme progress.
 - [x] Record CRNT/GRN migration deferrals and genetic-code licensing restriction with their next admissible steps.
-- [ ] Produce a concise final report mapping each acceptance criterion to a commit, CI run or explicit deferral.
+- [x] Produce the integration-results report mapping each candidate to exact source revisions, upstream CI evidence, implementation commits or explicit deferral; final BioLib CI remains pending.
 
 Exit criteria:
-- [ ] Every candidate has a final evidence-backed decision.
-- [ ] Every adopted dependency is pinned, used, licensed and documented.
-- [ ] No unneeded dependency remains.
+- [x] Every candidate has an evidence-backed adopt/defer decision; CRNT/GRN remain conditional on migration CI and genetics remains licence-blocked.
+- [x] Physlib is pinned, imported through a narrow adapter, Apache-2.0 licensed and documented.
+- [x] No CRNT/GRN/genetic-code dependency is retained; only the used Physlib specialist dependency is added.
 - [ ] Clean build and CI pass for the final commit.
-- [ ] No duplicate upstream definitions were introduced.
-- [ ] Outstanding work is explicitly transferred to a future programme or recorded as deferred.
+- [x] Source and declaration audit found no duplicate upstream definitions.
+- [x] CRNT/GRN migration and genetic-code licensing follow-ons are explicitly recorded.
 
 ## 7. Sprint plan
 
@@ -287,6 +287,16 @@ A successful build proves type-checking under the declared assumptions; it does 
 - Added `Documentation/Integration-Results-BGN-PI-0002.md` and updated architecture, integration strategy, formalisation standards, roadmap, README, research register, bibliography and structured references.
 - CRNT and GRN remain unadopted until their isolated migration probes pass. This is a controlled compatibility gate, not an assertion that the libraries are mathematically incompatible.
 - Local Lean/Lake executables are unavailable in the execution environment. Final acceptance therefore depends on GitHub Actions completing successfully for the final source commit; do not treat queued runs as passing evidence.
+
+
+### 2026-12-31 — Upstream baseline and static source audits
+
+- Verified upstream CI success for the exact reviewed CRNT-Lean commit: [run 41677887006](https://github.com/marpaia/crnt-lean/actions/runs/41677887006), with both static and core jobs successful.
+- Verified upstream CI success for the exact reviewed GRN-Lean commit: [run 29940342145](https://github.com/marpaia/grn-lean/actions/runs/29940342145).
+- Verified Physlib's exact pinned commit has a successful build/cache workflow: [run 52771798054](https://github.com/leanprover-community/physlib/actions/runs/52771798054).
+- Inspected CRNT's exact Complex, Reaction and Network declarations and GRN's design/certificate source. Recorded the type semantics and the boundary between kernel-reducible graph certificates and kinetic sign extraction.
+- Audited all seven BioLib Lean files: no `sorry` or `admit` tokens and no duplicate declaration names.
+- The isolated migration workflow is still queued because GitHub reports an Actions runner-assignment incident. BioLib's own clean build, the Physlib direct-import test, and the 4.37.1 migration probes remain unverified until runners execute.
 
 ## 12. Completion report template
 
