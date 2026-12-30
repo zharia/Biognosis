@@ -36,7 +36,7 @@
     "status": "active_repository_snapshot",
     "url": "https://github.com/marpaia/crnt-lean",
     "doi": null,
-    "notes": "MIT-licensed specialist formalisation. Current master declares Lean/Mathlib 4.34.0. Core reusable declarations include CRNT.Complex, Reaction and Network; direct dependency deferred pending compatibility migration and build verification."
+    "notes": "MIT-licensed specialist formalisation. Reviewed commit 7386777488a41efd92e6abc2bccf889fb611660e declares Lean/Mathlib 4.34.0. Core reusable declarations include CRNT.Complex, Reaction and Network; direct dependency deferred pending the 4.37.1 migration probe."
   },
   {
     "id": "REF-GRN-LEAN",
@@ -49,7 +49,7 @@
     "status": "active_repository_snapshot",
     "url": "https://github.com/marpaia/grn-lean",
     "doi": null,
-    "notes": "MIT-licensed LOICA-oriented gene-regulatory circuit and Hill-kinetic formalisation. Current master declares Lean/Mathlib 4.31.0 and pins an older CRNT-Lean commit; specialist reuse preferred, direct dependency deferred pending migration."
+    "notes": "MIT-licensed LOICA-oriented gene-regulatory circuit and Hill-kinetic formalisation. Reviewed commit 070ba8da6a09bdc4b0550396c61611668768bc0b declares Lean/Mathlib 4.31.0 and pins older CRNT-Lean commit 99137993e729c8add247388718a22a0e0f393dab; dependency migration is gated on CRNT."
   },
   {
     "id": "REF-GENETIC-CODE-LEAN",
@@ -63,7 +63,7 @@
     "status": "preprint",
     "url": "https://arxiv.org/abs/2610.36343",
     "doi": "10.48550/arXiv.2610.36343",
-    "notes": "2026 preprint formalising nucleic-acid bases, amino acids, transcription, translation, replication and mutation. Paper reports Lean 4.17.0-rc1; exact source repository and code licence remain unverified."
+    "notes": "2026 preprint formalising nucleic-acid bases, amino acids, transcription, translation, replication and mutation. The associated ATOMSLab/LeanGenetics source repository is identified, but has no declared licence; no code reuse is authorised without explicit compatible permission. Repository uses Lean 4.21.0-rc3."
   },
   {
     "id": "REF-PHYSLIB",
@@ -76,7 +76,7 @@
     "status": "maintained",
     "url": "https://github.com/leanprover-community/physlib",
     "doi": null,
-    "notes": "Apache-2.0 curated physics formalisation. Current Lean/Mathlib 4.37.1 pin matches BioLib; first specialist dependency candidate, gated on a minimal clean import/build experiment."
+    "notes": "Apache-2.0 curated physics formalisation. BioLib adopts exact commit cd4d4e0bf5056da7e13cb1b739535c4a08d4cb39 at Lean/Mathlib 4.37.1 and imports only Physlib.FluidDynamics.Basic through BioLib.Integration.Physlib."
   },
   {
     "id": "REF-SCILEAN",
@@ -103,5 +103,18 @@
     "url": "https://leanprover-community.github.io/blog/posts/modernizing-the-mathlib-cache-infrastructure/",
     "doi": null,
     "notes": "Guidance on current Mathlib cache infrastructure and dependency version considerations."
+  },
+  {
+    "id": "REF-LEAN-GENETICS-SOURCE",
+    "title": "LeanGenetics source repository",
+    "authors": [
+      "ATOMSLab"
+    ],
+    "year": 2026,
+    "type": "software",
+    "status": "no_declared_license",
+    "url": "https://github.com/ATOMSLab/LeanGenetics",
+    "doi": null,
+    "notes": "Source repository for the Jones and Josephson genetic-code formalisation; reviewed commit 0b0d8265cf24dc912357e8624532cf865aa0905d. No LICENSE file or GitHub-detected licence is present. Source is not reused pending explicit compatible permission."
   }
 ]
