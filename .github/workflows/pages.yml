@@ -27,7 +27,6 @@ jobs:
           python - <<'PY'
           from html.parser import HTMLParser
           from pathlib import Path
-          import re
           root = Path("site")
           required = [
               "index.html", "pillars.html", "biolib.html",
@@ -57,7 +56,7 @@ jobs:
                   if not (page.parent / target).resolve().is_file():
                       errors.append(f"{page}: missing local target {target}")
           if errors:
-              raise SystemExit("\\n".join(errors))
+              raise SystemExit("\n".join(errors))
           print(f"Validated {len(list(root.glob('*.html')))} HTML pages and local links.")
           PY
       - name: Upload Pages artifact
@@ -69,7 +68,7 @@ jobs:
     name: Deploy to GitHub Pages
     environment:
       name: github-pages
-      url: \${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     needs: build
     permissions:
