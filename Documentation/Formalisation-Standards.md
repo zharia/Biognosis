@@ -47,3 +47,21 @@ Add construction examples, boundary and degenerate cases, counterexample tests, 
 For material results, connect formal declarations to mathematical sources, scientific claims, assumptions and scope, tests and review status.
 
 A formalisation is ready for stable public use when semantics are clear, assumptions explicit, proof obligations discharged, tests adequate, documentation current and scientific correspondence reviewed to the level appropriate for the claim.
+
+
+## Upstream reuse and attribution
+
+Before defining a mathematical object or proving a theorem, inspect Mathlib and relevant specialist Lean libraries. Reuse an upstream declaration directly when its semantics and assumptions match the intended model. Do not create a competing local type merely to obtain a preferred namespace.
+
+When integration is appropriate:
+
+- import the upstream declaration and preserve its type identity;
+- use aliases only as discoverability aids, not as replacement definitions;
+- add bridge theorems for explicit equivalences, embeddings, projections or interpretations;
+- extend upstream structures only when new fields represent genuine additional semantics;
+- document upstream version, commit, licence, imported module, assumptions and proof status;
+- inspect theorem hypotheses, axioms, proof holes and semantic scope before relying on a result.
+
+If upstream semantics differ, retain the upstream model and define a clearly distinguished BioLib model only when required. Explain the difference and prove a correspondence where possible. If code cannot be imported, a separately implemented result must be described as an independent formalisation, not as reuse.
+
+Dependency compatibility is a hard gate. Do not add incompatible Mathlib revisions or resolve version conflicts by copying declarations without an explicit, reviewed decision. See [Integration Strategy](Integration-Strategy.md).
