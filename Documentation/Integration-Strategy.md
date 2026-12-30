@@ -36,14 +36,14 @@ A successful build is not sufficient for adoption. Each imported result must be 
 | Candidate | Mathematical / domain coverage | Toolchain snapshot | Licence | Decision |
 |---|---|---|---|---|
 | Mathlib4 | General mathematics and core Lean ecosystem | BioLib and current Mathlib pin: Lean/Mathlib 4.37.1 | Apache-2.0 | **Depend**; primary mathematical foundation |
-| Physlib | Mathematical physics, including electromagnetism, waves, fluid dynamics, mechanics, thermodynamics, tensors and variational calculus | Lean/Mathlib 4.37.1 | Apache-2.0 | **Adopt as first specialist dependency candidate**; perform import/build smoke tests |
-| CRNT-Lean | Chemical reaction networks, stoichiometry, kinetics, equilibria, persistence, stochastic systems, network composition and supporting dynamical mathematics | Current repository declares Lean/Mathlib 4.34.0 | MIT | **High-priority reuse; defer direct dependency** pending compatibility migration and integration build |
-| GRN-Lean | LOICA-oriented gene-regulatory circuits, Hill kinetics, signed interaction graphs, structural certificates and associated dynamics | Lean/Mathlib 4.31.0; pins a specific older CRNT-Lean commit | MIT | **Reuse specialist API; defer direct dependency** until its CRNT dependency and toolchain are compatible |
+| Physlib | Mathematical physics, including electromagnetism, waves, fluid dynamics, mechanics, thermodynamics, tensors and variational calculus | Lean/Mathlib 4.37.1; reviewed commit cd4d4e0bf5056da7e13cb1b739535c4a08d4cb39 | Apache-2.0 | **Adopt as first specialist dependency candidate**; perform import/build smoke tests |
+| CRNT-Lean | Chemical reaction networks, stoichiometry, kinetics, equilibria, persistence, stochastic systems, network composition and supporting dynamical mathematics | Lean/Mathlib 4.34.0; reviewed commit 7386777488a41efd92e6abc2bccf889fb611660e | MIT | **High-priority reuse; defer direct dependency** pending compatibility migration and integration build |
+| GRN-Lean | LOICA-oriented gene-regulatory circuits, Hill kinetics, signed interaction graphs, structural certificates and associated dynamics | Lean/Mathlib 4.31.0; reviewed commit 070ba8da6a09bdc4b0550396c61611668768bc0b; pins a specific older CRNT-Lean commit | MIT | **Reuse specialist API; defer direct dependency** until its CRNT dependency and toolchain are compatible |
 | Genetic-code formalisation | Nucleic-acid bases, amino acids, transcription, translation, replication, mutation and properties of the standard genetic code | Paper reports Lean 4.17.0-rc1 and Mathlib4 | Preprint; code licence/repository not yet verified | **Cite and investigate source availability**; no package dependency decision |
 | SciLean (legacy repository) | Proof-of-concept scientific computing, symbolic transformations, differentiation and numerical algorithms | Reservoir reports an old Lean 4.28.0-rc1 snapshot failing to build | Apache-2.0 | **Do not depend on legacy repository**; it is explicitly deprecated |
 | NumLean / NumLeanAD / successor SciLean | Successor projects named by the deprecated SciLean repository for arrays, AD, rounding-error bounds and numerical algorithms | Requires a separate current audit | To be verified per repository | **Future review only**; do not infer compatibility from the legacy project |
 
-Toolchain values are repository declarations or ecosystem build records observed during this review. They are not claims that every module has been independently rebuilt by BioLib.
+Reviewed upstream snapshots: CRNT-Lean 7386777488a41efd92e6abc2bccf889fb611660e (2026-11-03); GRN-Lean 070ba8da6a09bdc4b0550396c61611668768bc0b (2026-07-22); Physlib cd4d4e0bf5056da7e13cb1b739535c4a08d4cb39 (2026-12-30). Toolchain values are repository declarations or ecosystem build records observed during this review. They are not claims that every module has been independently rebuilt by BioLib.
 
 ## 4. Specialist project assessments
 
@@ -168,6 +168,15 @@ Finite species, mass-action kinetics, Hill kinetics, Euclidean spatial geometry,
 ### 5.5 Keep proofs and evidence distinct
 
 Upstream theorem reuse transfers a formal result under its stated assumptions. It does not validate empirical parameters, biological interpretation or a proposed model's fit to nature. Preserve references, assumptions and model correspondence in BioLib documentation.
+
+
+### 5.6 Relationship to BioLib's initial transition-system scaffold
+
+BioLib's initial StateSpace and DynamicalSystem abstractions are relational: a state carrier with admissibility and a transition relation from which reachability is generated inductively. CRNT-Lean's reusable dynamics layer includes continuous-time ODE solution curves and Mathlib's continuous Flow/semiflow structure, with explicit existence, uniqueness and regularity assumptions.
+
+These are related but not interchangeable mathematical objects. The BioLib transition relation can represent discrete, abstract or event-driven steps; an ODE flow represents parameterised continuous evolution. Do not replace either with the other, and do not create a second continuous-flow theory if CRNT-Lean's abstractions suffice. A future bridge may construct a transition relation from a flow (for example, evolution over a chosen time interval), or interpret discrete transitions as a separate dynamical model, but must state the sampling/time semantics and prove the required correspondence.
+
+This distinction is important for CX and other computational substrates, where discrete update rules, continuous fields, stochastic jumps and hybrid evolution may coexist.
 
 ## 6. Dependency and version policy
 
