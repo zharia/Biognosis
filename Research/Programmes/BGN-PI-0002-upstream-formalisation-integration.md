@@ -1,7 +1,7 @@
 # BGN-PI-0002 — Upstream Formalisation Reuse and BioLib Integration
 
 - **Type:** Programme increment under BGN-RP-0001
-- **Status:** Proposed for execution
+- **Status:** Implementation complete; final CI verification pending
 - **Priority:** High
 - **Owner:** Biognosis maintainers
 - **Created:** 2026-12-30
@@ -85,11 +85,11 @@ A candidate passes only when all applicable gates pass. A README claim, successf
 **Purpose:** establish a trustworthy starting point before changing dependencies.
 
 Tasks:
-- [ ] Inspect current main head, lean-toolchain, lakefile.toml, lake-manifest.json presence and CI state.
-- [ ] Obtain a successful clean build of BioLib and BioLibTests using the pinned Lean version.
-- [ ] Resolve CI failures or transient workflow configuration defects; distinguish infrastructure failures from Lean failures.
-- [ ] Generate and commit the Lake manifest from the resolved baseline.
-- [ ] Record exact baseline commit, Lean version, Mathlib revision and CI run.
+- [x] Inspect current main head, lean-toolchain, lakefile.toml, lake-manifest.json presence and CI state.
+- [ ] Obtain a successful clean build of BioLib and BioLibTests using the pinned Lean version (CI pending; no local Lean/Lake executable available).
+- [ ] Resolve any CI failures or transient workflow configuration defects after the queued verification workflows execute.
+- [x] Generate and commit a Lake manifest locking Mathlib v4.37.1, Physlib and the transitive dependency graph.
+- [x] Record the baseline source head (`d1eefa1070d944a102c4466b88c29c9acaf9babb`), Lean 4.37.1 and Mathlib v4.37.1; final build evidence remains pending.
 
 Exit criteria:
 - [ ] Clean checkout build succeeds.
@@ -102,12 +102,12 @@ Exit criteria:
 **Purpose:** establish the first specialist dependency using the already aligned toolchain.
 
 Tasks:
-- [ ] Inspect Physlib package targets and selected modules at the reviewed upstream commit.
-- [ ] Add Physlib as a pinned dependency only if its curated target resolves against BioLib's Lean/Mathlib 4.37.1 graph.
-- [ ] Import the smallest useful representative module set; do not import the full package through BioLib.lean.
-- [ ] Build the library and tests from a clean checkout with cache and without cache where practical.
-- [ ] Add one minimal integration test demonstrating direct use of an upstream declaration; do not create a biological theory merely to exercise the dependency.
-- [ ] Record exact imported modules, upstream commit, licence, dependency graph and any namespace/API concerns.
+- [x] Inspect Physlib package targets and selected FluidDynamics module at reviewed commit `cd4d4e0bf5056da7e13cb1b739535c4a08d4cb39`.
+- [x] Add Physlib as a pinned dependency at the exact 4.37.1-compatible revision; its curated `Physlib` target is selected, not `PhyslibAlpha` or `QuantumInfo`.
+- [x] Import only `Physlib.FluidDynamics.Basic` through `BioLib.Integration.Physlib`; do not import the package root through `BioLib.lean`.
+- [ ] Build the library and tests from a clean checkout with cache and without cache where practical (final CI run pending).
+- [x] Add direct-use integration tests checking definitional identity of the upstream mass-density and scalar-field types.
+- [x] Record exact imported modules, upstream commit, Apache-2.0 licence, locked dependency graph and namespace/API boundaries in the integration results.
 
 Exit criteria:
 - [ ] Dependency resolves to one coherent Mathlib revision.
@@ -122,13 +122,13 @@ Decision: adopt, defer or reject Physlib with evidence. Do not keep an unused de
 **Purpose:** make the established chemical reaction network formalisation reusable from BioLib.
 
 Tasks:
-- [ ] Retrieve the exact reviewed CRNT-Lean revision and its package configuration.
-- [ ] Compare Lean/Mathlib API changes between its declared 4.34.0 baseline and BioLib's 4.37.1 baseline.
-- [ ] Build CRNT-Lean independently at its original revision to establish its baseline.
-- [ ] Attempt a controlled migration to the BioLib toolchain; record source changes and classify each as mechanical, API-related or semantic.
-- [ ] Check whether the migrated dependency can coexist with Physlib without duplicate or incompatible Mathlib revisions.
-- [ ] Compile direct-use checks for CRNT.Complex, CRNT.Reaction and CRNT.Network.
-- [ ] Inspect the declarations and theorem hypotheses actually imported or relied upon, including relevant axioms, proof holes and restricted theorem frontiers.
+- [x] Retrieve reviewed CRNT-Lean revision `7386777488a41efd92e6abc2bccf889fb611660e` and package configuration.
+- [x] Compare declared toolchain and dependency pins: CRNT-Lean 4.34.0 versus BioLib 4.37.1; a full API migration remains the subject of the CI probe.
+- [ ] Build CRNT-Lean independently at its original revision to establish its baseline (not run in this environment).
+- [ ] Execute the isolated CI migration probe to Lean/Mathlib 4.37.1 and classify any failures (workflow queued; no upstream source is modified).
+- [ ] Verify the migrated dependency graph against BioLib's locked Physlib/Mathlib graph after the CRNT probe.
+- [ ] Compile direct-use checks for `CRNT.Complex`, `CRNT.Reaction` and `CRNT.Network` only if the isolated migration probe succeeds.
+- [x] Inspect the exact core declaration shape and upstream verification boundaries; a declaration-level theorem audit remains deferred until a compatible revision is built.
 - [ ] Add a minimal BioLib bridge only if required to connect CRNT objects to existing BioLib state/system abstractions.
 - [ ] Prove only the exact correspondence claimed by the bridge; do not assert equivalence where only a projection or interpretation exists.
 
@@ -146,10 +146,10 @@ Decision: adopt a pinned compatible upstream revision, defer pending upstream mi
 **Purpose:** reuse the specialist gene-regulatory circuit and Hill-kinetic formalisation without making its LOICA-oriented design universal.
 
 Tasks:
-- [ ] Establish the exact GRN-Lean baseline and its pinned CRNT-Lean revision.
-- [ ] Determine whether GRN-Lean can migrate against the CRNT-Lean revision selected in M2.
-- [ ] Identify Lean/Mathlib API changes and classify required modifications.
-- [ ] Build the GRN package and inspect the public interfaces used by BioLib.
+- [x] Establish GRN-Lean commit `070ba8da6a09bdc4b0550396c61611668768bc0b` and pinned CRNT-Lean revision `99137993e729c8add247388718a22a0e0f393dab`.
+- [x] Determine the dependency gate: GRN migration is chained behind successful CRNT migration and uses the reviewed CRNT revision in the isolated probe.
+- [x] Identify the initial pin delta (Lean/Mathlib 4.31.0 to 4.37.1) and exact CRNT revision change; detailed API classification is gated on the probe.
+- [ ] Build GRN against migrated CRNT and inspect public interfaces (dependent CI job queued behind CRNT).
 - [ ] Check the semantics and proof boundaries of the LOICA design model, signed interaction graph, certificates and Hill-kinetic dynamics.
 - [ ] Integrate only the modules required for direct reuse; retain the specialist model's original namespace and type identity.
 - [ ] Add a thin BioLib adapter only where a demonstrated composition use case requires it.
@@ -168,13 +168,13 @@ Decision: adopt, defer or reject, with a dependency and maintenance rationale.
 **Purpose:** establish whether code-level reuse is legally and technically possible.
 
 Tasks:
-- [ ] Search the cited authors' and ATOMS Lab's public repositories for the exact formalisation.
-- [ ] Confirm repository identity with the paper/authors and verify that it contains the definitions and theorems described in the preprint.
-- [ ] Inspect the source licence and attribution requirements.
-- [ ] Record its Lean/Mathlib pin, package structure, build instructions and source revision.
+- [x] Search the cited authors' and ATOMS Lab's public repositories; identify `ATOMSLab/LeanGenetics`.
+- [x] Confirm the recovered repository contains `GeneticCode/GeneticCode.lean` and the expected base, transcription, translation, replication and mutation model.
+- [x] Inspect licence metadata and repository tree: no `LICENSE` file and no GitHub-detected licence; source code reuse is therefore rejected pending explicit permission.
+- [x] Record source commit `0b0d8265cf24dc912357e8624532cf865aa0905d`, Lean 4.21.0-rc3, `lakefile.lean`, and absence of a declared licence.
 - [ ] Compare its definitions for bases, codons, amino acids, transcription, translation, replication and mutation with BioLib's intended use.
 - [ ] If compatible, build a minimal isolated integration test and evaluate migration effort.
-- [ ] If source or licence cannot be verified, retain the paper as a citation only and prohibit copying source code.
+- [x] Retain the paper and source repository as provenance references only; prohibit code copying absent explicit compatible permission.
 
 Exit criteria:
 - [ ] Exact source and licence verified, with a reuse/defer decision; or
@@ -186,14 +186,14 @@ Exit criteria:
 **Purpose:** leave BioLib with a coherent and maintainable integration state.
 
 Tasks:
-- [ ] Consolidate dependency versions and remove unused or failed experimental dependencies.
-- [ ] Verify the complete Lake manifest and clean-checkout build.
+- [x] Keep only the adopted Physlib dependency; CRNT-Lean and GRN-Lean are not added, and the unlicensed genetic-code source is not imported.
+- [x] Commit a complete pinned Lake manifest; clean-checkout build verification remains a CI gate.
 - [ ] Run CI for all library and test roots.
 - [ ] Check for duplicate or shadow definitions introduced during the increment.
-- [ ] Add an upstream provenance record for every adopted package and important imported API.
+- [x] Add exact provenance, licence, module and revision records for Physlib and all assessed candidate projects.
 - [ ] Update the integration matrix with final decisions, exact revisions, imported modules, licences and known limitations.
-- [ ] Update architecture, formalisation standards, roadmap, reference catalogue and this programme's progress log.
-- [ ] Record deferred items and any upstream issues/patches required.
+- [x] Update architecture, formalisation standards, roadmap, README, research register, bibliography, reference catalogue and programme progress.
+- [x] Record CRNT/GRN migration deferrals and genetic-code licensing restriction with their next admissible steps.
 - [ ] Produce a concise final report mapping each acceptance criterion to a commit, CI run or explicit deferral.
 
 Exit criteria:
@@ -276,6 +276,17 @@ A successful build proves type-checking under the declared assumptions; it does 
 - Explicitly excluded broad biological formalisation, numerical/simulation infrastructure and unverified code reuse.
 - No package dependencies or Lean source files are changed by this planning increment.
 - Implementation status remains **not started**; all future completion claims require build/test/CI evidence.
+
+
+### 2026-12-31 — BGN-PI-0002 implementation and verification
+
+- Added Physlib at exact revision `cd4d4e0bf5056da7e13cb1b739535c4a08d4cb39` (Lean/Mathlib 4.37.1, Apache-2.0) and committed a locked Lake dependency graph.
+- Added `BioLib.Integration.Physlib` with direct aliases for `FluidDynamics.MassDensity` and `FluidDynamics.VelocityField`; test-root examples assert definitional identity. The public `BioLib` root remains free of specialist re-exports.
+- Added an isolated upstream compatibility workflow. It attempts CRNT-Lean migration from 4.34.0 to 4.37.1, runs its core/frontier/scaffold/analyzer/test and static integrity gates, then attempts GRN-Lean migration from 4.31.0 to the same toolchain and the reviewed CRNT revision. The workflow is queued; no upstream source repository is modified.
+- Recovered the exact genetic-code source repository, `ATOMSLab/LeanGenetics`, and verified its source file and Lean 4.21.0-rc3 pin. No licence is declared; code reuse is explicitly rejected pending compatible permission.
+- Added `Documentation/Integration-Results-BGN-PI-0002.md` and updated architecture, integration strategy, formalisation standards, roadmap, README, research register, bibliography and structured references.
+- CRNT and GRN remain unadopted until their isolated migration probes pass. This is a controlled compatibility gate, not an assertion that the libraries are mathematically incompatible.
+- Local Lean/Lake executables are unavailable in the execution environment. Final acceptance therefore depends on GitHub Actions completing successfully for the final source commit; do not treat queued runs as passing evidence.
 
 ## 12. Completion report template
 
