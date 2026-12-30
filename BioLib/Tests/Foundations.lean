@@ -1,4 +1,5 @@
 import BioLib
+import BioLib.Integration.Physlib
 
 /-!
 # Foundational smoke tests
@@ -20,5 +21,14 @@ example (S : DynamicalSystem) (P : S.states.State → Prop)
     (hInv : S.IsInvariant P) {x y : S.states.State}
     (hReach : S.Reachable x y) (hx : P x) : P y :=
   S.invariant_of_reachable P hInv hReach hx
+
+example (d : ℕ) :
+    BioLib.Integration.Physlib.MassDensity d =
+      FluidDynamics.MassDensity d := rfl
+
+example (d : ℕ) (ρ : BioLib.Integration.Physlib.MassDensity d)
+    (t : ℝ) (x : Space.Space d) :
+    ρ t x = FluidDynamics.ScalarField d ρ t x := by
+  rfl
 
 end BioLib.Tests
