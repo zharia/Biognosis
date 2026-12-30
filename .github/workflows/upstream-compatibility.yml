@@ -23,6 +23,7 @@ jobs:
         run: |
           printf '%s\n' 'leanprover/lean4:v4.37.1' > lean-toolchain
           sed -i 's/rev = "v4.34.0"/rev = "v4.37.1"/' lakefile.toml
+          sed -i 's/MATHLIB_REV = "v4.34.0"/MATHLIB_REV = "v4.37.1"/' scripts/gen_lakefile.py
           grep -nE 'rev = "v4\.(34|37)\.1"' lakefile.toml
 
       - name: Build CRNT core, frontier, scaffold and analyzer
