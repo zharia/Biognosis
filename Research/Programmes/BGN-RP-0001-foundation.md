@@ -158,3 +158,12 @@ Lean kernel build for all public and test roots; no `sorry` or `admit` in produc
 - Registered the increment in the research programme index and linked it from the roadmap and parent programme.
 - The increment defines six milestones (baseline, Physlib, CRNT-Lean, GRN-Lean, genetic-code source recovery, consolidation) and eight outcome-based sprints.
 - No dependencies or Lean source files were changed in this planning step. Implementation remains not started pending execution of S0.
+
+
+### 2026-12-31 — BGN-PI-0002 implementation
+
+- Executed the upstream-reuse increment: Physlib is pinned and integrated through a narrow adapter; its upstream type identity is covered by test examples.
+- Added an isolated CI migration probe for CRNT-Lean 4.34.0 → 4.37.1 and, dependent on that result, GRN-Lean 4.31.0 → 4.37.1.
+- Recovered the ATOMSLab/LeanGenetics source repository; no licence is declared, so code reuse is deferred pending explicit permission.
+- Updated the integration strategy, architecture, standards, roadmap, reference catalogue and programme evidence. See [BGN-PI-0002 execution results](../../Documentation/Integration-Results-BGN-PI-0002.md).
+- Final acceptance remains contingent on green CI for the final commit; queued runs are not counted as verification.
