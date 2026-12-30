@@ -2,6 +2,9 @@
 
 **The mathematical foundations of living systems.**
 
+> **Project website:** [Biognosis — A mathematics of living systems](https://zharia.github.io/Biognosis/)
+
+
 Biognosis is an open scientific and formalisation project to develop rigorous mathematical foundations for biological systems, expressed in machine-checkable form and grounded in scientific evidence.
 
 The repository is the home of the wider research programme. Its principal software artefact is **BioLib**, a Lean 4 library built on Mathlib. The distinction is deliberate:
