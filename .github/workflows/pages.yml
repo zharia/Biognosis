@@ -1,0 +1,81 @@
+name: Publish static site
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Validate and package site
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Validate site structure and local links
+        run: |
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          import re
+          root = Path("site")
+          required = [
+              "index.html", "pillars.html", "biolib.html",
+              "science.html", "research.html", "contribute.html",
+              "assets/site.css", "assets/site.js", "assets/favicon.svg",
+          ]
+          missing = [p for p in required if not (root / p).is_file()]
+          if missing:
+              raise SystemExit(f"Missing site files: {missing}")
+          class Links(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.links = []
+              def handle_starttag(self, tag, attrs):
+                  values = dict(attrs)
+                  for key in ("href", "src"):
+                      value = values.get(key, "")
+                      if value and not value.startswith(("https://", "http://", "mailto:", "#", "data:")):
+                          self.links.append(value.split("#", 1)[0].split("?", 1)[0])
+          errors = []
+          for page in root.glob("*.html"):
+              parser = Links()
+              parser.feed(page.read_text(encoding="utf-8"))
+              for target in parser.links:
+                  if not target:
+                      continue
+                  if not (page.parent / target).resolve().is_file():
+                      errors.append(f"{page}: missing local target {target}")
+          if errors:
+              raise SystemExit("\\n".join(errors))
+          print(f"Validated {len(list(root.glob('*.html')))} HTML pages and local links.")
+          PY
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    name: Deploy to GitHub Pages
+    environment:
+      name: github-pages
+      url: \${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
