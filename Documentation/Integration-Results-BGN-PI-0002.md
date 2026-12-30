@@ -86,6 +86,8 @@ The source contains the expected nucleotide, amino-acid, transcription, translat
 - The test root imports `BioLib.Integration.Physlib` and checks type identity.
 - No CRNT or GRN source has been copied or shadowed.
 - No genetic-code source has been copied.
+- Static source audit of all seven BioLib Lean files found no `sorry` or `admit` tokens and no duplicate declaration names.
+- Upstream baseline CI is green for the exact reviewed CRNT-Lean commit ([run 41677887006](https://github.com/marpaia/crnt-lean/actions/runs/41677887006)) and GRN-Lean commit ([run 29940342145](https://github.com/marpaia/grn-lean/actions/runs/29940342145)); Physlib's pinned revision has a successful build/cache workflow ([run 52771798054](https://github.com/leanprover-community/physlib/actions/runs/52771798054)). These upstream runs do not replace BioLib's own integration CI.
 - No local Lean/Lake executable was available in the execution environment; therefore a local clean build could not be performed.
 - CI is the authoritative remaining check for the final commit. Do not report the increment as fully green until that workflow has completed successfully.
 
