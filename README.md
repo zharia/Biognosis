@@ -102,7 +102,7 @@ The first command retrieves precompiled Mathlib artifacts where available. The s
 import BioLib
 ```
 
-Specialist imports will be available as modules mature, e.g. `BioLib.Chemistry.ReactionNetworks` (planned, not yet implemented).
+The first specialist integration is available through `import BioLib.Integration.Physlib`, which preserves selected Physlib field-type identity. Other specialist imports remain gated by compatibility and licence review.
 
 ## Scientific method and evidence
 
@@ -112,7 +112,7 @@ Read [the evidence policy](Documentation/Scientific-Method.md) and [formalisatio
 
 ## Research ecosystem
 
-The initial ecosystem review identifies work in chemical reaction network theory, gene-regulatory networks, genetic-code formalisation, Mathlib and scientific computing. It is a starting survey, not an exhaustive review. See [the ecosystem landscape](Documentation/Ecosystem-Landscape.md), the [upstream integration strategy](Documentation/Integration-Strategy.md) and [reference catalogue](Science/References/README.md).
+The initial ecosystem review identifies work in chemical reaction network theory, gene-regulatory networks, genetic-code formalisation, Mathlib and scientific computing. It is a starting survey, not an exhaustive review. See [the ecosystem landscape](Documentation/Ecosystem-Landscape.md), the [upstream integration strategy](Documentation/Integration-Strategy.md), the [BGN-PI-0002 integration results](Documentation/Integration-Results-BGN-PI-0002.md) and [reference catalogue](Science/References/README.md).
 
 ## Relationship to Computational Xenobiology
 
