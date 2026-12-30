@@ -1,0 +1,47 @@
+# Biognosis Roadmap
+
+The roadmap sequences the project from reliable foundations to a scientifically useful, composable formal library. Milestones are gated by evidence and acceptance criteria, not calendar optimism.
+
+## M0 — Repository and engineering foundation
+
+**Status:** In progress
+
+Deliverables: repository identity and documentation; pinned Lean/Mathlib; Lake package and public imports; initial systems abstractions; CI build and metadata validation; contribution, security, citation and licence metadata.
+
+Acceptance: clean checkout builds; CI builds library and test roots; metadata validation passes; scope and epistemic standards are documented.
+
+## M1 — Scientific knowledge infrastructure
+
+Deliverables: stable reference catalogue; atomic claim register and evidence statuses; concept register and glossary; source-to-claim provenance; reproducibility template; correction and dispute review process.
+
+Acceptance: stable IDs; metadata integrity checks; independent evidence/formalisation statuses; pilot claim with source and limitation records.
+
+## M2 — Ecosystem integration and architecture review
+
+Deliverables: detailed reviews of CRNT-Lean, GRN-Lean and genetic-code formalisation; Mathlib and scientific-computing dependency assessment; mathematical coverage and duplication analysis; explicit integration decisions.
+
+Acceptance: each candidate has scope, licence, toolchain, proof-status and API assessment; no external dependency without a recorded decision; BioLib boundaries reviewed against existing work.
+
+## M3 — General mathematical foundations
+
+Candidate subjects: state spaces and admissibility; systems, boundaries and environments; transitions, reachability and invariants; interactions, coupling and composition; observables and measurement; continuous, discrete and stochastic dynamics; uncertainty and parameter spaces.
+
+Acceptance: definitions have explicit semantics; foundations are composable and tested; no biological interpretation is smuggled into substrate-neutral abstractions; public APIs reviewed before stable domain modules depend on them.
+
+## M4 — Initial biological domains
+
+Initial candidates: chemical species and reaction networks; molecular information and sequence transformations; gene regulation; energy and thermodynamic constraints; persistence, viability and adaptation.
+
+Selection follows M2/M3 findings. Existing work should be reused or integrated where scientifically and technically appropriate.
+
+Acceptance: bounded programme per domain; source-backed specification; theorem statements accurately reflect assumptions; examples and tests cover edge cases; scientific review recorded.
+
+## M5 — Integrated research and release
+
+Deliverables: cross-domain examples; documentation and generated API reference; reproducibility and release process; publication-quality descriptions; external review and archival citation.
+
+Acceptance: release scope explicit; public claims match implemented and reviewed functionality; dependency and axiom audits available; versioned release rebuilds from a clean environment.
+
+## Scope control
+
+This roadmap is not permission for uncontrolled expansion. New work must satisfy an existing milestone or be proposed as a separately justified programme. Do not add a domain merely because it is interesting; first establish the question, dependency and acceptance criteria.

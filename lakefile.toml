@@ -1,0 +1,14 @@
+name = "biolib"
+version = "0.1.0"
+defaultTargets = ["BioLib", "BioLibTests"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "BioLib"
+
+[[lean_lib]]
+name = "BioLibTests"

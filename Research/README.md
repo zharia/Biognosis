@@ -1,0 +1,23 @@
+# Research Programmes
+
+Research programmes define questions, boundaries, hypotheses, literature, formalisation work, validation and completion criteria.
+
+## Programme register
+
+| ID | Programme | Status |
+|---|---|---|
+| [BGN-RP-0001](Programmes/BGN-RP-0001-foundation.md) | Biognosis foundation and ecosystem integration | In progress |
+
+## Lifecycle
+
+`proposed → approved → active → review → completed`
+
+A programme may be suspended, superseded or cancelled with a recorded rationale. Completion means its stated acceptance criteria have been met, not that every related scientific question is solved.
+
+## Required contents
+
+Question and rationale; scope and exclusions; hypotheses; literature and evidence status; mathematical and formalisation objectives; milestones and bounded sprints; acceptance criteria and validation; dependencies, risks and open questions; progress log and final report.
+
+## Progress discipline
+
+Update programme records as work proceeds. Distinguish completed, verified work from proposed or partially implemented work. A task is not complete because documentation describes the intended result.

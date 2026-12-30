@@ -1,0 +1,30 @@
+[
+  {
+    "id":"BIO-CLAIM-0001",
+    "statement":"A proof checked by Lean establishes its stated proposition relative to the definitions, assumptions and axioms in its environment; it does not by itself establish that empirical premises accurately describe a physical system.",
+    "domain":"formal_methods",
+    "evidence_status":"established",
+    "support_types":["mathematical","technical_documentation"],
+    "references":["REF-LEAN-DOCS"],
+    "contradicting_references":[],
+    "scope":"The interpretation of machine-checked propositions in Lean.",
+    "limitations":"The correspondence between a scientific model and observations requires separate validation.",
+    "formalisation_status":"not_started",
+    "lean_declarations":[],
+    "review_status":"initial_project_policy"
+  },
+  {
+    "id":"BIO-CLAIM-0002",
+    "statement":"Chemical reaction network theory provides a mathematical framework for analysing structural and dynamical properties of reaction networks.",
+    "domain":"chemical_reaction_networks",
+    "evidence_status":"established",
+    "support_types":["mathematical","theoretical"],
+    "references":["REF-CRNT-LEAN"],
+    "contradicting_references":[],
+    "scope":"The existence and use of chemical reaction network theory as a mathematical discipline.",
+    "limitations":"The cited software repository is an implementation reference, not a substitute for primary mathematical literature. Primary sources are required before theorem-level formalisation.",
+    "formalisation_status":"not_started",
+    "lean_declarations":[],
+    "review_status":"provisional_register_entry"
+  }
+]

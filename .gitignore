@@ -1,0 +1,13 @@
+# Lean / Lake
+.lake/
+lake-manifest.json
+*.olean
+*.ilean
+*.trace
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+*~
+*.swp

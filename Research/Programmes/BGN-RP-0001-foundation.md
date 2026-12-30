@@ -1,0 +1,138 @@
+# BGN-RP-0001 — Biognosis Foundation and Ecosystem Integration
+
+- Status: Active
+- Priority: Foundational
+- Owner: Biognosis maintainers
+- Started: 2026-12-30
+
+## Objective
+
+Establish Biognosis as a rigorous scientific and mathematical monorepo, with BioLib as its primary Lean 4 library. Determine how existing Lean formalisation efforts in mathematical biology should inform the architecture, then develop a defensible path toward reusable mathematical foundations for living systems.
+
+## Central question
+
+What mathematical abstractions and formal interfaces are required to describe living systems across different physical substrates, organisational scales and dynamical regimes, without presupposing terrestrial biological particulars?
+
+## Scope
+
+Included: repository, package and CI foundation; scientific literature and evidence infrastructure; ecosystem audit and integration decisions; substrate-neutral systems foundations; research governance and reproducibility; architecture for subsequent biological domain programmes.
+
+Excluded: exhaustive formalisation of all biology; implementation of every biological domain; a universal definition of life; CX-specific simulation implementation; numerical simulation infrastructure before a concrete use case and validation design exist.
+
+## Milestones
+
+### M0 — Repository and engineering foundation
+**Status:** Initial implementation committed; verification outstanding.
+
+- [x] Establish Biognosis/BioLib identity.
+- [x] Add README, contribution guidance, citation metadata and licence context.
+- [x] Pin Lean and Mathlib; establish Lake package.
+- [x] Add substrate-neutral state and transition foundations.
+- [x] Add CI build and metadata validation.
+- [ ] Verify CI on GitHub Actions and correct any build failures.
+- [ ] Add release and documentation-generation conventions after first stable API.
+
+Acceptance: clean build and CI success; documented commands; no production proof holes.
+
+### M1 — Scientific knowledge infrastructure
+**Status:** Initial schema established; review and expansion outstanding.
+
+- [x] Create reference catalogue schema and initial ecosystem references.
+- [x] Create evidence register and separate scientific/formalisation statuses.
+- [x] Establish glossary and ontology notes.
+- [ ] Expand bibliography with primary sources for foundational mathematics and biological domains.
+- [ ] Add claim-to-reference review and provenance validation.
+- [ ] Add reproducibility record template.
+- [ ] Review initial claim entries for source adequacy and status calibration.
+
+Acceptance: metadata validates; stable IDs; pilot claims have adequate source and limitation records.
+
+### M2 — Ecosystem integration
+**Status:** Initial survey documented; detailed assessment outstanding.
+
+- [x] Record CRNT-Lean, GRN-Lean, genetic-code formalisation, Mathlib, Physlib and SciLean.
+- [ ] Review CRNT-Lean architecture, scope, axioms, licence and compatibility.
+- [ ] Review GRN-Lean interfaces and relationship to CRNT-Lean.
+- [ ] Review genetic-code formalisation semantics, paper and licence.
+- [ ] Assess Mathlib coverage before creating new foundations.
+- [ ] Assess Physlib and SciLean for relevant abstractions and maintenance.
+- [ ] Produce integration matrix and adopt / adapt / depend / do-not-depend decisions.
+
+Acceptance: every candidate has technical assessment; no dependency without a recorded decision.
+
+### M3 — General mathematical foundations
+**Status:** Initial transition-system core scaffolded.
+
+- [x] Define substrate-neutral state-space abstraction.
+- [x] Define transition system and reachability.
+- [x] Prove preservation of a one-step invariant along reachability.
+- [ ] Review definitions against established mathematical systems literature.
+- [ ] Specify boundary and environment semantics.
+- [ ] Specify interactions and composition.
+- [ ] Specify observables and measurement abstractions.
+- [ ] Evaluate discrete, continuous, stochastic and hybrid dynamics interfaces.
+- [ ] Add tests and documentation for accepted abstractions.
+
+Acceptance: abstractions are reviewed, composable and useful in at least two distinct model classes; semantics and assumptions documented.
+
+### M4 — Initial biological domains
+**Status:** Not started; domain selection follows M2/M3.
+
+Candidates: chemical species and reaction networks; molecular information and sequence transformations; gene regulation; energy and thermodynamic constraints; persistence, viability and adaptation.
+
+Acceptance: each domain has bounded programme, source-backed specification, explicit formal semantics and tests. Existing work assessed before reimplementation.
+
+### M5 — Integrated research and release
+**Status:** Not started.
+
+Deliverables: cross-domain examples; documentation and API reference; reproducibility and release process; publication-quality descriptions; external review and archival citation.
+
+Acceptance: release claims match reviewed artefacts; dependency and axiom audits available; versioned release rebuilds cleanly.
+
+## Sprint plan
+
+Sprints are deliverable-bounded rather than calendar-bound.
+
+| Sprint | Focus | Exit condition |
+|---|---|---|
+| S0 | Repository bootstrap | M0 baseline, package and CI present |
+| S1 | Scientific metadata | Reference and claim schemas validate |
+| S2 | Ecosystem audit | Candidate assessment matrix and decisions |
+| S3 | Foundational systems | State, transition and invariant API reviewed |
+| S4 | Boundary and interaction semantics | Specification and candidate models reviewed |
+| S5 | Dynamics and observables | Interfaces specified and tested |
+| S6 | Domain selection | First biological domain programme approved |
+| S7 | Integration and release readiness | Cross-domain validation and release gates satisfied |
+
+## Validation
+
+Lean kernel build for all public and test roots; no `sorry` or `admit` in production; axiom review for important results; metadata validation; scientific review of model correspondence; reproducible build and documented toolchain; explicit distinction between proof and empirical validation.
+
+## Risks
+
+| Risk | Mitigation |
+|---|---|
+| Reimplementing existing formal work | M2 ecosystem audit before domain expansion |
+| Over-generalised abstractions | Require concrete model classes and semantic review |
+| Empirical claims overstated by formal proofs | Independent evidence and formalisation status axes |
+| Toolchain churn | Pin versions; update deliberately with CI verification |
+| Scope expansion | Milestone gates and explicit exclusions |
+| Literature catalogue becomes a link dump | Atomic claims, source notes and provenance |
+
+## Progress log
+
+### 2026-12-30 — Initial repository establishment
+
+- Repository created at `zharia/Biognosis`.
+- Confirmed public repository, default branch `main`, Apache-2.0 licence and initially empty tree apart from licence.
+- Established Biognosis/BioLib identity.
+- Added initial documentation, Lean package scaffold, evidence/reference metadata, research plan and CI.
+- Initial Lean abstractions are intentionally modest; no biological domain formalisation is claimed.
+- Remaining immediate verification: GitHub Actions execution and correction of any build or metadata issues.
+
+## Outstanding questions
+
+- Which existing CRNT and gene-regulatory definitions should be reused, adapted or independently formalised?
+- What mathematical semantics best describe boundaries and system identity when boundaries are dynamic or scale-dependent?
+- How should uncertain empirical parameters and model uncertainty be represented without conflating them with logical nondeterminism?
+- Which initial domain best tests the general foundations while adding reusable scientific value?
