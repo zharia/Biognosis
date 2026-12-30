@@ -180,7 +180,7 @@ This distinction is important for CX and other computational substrates, where d
 
 ## 6. Dependency and version policy
 
-1. Keep Mathlib as the sole mandatory mathematical foundation.
+1. Keep Mathlib as the sole mandatory general-purpose mathematical foundation; specialist packages add domain APIs, not a competing foundational layer.
 2. Add a specialist package only when a concrete BioLib module imports it.
 3. Pin exact compatible revisions in lake-manifest.json; do not depend on moving branches for reproducible builds.
 4. Require a clean build of all BioLib public and test roots after adding a dependency.
@@ -200,14 +200,13 @@ This distinction is important for CX and other computational substrates, where d
 
 See [BGN-PI-0002 integration results](Integration-Results-BGN-PI-0002.md) for exact revisions, decisions and outstanding CI evidence.
 
-## 8. Immediate follow-on sequence
+## 8. Remaining follow-on sequence
 
-1. Complete BioLib's baseline build verification.
-2. Run a minimal Physlib dependency/import experiment at the matching 4.37.1 toolchain; verify the exact selected modules and cache/build behaviour.
-3. Produce a CRNT-Lean compatibility migration assessment from 4.34.0 to 4.37.1; do not add it until the dependency graph builds.
-4. Assess the GRN-Lean migration path through its pinned CRNT-Lean dependency.
-5. Locate the exact genetic-code source repository and verify its licence and toolchain; if unavailable, retain paper-level reference only.
-6. Review the successor SciLean/NumLean repositories only when BioLib has a concrete numerical-computing requirement.
+1. Complete BioLib's clean-checkout build and direct Physlib integration test when GitHub Actions runner assignment recovers.
+2. Complete the isolated CRNT-Lean 4.34.0 → 4.37.1 migration probe; if green, test direct imports of `CRNT.Complex`, `CRNT.Reaction` and `CRNT.Network` against BioLib's locked Mathlib/Physlib graph. If red, classify exact source/API blockers and defer without copying declarations.
+3. Run the GRN-Lean migration probe against the same migrated CRNT source only after CRNT succeeds.
+4. Keep genetic-code source paper-only until a compatible licence or explicit permission is supplied.
+5. Review successor SciLean/NumLean repositories only when BioLib has a concrete numerical-computing requirement.
 
 ## 9. Review limitations
 

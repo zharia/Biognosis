@@ -88,7 +88,7 @@ Tasks:
 - [x] Inspect current main head, lean-toolchain, lakefile.toml, lake-manifest.json presence and CI state.
 - [ ] Obtain a successful clean build of BioLib and BioLibTests using the pinned Lean version (CI pending; no local Lean/Lake executable available).
 - [ ] Resolve any CI failures or transient workflow configuration defects after the queued verification workflows execute.
-- [x] Generate and commit a Lake manifest locking Mathlib v4.37.1, Physlib and the transitive dependency graph.
+- [x] Create and commit a Lake manifest from the exact Physlib 4.37.1 lock graph, locking Mathlib and all transitive revisions; Lake's clean-checkout acceptance check remains pending.
 - [x] Record the baseline source head (`d1eefa1070d944a102c4466b88c29c9acaf9babb`), Lean 4.37.1 and Mathlib v4.37.1; final build evidence remains pending.
 
 Exit criteria:

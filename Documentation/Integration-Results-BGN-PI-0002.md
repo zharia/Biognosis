@@ -38,7 +38,7 @@ BioLib imports only `Physlib.FluidDynamics.Basic`, which defines the upstream fi
 - `FluidDynamics.VelocityField d`
 - related momentum and stress fields.
 
-The module `BioLib.Integration.Physlib` provides two direct abbreviations for mass density and velocity. These are aliases, not new structures: their underlying types remain the Physlib declarations. The test root checks definitional equality against the upstream types and scalar-field representation.
+The module `BioLib.Integration.Physlib` provides two direct abbreviations for mass density and velocity. These are aliases, not new structures: their underlying types remain the Physlib declarations. The dedicated `BioLib.Tests.Physlib` module (imported by `BioLibTests.lean`) checks definitional equality against the upstream mass-density, velocity-field and scalar-field types.
 
 No Physlib theorem is currently relied upon. Consequently, no theorem-level axiom or proof-status claim is made for this adapter. The selected module's own imports are limited to Physlib's space and time foundations.
 
