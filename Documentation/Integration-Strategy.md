@@ -122,7 +122,7 @@ Particularly relevant existing modules include:
 - Fluid dynamics: flow, continuity, momentum, Cauchy stress and thermodynamic extensions;
 - Mathematical infrastructure: gradients, divergence, tensors, inner-product spaces, variational calculus and related analysis.
 
-**BioLib reuse rule:** Physlib should be the first specialist package subjected to a direct dependency smoke test. Import only the modules needed by a concrete BioLib domain; do not make all of Physlib part of the public BioLib root. Use its physical definitions and theorems for physical mechanisms, while BioLib supplies biological interpretation and cross-domain composition.
+**BioLib reuse rule:** Physlib is the first adopted specialist package. The initial integration imports only `Physlib.FluidDynamics.Basic` and aliases `FluidDynamics.MassDensity` and `FluidDynamics.VelocityField` without redefining them. Import further modules only when a concrete BioLib domain needs them; do not make all of Physlib part of the public BioLib root. Use its physical definitions and theorems for physical mechanisms, while BioLib supplies biological interpretation and cross-domain composition.
 
 Potential applications include electro-biological communication, field-mediated interactions, wave propagation, transport, locomotion and energy/thermodynamic constraints. These are use cases to investigate, not claims that Physlib already contains biological models.
 
@@ -189,7 +189,18 @@ This distinction is important for CX and other computational substrates, where d
 7. Prefer upstream compatibility work or a reviewed migration over maintaining a long-lived private fork.
 8. If an upstream package cannot be integrated, document the blocker and retain a reference-level relationship until it can.
 
-## 7. Immediate sequence
+## 7. Executed integration sequence and decisions
+
+1. BioLib's Lake configuration now pins Physlib at the exact 4.37.1-compatible revision; `lake-manifest.json` locks its transitive graph.
+2. `BioLib.Integration.Physlib` directly aliases the selected FluidDynamics field types; the test root checks definitional identity.
+3. CRNT-Lean remains deferred pending a controlled 4.37.1 migration. The upstream revision reviewed here is still pinned to Lean/Mathlib 4.34.0.
+4. GRN-Lean remains deferred because it is pinned to Lean/Mathlib 4.31.0 and an older CRNT-Lean revision; its migration depends on the CRNT result.
+5. Genetic-code source is recovered, but code reuse is rejected pending a verifiable licence.
+6. The deprecated SciLean repository remains excluded; successors require a concrete numerical-computing use case.
+
+See [BGN-PI-0002 integration results](Integration-Results-BGN-PI-0002.md) for exact revisions, decisions and outstanding CI evidence.
+
+## 8. Immediate follow-on sequence
 
 1. Complete BioLib's baseline build verification.
 2. Run a minimal Physlib dependency/import experiment at the matching 4.37.1 toolchain; verify the exact selected modules and cache/build behaviour.
@@ -198,8 +209,8 @@ This distinction is important for CX and other computational substrates, where d
 5. Locate the exact genetic-code source repository and verify its licence and toolchain; if unavailable, retain paper-level reference only.
 6. Review the successor SciLean/NumLean repositories only when BioLib has a concrete numerical-computing requirement.
 
-## 8. Review limitations
+## 9. Review limitations
 
-This is a repository- and documentation-level technical assessment, not a full proof audit of every theorem in CRNT-Lean, GRN-Lean or Physlib. CRNT-Lean's field map and semantic audit provide unusually detailed coverage information, but important theorems still require declaration-level inspection before being relied upon. GRN-Lean's README and source modules were inspected for its core design and certificate layers. Physlib's package metadata and representative physical modules were inspected. The genetic-code paper was inspected, but its code repository and licence were not verified.
+This is a repository- and documentation-level technical assessment, not a full proof audit of every theorem in CRNT-Lean, GRN-Lean or Physlib. CRNT-Lean's field map and semantic audit provide unusually detailed coverage information, but important theorems still require declaration-level inspection before being relied upon. GRN-Lean's README and source modules were inspected for its core design and certificate layers. Physlib's package metadata, exact package pin, licence and selected FluidDynamics module were inspected; a thin direct-use adapter and test have been added. The genetic-code source repository was recovered, but it declares no licence.
 
 Update this document when upstream versions, APIs, licences or proof status materially change.
