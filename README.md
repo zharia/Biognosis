@@ -2,16 +2,74 @@
 
 **The mathematical foundations of living systems.**
 
-Biognosis is an open scientific and formalisation project to develop rigorous mathematical foundations for biological systems, expressed in machine-checkable form and grounded in scientific evidence.
+*Making the complexity of life more understandable, more testable, and more shareable.*
 
-The repository is the home of the wider research programme. Its principal software artefact is **BioLib**, a Lean 4 library built on Mathlib. The distinction is deliberate:
+Biognosis is an open scientific endeavour to build a rigorous mathematical language for understanding living systems. It brings biology, mathematics and computer-assisted proof together so that ideas about life can be expressed precisely, examined carefully and connected across disciplines.
 
-- **Biognosis** is the research endeavour: scientific questions, concepts, literature, evidence, models, experiments and publications.
-- **BioLib** is the formal mathematical library: definitions, structures, propositions, theorems and verified computational constructions.
+At its heart is a deceptively simple ambition: **to understand the principles that make living systems work—and to make that understanding dependable enough that other people can inspect, challenge, build upon and use it.**
 
-The ambition is not to translate all biology into code, nor to impose terrestrial biology as the universal template for life. It is to identify and formalise mathematical principles that can describe living systems across different physical substrates, scales, organisations and possible forms of life.
+## A simple introduction: what is Biognosis?
 
-> Formalise what can be stated rigorously; distinguish what is observed from what is inferred; preserve what remains unknown.
+Life is extraordinarily intricate. A single cell coordinates thousands of interacting processes. Genes influence which molecules are made; molecules take part in chemical reactions; reactions move energy and materials; cells sense and respond to their surroundings; and living things develop, adapt and evolve.
+
+Scientists already understand many parts of this picture. Yet the knowledge is spread across different fields, each with its own terminology, mathematical tools and models. It can be difficult to see how one result connects to another, or to know precisely which assumptions a conclusion depends upon.
+
+Biognosis aims to help join those pieces together.
+
+Think of it as building a shared mathematical toolkit for studying life. Rather than treating every biological problem as an isolated calculation, we seek reusable principles and carefully defined building blocks. These can then be combined to describe systems ranging from molecular interactions and cells to organisms, ecosystems—and, where the mathematics permits, forms of life very different from those found on Earth.
+
+The project has two complementary parts:
+
+- **Biognosis** is the wider research endeavour: the questions we investigate, the scientific literature and evidence we draw upon, the models we develop, and the knowledge we publish.
+- **BioLib** is its formal mathematical library: a growing collection of definitions and results expressed in Lean 4, where proofs can be checked by a computer.
+
+Lean is a language in which mathematical statements and their proofs can be written with exceptional precision. Its proof-checking system can verify that a purported proof follows from its stated premises. This does not make the premises automatically true of the natural world; it makes the reasoning from those premises explicit and checkable.
+
+You do not need to know Lean, advanced mathematics or biology to understand the purpose of Biognosis. Those disciplines are the tools used to build the project. The larger aim is accessible to everyone: **better ways to understand life, distinguish what we know from what we merely suspect, and make scientific knowledge cumulative rather than fragmented.**
+
+## Why this matters: how Biognosis can help make the world better
+
+A deeper understanding of living systems is not an abstract luxury. It underpins medicine, agriculture, conservation, biotechnology, public health and our ability to respond to environmental change. The more reliably we can reason about biological systems, the better equipped we are to make decisions that affect human and ecological well-being.
+
+Biognosis contributes to that long-term effort by working on the foundations beneath individual applications.
+
+### More reliable scientific reasoning
+
+Mathematical models can be powerful, but their assumptions are not always easy to see, compare or verify. Formalisation makes definitions precise and allows mathematical arguments to be checked independently. This can expose hidden assumptions, ambiguous concepts and gaps in reasoning before they become embedded in later work.
+
+### Knowledge that can be checked and built upon
+
+Scientific progress depends on more than publishing a conclusion. Other people must be able to understand how it was reached, test its limits and reuse the work. A machine-checkable library can preserve mathematical results in a form that is explicit, reusable and less vulnerable to accidental changes in meaning.
+
+### Less duplication, better use of research effort
+
+Reusable foundations can spare researchers from repeatedly rebuilding the same mathematical machinery. Where a formal result provides a useful screening condition or rules out an impossible class of models, it may help researchers focus computational and experimental effort more productively. Such tools complement experiments; they do not replace them.
+
+### Better connections between disciplines
+
+Biological questions rarely respect academic boundaries. A common mathematical foundation can help researchers connect ideas from chemistry, physics, information theory, control theory, computer science and biology. It can also make it easier to identify when two disciplines are describing related structures in different language.
+
+### A stronger foundation for responsible innovation
+
+Synthetic biology and biotechnology can create substantial benefits, but interventions in living systems demand care. Clearer models, explicit assumptions and independently checkable reasoning can contribute to better-informed design and evaluation. Formal proof alone cannot establish that an organism or intervention is safe; empirical evidence, domain expertise and appropriate oversight remain essential.
+
+### A more open scientific inheritance
+
+By developing the work in the open, documenting its sources and preserving the distinction between evidence, assumptions and mathematical conclusions, Biognosis aims to make useful foundations available beyond a single laboratory, institution or commercial platform. Students, independent researchers and future projects should be able to inspect the work and extend it.
+
+**The world is made better not by claiming certainty, but by making knowledge more trustworthy, more accessible and more useful.** Biognosis is a contribution to that endeavour: patient foundational work intended to help many other kinds of discovery become clearer and stronger.
+
+## What Biognosis is—and is not
+
+The distinction between mathematics and nature is central to the project:
+
+- A computer-checked proof establishes that a conclusion follows from specified assumptions and definitions. It does not, by itself, establish that those assumptions accurately describe a living system.
+- A mathematical model is a representation of some aspects of reality, not reality in its entirety.
+- A simulation explores the behaviour of a model under chosen conditions. It is not a substitute for a proof or an experiment.
+- An experimentally supported claim and a formally proved theorem are different kinds of knowledge. Both matter, and their status must remain visible.
+- Speculative ideas can be investigated, but they must not be presented as established scientific facts.
+
+We aim to be ambitious about what can be understood and exacting about what has actually been demonstrated.
 
 ## Project status
 
