@@ -68,3 +68,16 @@ A repository's existence or successful build is not sufficient evidence of corre
 ## Sources
 
 See [references.json](../Science/References/references.json). Revise this landscape during ecosystem integration and whenever a dependency decision is proposed.
+
+
+## Detailed integration review — 2026-12-30
+
+The detailed review is recorded in [Integration Strategy](Integration-Strategy.md). The principal findings are:
+
+- **CRNT-Lean** provides reusable native definitions for finite chemical reaction networks: species-indexed natural-valued complexes, directed reactions, finite indexed networks, reaction vectors and stoichiometry. It also provides substantial kinetic, dynamical, stochastic and network-theoretic results. Its current Lean/Mathlib 4.34.0 pin is incompatible with BioLib's 4.37.1 pin without migration and build verification. Reuse is a priority; direct dependency is deferred.
+- **GRN-Lean** provides a LOICA-aligned gene-regulatory circuit model, Hill-kinetic dynamics, signed interaction graphs and structural certificates. It reuses CRNT-Lean mathematics and pins Lean/Mathlib 4.31.0 plus an older CRNT-Lean revision. Treat it as a specialist model, not a universal gene-regulatory ontology. Direct dependency is deferred.
+- **Physlib** provides curated mathematical physics modules relevant to electromagnetism, wave propagation, fluid transport, mechanics, thermodynamics and tensor analysis. Its current Lean/Mathlib 4.37.1 pin matches BioLib. It is the first specialist dependency candidate for a minimal import/build experiment.
+- **Genetic-code formalisation** is a 2026 preprint describing formal definitions and theorems for nucleic-acid bases, amino acids, transcription, translation, replication and mutation. The paper reports Lean 4.17.0-rc1. The accessible methods section points to an ATOMS Lab GitHub organisation but does not identify a specific source repository or licence; code reuse remains unverified.
+- **Legacy SciLean** is explicitly deprecated and should not be added as a dependency. Its stated successors (NumLean, NumLeanAD and a new SciLean) require an independent current review before any use.
+
+The default policy is now explicit: reuse upstream declarations directly where semantics match; bridge or extend them where BioLib needs composition; create a new definition only for a genuine semantic gap. Do not duplicate upstream types solely for namespace consistency.
