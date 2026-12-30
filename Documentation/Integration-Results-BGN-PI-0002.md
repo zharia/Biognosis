@@ -48,11 +48,11 @@ The Lake configuration pins Physlib to the exact commit above. The committed man
 
 ## 3. CRNT-Lean migration assessment
 
-CRNT-Lean's public core is a high-value reuse target. Its key types include `CRNT.Complex S`, `CRNT.Reaction S` and `CRNT.Network S`; these should remain upstream-owned if adopted. The inspected `CRNT.Complex` declaration is the function type `S → ℕ), with support, coefficient, addition, scalar multiplication and real-vector conversion operations.
+CRNT-Lean's public core is a high-value reuse target. Its key types include `CRNT.Complex S`, `CRNT.Reaction S` and `CRNT.Network S`; these should remain upstream-owned if adopted. The inspected `CRNT.Complex` declaration is the function type `S → ℕ`, with support, coefficient, addition, scalar multiplication and real-vector conversion operations.
 
 The reviewed upstream configuration is pinned to Mathlib v4.34.0 and Lean 4.34.0. The project has since added a rigorous build boundary: a generated `lakefile.toml`, a verified-core target, a frontier target, a scaffold target, test roots, and static audits for imports, hollow definitions, undefined names and exclusions. Its CI explicitly checks the frontier as well as the core. A migration cannot be judged by changing the toolchain string alone.
 
-No source migration or build was executed in BioLib because this environment has no Lean/Lake executable and the upstream revision is not already compatible with BioLib's 4.37.1 pin. A source-level migration would need to be performed against the full upstream repository and validated by its own static and Lean CI gates. This increment therefore records a technical deferral, not a claim of mathematical incompatibility.
+No source migration was executed in the BioLib source tree. An isolated GitHub Actions probe now checks out the exact upstream revision, changes the Lean/Mathlib pin and generated-configuration constant, removes the stale lockfile, then attempts the full upstream core/frontier/scaffold/analyzer/test build and static audits. The probe is queued; this environment has no local Lean/Lake executable. The result will distinguish actual API/build incompatibility from mere version-pin divergence. Until that evidence arrives, CRNT remains deferred rather than being added as an unverified production dependency.
 
 **Next admissible step:** a separately scoped upstream migration to Lean/Mathlib 4.37.1, with the CRNT maintainers' generated configuration and all existing CI audits preserved. Once that revision is green upstream, BioLib can test a direct dependency and import the three core declarations without redefinition.
 
@@ -60,7 +60,7 @@ No source migration or build was executed in BioLib because this environment has
 
 GRN-Lean's `GRN` is a specific LOICA-oriented design object, not a universal gene-regulatory-network ontology. Its current package is pinned to Lean/Mathlib 4.31.0 and a specific CRNT-Lean commit. Its public modules include design data, signed interaction graphs, structural certificates, Hill-kinetic dynamics and JSON interoperability.
 
-Because GRN-Lean depends on an older CRNT revision, its compatibility cannot be assessed independently of the CRNT migration. No dependency or source changes were made. This avoids introducing an unverified chain or duplicating the LOICA and Hill-kinetic models.
+Because GRN-Lean depends on an older CRNT revision, its compatibility cannot be assessed independently of the CRNT migration. A dependent CI probe checks out the reviewed CRNT source into a local path, migrates both projects to Lean/Mathlib 4.37.1, and builds GRN plus its conformance corpus only after the CRNT probe succeeds. No upstream repository is modified and no production dependency is added while the result is pending.
 
 **Next admissible step:** migrate CRNT first, then rebase GRN against that exact compatible CRNT revision and test the complete GRN CI suite, including its conformance corpus.
 
