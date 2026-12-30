@@ -33,7 +33,6 @@ jobs:
           use-mathlib-cache: true
 
       - name: Run upstream static integrity audits
-        working-directory: crnt-lean
         run: |
           python3 scripts/check_imports.py
           python3 scripts/check_stubs.py
@@ -66,5 +65,4 @@ jobs:
           use-mathlib-cache: true
 
       - name: Run GRN certificate conformance
-        working-directory: grn-lean
         run: python3 conformance/check.py
