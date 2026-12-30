@@ -29,4 +29,8 @@ example (d : ℕ) :
 example (d : ℕ) (ρ : BioLib.Integration.Physlib.MassDensity d) :
     (ρ : FluidDynamics.ScalarField d) = ρ := rfl
 
+example (d : ℕ) :
+    BioLib.Integration.Physlib.VelocityField d =
+      FluidDynamics.VelocityField d := rfl
+
 end BioLib.Tests
