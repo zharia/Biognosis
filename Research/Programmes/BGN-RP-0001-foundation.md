@@ -48,7 +48,7 @@ Acceptance: clean build and CI success; documented commands; no production proof
 Acceptance: metadata validates; stable IDs; pilot claims have adequate source and limitation records.
 
 ### M2 — Ecosystem integration
-**Status:** Initial survey documented; detailed assessment outstanding.
+**Status:** Ecosystem assessment documented; implementation is assigned to [BGN-PI-0002 — Upstream Formalisation Reuse and BioLib Integration](BGN-PI-0002-upstream-formalisation-integration.md).
 
 - [x] Record CRNT-Lean, GRN-Lean, genetic-code formalisation, Mathlib, Physlib and SciLean.
 - [x] Review CRNT-Lean architecture, core definitions, documented theorem scope, licence and declared toolchain; full declaration-level axiom audit remains outstanding.
@@ -150,3 +150,11 @@ Lean kernel build for all public and test roots; no `sorry` or `admit` in produc
 - Updated the roadmap and scientific reference catalogue.
 - No specialist package has been added to lakefile.toml. Physlib is the first candidate for a minimal integration experiment; CRNT-Lean and GRN-Lean remain blocked on toolchain compatibility.
 - This is a technical/API and repository assessment, not a complete theorem-by-theorem proof audit. The outstanding theorem/axiom audits and dependency build experiments remain explicit work.
+
+
+### 2026-12-30 — Upstream integration programme increment created
+
+- Added BGN-PI-0002 as the bounded implementation plan for upstream formalisation reuse.
+- Registered the increment in the research programme index and linked it from the roadmap and parent programme.
+- The increment defines six milestones (baseline, Physlib, CRNT-Lean, GRN-Lean, genetic-code source recovery, consolidation) and eight outcome-based sprints.
+- No dependencies or Lean source files were changed in this planning step. Implementation remains not started pending execution of S0.
