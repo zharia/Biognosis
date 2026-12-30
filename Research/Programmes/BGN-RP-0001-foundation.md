@@ -51,12 +51,12 @@ Acceptance: metadata validates; stable IDs; pilot claims have adequate source an
 **Status:** Initial survey documented; detailed assessment outstanding.
 
 - [x] Record CRNT-Lean, GRN-Lean, genetic-code formalisation, Mathlib, Physlib and SciLean.
-- [ ] Review CRNT-Lean architecture, scope, axioms, licence and compatibility.
-- [ ] Review GRN-Lean interfaces and relationship to CRNT-Lean.
-- [ ] Review genetic-code formalisation semantics, paper and licence.
+- [x] Review CRNT-Lean architecture, core definitions, documented theorem scope, licence and declared toolchain; full declaration-level axiom audit remains outstanding.
+- [x] Review GRN-Lean core interfaces, LOICA-specific semantics, licence and relationship to CRNT-Lean; full theorem audit remains outstanding.
+- [x] Review genetic-code preprint semantics and reported toolchain; exact source repository and code licence remain unverified.
 - [ ] Assess Mathlib coverage before creating new foundations.
-- [ ] Assess Physlib and SciLean for relevant abstractions and maintenance.
-- [ ] Produce integration matrix and adopt / adapt / depend / do-not-depend decisions.
+- [x] Assess Physlib and legacy SciLean status, relevant modules, licences and toolchain compatibility.
+- [x] Produce integration matrix and explicit depend / bridge / extend / cite / defer decisions in Documentation/Integration-Strategy.md.
 
 Acceptance: every candidate has technical assessment; no dependency without a recorded decision.
 
@@ -136,3 +136,17 @@ Lean kernel build for all public and test roots; no `sorry` or `admit` in produc
 - What mathematical semantics best describe boundaries and system identity when boundaries are dynamic or scale-dependent?
 - How should uncertain empirical parameters and model uncertainty be represented without conflating them with logical nondeterminism?
 - Which initial domain best tests the general foundations while adding reusable scientific value?
+
+
+### 2026-12-30 — Specialist library reuse assessment
+
+- Inspected current repository metadata, toolchain pins, package manifests and representative source modules for CRNT-Lean, GRN-Lean and Physlib.
+- Confirmed CRNT-Lean's core chemical abstractions: Complex S = S → ℕ, Reaction S as source/target complexes, and Network S as a finite indexed family of reaction channels. Recorded the finite-species and separation-of-structure-from-kinetics boundaries.
+- Confirmed GRN-Lean's LOICA-oriented design object, signed interaction graph, structural certificates and reuse of CRNT-Lean dynamical/matrix results. Recorded that this is a specialist circuit representation, not a universal gene-regulatory ontology.
+- Confirmed Physlib currently declares Lean/Mathlib 4.37.1, matching BioLib. Inspected representative Maxwell-equation, thermodynamic-flow, phase-space and wave-equation modules.
+- Confirmed legacy SciLean is explicitly deprecated; successor projects require independent review.
+- Inspected the genetic-code preprint. The paper reports Lean 4.17.0-rc1 and points to an ATOMS Lab GitHub organisation without identifying a specific source repository in the accessible methods text; code-level reuse and licence remain unverified.
+- Added Documentation/Integration-Strategy.md and linked it from the architecture, ecosystem landscape, formalisation standards and README.
+- Updated the roadmap and scientific reference catalogue.
+- No specialist package has been added to lakefile.toml. Physlib is the first candidate for a minimal integration experiment; CRNT-Lean and GRN-Lean remain blocked on toolchain compatibility.
+- This is a technical/API and repository assessment, not a complete theorem-by-theorem proof audit. The outstanding theorem/axiom audits and dependency build experiments remain explicit work.
