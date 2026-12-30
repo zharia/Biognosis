@@ -112,7 +112,7 @@ Read [the evidence policy](Documentation/Scientific-Method.md) and [formalisatio
 
 ## Research ecosystem
 
-The initial ecosystem review identifies work in chemical reaction network theory, gene-regulatory networks, genetic-code formalisation, Mathlib and scientific computing. It is a starting survey, not an exhaustive review. See [the ecosystem landscape](Documentation/Ecosystem-Landscape.md) and [reference catalogue](Science/References/README.md).
+The initial ecosystem review identifies work in chemical reaction network theory, gene-regulatory networks, genetic-code formalisation, Mathlib and scientific computing. It is a starting survey, not an exhaustive review. See [the ecosystem landscape](Documentation/Ecosystem-Landscape.md), the [upstream integration strategy](Documentation/Integration-Strategy.md) and [reference catalogue](Science/References/README.md).
 
 ## Relationship to Computational Xenobiology
 
