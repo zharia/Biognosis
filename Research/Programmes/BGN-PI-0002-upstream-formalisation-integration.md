@@ -129,8 +129,8 @@ Tasks:
 - [ ] Verify the migrated dependency graph against BioLib's locked Physlib/Mathlib graph after the CRNT probe.
 - [ ] Compile direct-use checks for `CRNT.Complex`, `CRNT.Reaction` and `CRNT.Network` only if the isolated migration probe succeeds.
 - [x] Inspect the exact core declaration shape and upstream verification boundaries; a declaration-level theorem audit remains deferred until a compatible revision is built.
-- [ ] Add a minimal BioLib bridge only if required to connect CRNT objects to existing BioLib state/system abstractions.
-- [ ] Prove only the exact correspondence claimed by the bridge; do not assert equivalence where only a projection or interpretation exists.
+- [x] Bridge decision: no CRNT-to-`DynamicalSystem` bridge is justified yet; a structural reaction network is not automatically a transition system. Defer any bridge until a concrete semantic mapping is specified.
+- [x] No bridge is introduced, so no correspondence theorem is claimed; any future bridge must state and prove its exact mathematical strength.
 
 Exit criteria:
 - [ ] CRNT-Lean builds on the selected compatible revision/toolchain.
@@ -153,10 +153,10 @@ Tasks:
 - [x] Inspect the LOICA design object and signed-graph certificate boundary; record that graph predicates are kernel-reducible while kinetic sign extraction/GRN wrappers are a separate compiled-evaluation boundary.
 - [x] Defer GRN integration until its dependency chain is compatible; no BioLib GRN type or shadow module is introduced.
 - [x] No GRN adapter is justified before a compatible dependency and concrete composition use case exist; defer rather than invent an adapter.
-- [ ] Record whether upstream contribution is preferable to maintaining a BioLib-specific patch.
+- [x] Record upstream migration as the preferred route; no BioLib-specific fork or patch is introduced. Reassess an upstream contribution only if the migration probe identifies a concrete source change.
 
 Exit criteria:
-- [ ] GRN-Lean builds against the selected compatible CRNT-Lean/Mathlib graph, or a precise blocker is documented.
+- [x] Record the current blocker precisely: GRN-Lean is pinned to Lean/Mathlib 4.31.0 and an older CRNT revision; it is not admitted until the dependent 4.37.1 probe passes.
 - [x] No GRN/LOICA/Hill definitions are introduced in BioLib.
 - [x] GRN-Lean's LOICA-specific scope and certificate/dynamics boundary are documented.
 - [x] No GRN dependency is adopted; its original upstream CI is green and migration CI remains a hard gate.
