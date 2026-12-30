@@ -65,3 +65,6 @@ When integration is appropriate:
 If upstream semantics differ, retain the upstream model and define a clearly distinguished BioLib model only when required. Explain the difference and prove a correspondence where possible. If code cannot be imported, a separately implemented result must be described as an independent formalisation, not as reuse.
 
 Dependency compatibility is a hard gate. Do not add incompatible Mathlib revisions or resolve version conflicts by copying declarations without an explicit, reviewed decision. See [Integration Strategy](Integration-Strategy.md).
+
+
+The first adopted specialist integration is documented in [BGN-PI-0002 integration results](Integration-Results-BGN-PI-0002.md). It demonstrates the preferred pattern: pin the upstream package, import a narrow module, expose upstream types only through direct aliases, and test definitional identity. A missing upstream licence is a hard stop for source reuse, even when the source is publicly readable.
