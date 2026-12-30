@@ -124,7 +124,7 @@ Decision: adopt, defer or reject Physlib with evidence. Do not keep an unused de
 Tasks:
 - [x] Retrieve reviewed CRNT-Lean revision `7386777488a41efd92e6abc2bccf889fb611660e` and package configuration.
 - [x] Compare declared toolchain and dependency pins: CRNT-Lean 4.34.0 versus BioLib 4.37.1; a full API migration remains the subject of the CI probe.
-- [ ] Build CRNT-Lean independently at its original revision to establish its baseline (not run in this environment).
+- [x] Verify CRNT-Lean's original revision build through its upstream CI at the exact reviewed commit (static and core jobs succeeded: [run 41677887006](https://github.com/marpaia/crnt-lean/actions/runs/41677887006)).
 - [ ] Execute the isolated CI migration probe to Lean/Mathlib 4.37.1 and classify any failures (workflow queued; no upstream source is modified).
 - [ ] Verify the migrated dependency graph against BioLib's locked Physlib/Mathlib graph after the CRNT probe.
 - [ ] Compile direct-use checks for `CRNT.Complex`, `CRNT.Reaction` and `CRNT.Network` only if the isolated migration probe succeeds.
