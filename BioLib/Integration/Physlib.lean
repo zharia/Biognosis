@@ -5,7 +5,7 @@ import Physlib.FluidDynamics.Basic
 
 This module deliberately exposes selected Physlib declarations by direct alias.
 It does not introduce a second physical model or re-export the entire Physlib API.
--/ 
+-/
 
 namespace BioLib.Integration.Physlib
 
