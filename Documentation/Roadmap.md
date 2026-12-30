@@ -20,7 +20,7 @@ Acceptance: stable IDs; metadata integrity checks; independent evidence/formalis
 
 Deliverables: declaration-level reuse maps for CRNT-Lean, GRN-Lean and the genetic-code formalisation; Physlib and scientific-computing dependency assessment; mathematical coverage and duplication analysis; explicit depend / bridge / extend / cite / defer decisions; version-compatibility experiments and pinned dependency decisions.
 
-Acceptance: each candidate has scope, licence, toolchain, proof-status and API assessment; every high-value existing definition is marked for direct reuse, bridge, extension or justified non-use; no external dependency without a recorded decision and clean integration build; BioLib boundaries reviewed against existing work.
+Acceptance: each candidate has scope, licence, toolchain, proof-status and API assessment; every high-value existing definition is marked for direct reuse, bridge, extension or justified non-use; no external dependency without a recorded decision and clean integration build; BioLib boundaries reviewed against existing work. The implementation work is sequenced in [BGN-PI-0002 — Upstream Formalisation Reuse and BioLib Integration](../Research/Programmes/BGN-PI-0002-upstream-formalisation-integration.md).
 
 ## M3 — General mathematical foundations
 
