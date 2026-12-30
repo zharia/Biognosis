@@ -167,3 +167,10 @@ Lean kernel build for all public and test roots; no `sorry` or `admit` in produc
 - Recovered the ATOMSLab/LeanGenetics source repository; no licence is declared, so code reuse is deferred pending explicit permission.
 - Updated the integration strategy, architecture, standards, roadmap, reference catalogue and programme evidence. See [BGN-PI-0002 execution results](../../Documentation/Integration-Results-BGN-PI-0002.md).
 - Final acceptance remains contingent on green CI for the final commit; queued runs are not counted as verification.
+
+### 2026-12-31 — Upstream reuse evidence and CI gate
+
+- Upstream baseline CI is green for reviewed CRNT-Lean commit `7386777488a41efd92e6abc2bccf889fb611660e` ([run 41677887006](https://github.com/marpaia/crnt-lean/actions/runs/41677887006)), GRN-Lean commit `070ba8da6a09bdc4b0550396c61611668768bc0b` ([run 29940342145](https://github.com/marpaia/grn-lean/actions/runs/29940342145)), and Physlib commit `cd4d4e0bf5056da7e13cb1b739535c4a08d4cb39` ([run 52771798054](https://github.com/leanprover-community/physlib/actions/runs/52771798054)).
+- BioLib adopts Physlib narrowly; CRNT/GRN migration probes are isolated and do not modify upstream repositories. Genetic-code source reuse remains blocked by absent licensing.
+- The seven-file BioLib Lean source audit found no `sorry`, `admit` or duplicate declaration names.
+- BioLib's own CI remains queued without runner assignment during GitHub's reported Actions dispatch incident. The programme is not considered fully verified until clean build and integration workflows complete.

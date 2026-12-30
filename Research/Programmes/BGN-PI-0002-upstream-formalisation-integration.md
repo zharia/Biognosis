@@ -1,7 +1,7 @@
 # BGN-PI-0002 — Upstream Formalisation Reuse and BioLib Integration
 
 - **Type:** Programme increment under BGN-RP-0001
-- **Status:** Implementation complete; final CI verification pending
+- **Status:** Implementation complete; final CI verification blocked by GitHub Actions runner-assignment incident
 - **Priority:** High
 - **Owner:** Biognosis maintainers
 - **Created:** 2026-12-30
@@ -311,3 +311,11 @@ At completion, replace this section's pending status with a concise report conta
 - Outstanding upstream issues and deferred work.
 
 Do not mark the increment complete while any mandatory acceptance criterion is unverified.
+
+### 2026-12-31 — CI dispatch incident and final verification gate
+
+- BioLib's source-level work, dependency pinning, direct-use adapter, dedicated tests, candidate decisions, provenance and duplicate/placeholder audit are complete.
+- The final BioLib CI and isolated migration probe runs are still queued with no runner assigned. GitHub's official status page reports an Actions run-start-delay incident caused by a backlog of runner-update events and says mitigation is being rolled out: https://www.githubstatus.com/.
+- This is an external execution blocker, not a reported Lean build failure. Do not mark S0/S1 or migration probes green until the jobs actually start and finish.
+- Final source commit before this log update: `5da67f03babb9ae16fa26cac83e0d4c076c6d31f`. Latest CI evidence and the run links are maintained in the integration-results record.
+

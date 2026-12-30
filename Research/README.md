@@ -6,7 +6,7 @@ Research programmes define questions, boundaries, hypotheses, literature, formal
 
 | ID | Programme | Status |
 |---|---|---|
-| [BGN-RP-0001](Programmes/BGN-RP-0001-foundation.md) | Biognosis foundation and ecosystem integration | In progress |\n| [BGN-PI-0002](Programmes/BGN-PI-0002-upstream-formalisation-integration.md) | Upstream formalisation reuse and BioLib integration | Implementation complete; final CI verification pending |
+| [BGN-RP-0001](Programmes/BGN-RP-0001-foundation.md) | Biognosis foundation and ecosystem integration | In progress |\n| [BGN-PI-0002](Programmes/BGN-PI-0002-upstream-formalisation-integration.md) | Upstream formalisation reuse and BioLib integration | Implementation complete; final CI verification blocked by GitHub Actions runner-assignment incident |
 
 ## Lifecycle
 
