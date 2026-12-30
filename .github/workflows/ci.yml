@@ -39,4 +39,4 @@ jobs:
       - name: Validate references and claims
         run: python Scripts/validate_science.py
       - name: Check whitespace errors
-        run: git diff --check
+        run: git diff --check HEAD^ HEAD
