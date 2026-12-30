@@ -15,20 +15,22 @@ The ambition is not to translate all biology into code, nor to impose terrestria
 
 ## Project status
 
-This repository is in its foundation phase. The initial Lean package and scientific governance infrastructure are being established. The current library contains only general transition-system foundations; it does not yet claim a formalisation of any complete biological domain.
+This repository remains in its foundation phase, but its first upstream-integration increment has now been implemented. BioLib has general transition-system foundations and a narrow Physlib adapter; it does not yet claim a formalisation of any complete biological domain. Implementation status and verification status are reported separately: the integration source and documentation are committed, while BioLib's clean build and the isolated CRNT/GRN migration probes remain awaiting GitHub Actions execution.
 
 | Area | Current position |
 |---|---|
-| Repository and governance | Initial setup |
-| Lean / Mathlib package | Scaffolded and version-pinned |
-| General systems foundations | Initial abstract definitions |
-| Biological domain modules | Planned; not yet implemented |
-| Scientific literature register | Initial ecosystem references |
-| Evidence and provenance model | Defined; register to grow with research |
-| Research programme | Initial milestones and sprints documented |
-| Continuous integration | Lean build and metadata validation configured |
+| Repository and governance | Foundation structure and research registers established |
+| Lean toolchain | Lean 4.37.1 |
+| Mathlib | v4.37.1; exact resolved revision locked in `lake-manifest.json` |
+| General systems foundations | Initial abstract state-space and transition-system definitions |
+| Specialist formalisation reuse | Physlib adopted narrowly; CRNT-Lean and GRN-Lean migration gates pending; genetic-code source code withheld pending licence |
+| Biological domain modules | Not yet implemented as BioLib domain theories |
+| Scientific literature register | Initial ecosystem references and provenance records |
+| Evidence and provenance model | Defined, with structured references and claim validation |
+| Research programme | BGN-RP-0001 foundation programme; BGN-PI-0002 integration increment implemented and documented |
+| Continuous integration | Lean build, metadata validation and isolated upstream migration workflows configured; final BioLib build/probe results pending |
 
-See [the roadmap](Documentation/Roadmap.md) and [research programme register](Research/README.md).
+See [the roadmap](Documentation/Roadmap.md), [research programme register](Research/README.md), and [BGN-PI-0002](Research/Programmes/BGN-PI-0002-upstream-formalisation-integration.md).
 
 ## Why this project exists
 
@@ -102,7 +104,7 @@ The first command retrieves precompiled Mathlib artifacts where available. The s
 import BioLib
 ```
 
-The first specialist integration is available through `import BioLib.Integration.Physlib`, which preserves selected Physlib field-type identity. Other specialist imports remain gated by compatibility and licence review.
+The first specialist integration is available through `import BioLib.Integration.Physlib`, which preserves the upstream identity of Physlib's mass-density and velocity-field types. Its direct-use checks live in `BioLib.Tests.Physlib`, included by the `BioLibTests` test root. The public `BioLib` root does not re-export Physlib. Other specialist imports remain gated by compatibility, semantic and licence review.
 
 ## Scientific method and evidence
 
@@ -113,6 +115,28 @@ Read [the evidence policy](Documentation/Scientific-Method.md) and [formalisatio
 ## Research ecosystem
 
 The initial ecosystem review identifies work in chemical reaction network theory, gene-regulatory networks, genetic-code formalisation, Mathlib and scientific computing. It is a starting survey, not an exhaustive review. See [the ecosystem landscape](Documentation/Ecosystem-Landscape.md), the [upstream integration strategy](Documentation/Integration-Strategy.md), the [BGN-PI-0002 integration results](Documentation/Integration-Results-BGN-PI-0002.md) and [reference catalogue](Science/References/README.md).
+
+## Upstream formalisation reuse
+
+BGN-PI-0002 converts the ecosystem survey into a bounded integration increment. Its governing rule is **reuse upstream definitions before introducing BioLib equivalents**: preserve upstream type identity, add only thin adapters where useful, and state precisely what any mathematical bridge proves.
+
+| Project | Decision | Current evidence and boundary |
+|---|---|---|
+| [Physlib](https://github.com/leanprover-community/physlib) | **Adopted narrowly** | Apache-2.0; pinned to `cd4d4e0bf5056da7e13cb1b739535c4a08d4cb39`. BioLib imports only `Physlib.FluidDynamics.Basic` through its adapter. The upstream Physlib build/cache workflow succeeded; BioLib's own clean integration build remains pending. |
+| [CRNT-Lean](https://github.com/marpaia/crnt-lean) | **Deferred pending migration** | Reviewed at `7386777488a41efd92e6abc2bccf889fb611660e`, originally Lean/Mathlib 4.34.0. Its `Complex`, `Reaction` and `Network` definitions are documented as upstream-owned reuse targets. An isolated Lean 4.37.1 migration probe is configured; do not treat the dependency as adopted until the probe and direct-use tests pass. |
+| [GRN-Lean](https://github.com/marpaia/grn-lean) | **Deferred pending CRNT** | Reviewed at `070ba8da6a09bdc4b0550396c61611668768bc0b`, originally Lean/Mathlib 4.31.0 and pinned to an older CRNT revision. Its LOICA-specific model and certificate/dynamics boundaries are documented. Migration is gated on CRNT compatibility. |
+| [LeanGenetics](https://github.com/ATOMSLab/LeanGenetics) | **Reference only; no code reuse** | Source recovered at `0b0d8265cf24dc912357e8624532cf865aa0905d`; no licence is declared and its toolchain is Lean 4.21.0-rc3. The paper/source may be referenced, but code is not copied or added as a dependency without compatible permission. |
+| SciLean successors | **Not adopted** | The deprecated SciLean repository is excluded; successor numerical libraries require a concrete approved use case. |
+
+The dependency graph is pinned in `lake-manifest.json`; Physlib is the only specialist dependency adopted by BioLib in this increment. No CRNT, GRN or genetics definitions have been copied into BioLib. No CRNT-to-transition-system bridge is asserted: a reaction network and a relational transition system are not interchangeable without an explicit semantic construction.
+
+### Verification status
+
+- The exact reviewed upstream baseline CI runs for CRNT-Lean and GRN-Lean succeeded; Physlib's pinned upstream build/cache workflow also succeeded. These upstream results do **not** prove BioLib's own build or a migrated CRNT/GRN build.
+- BioLib CI builds the library and test target and validates scientific metadata. A separate workflow probes CRNT-Lean migration to Lean/Mathlib 4.37.1, then GRN-Lean against that migrated CRNT source.
+- At the latest recorded check for this update, BioLib's final CI and the CRNT migration probe were queued without runner assignment. Therefore the integration implementation is committed, but a green final build and migration result must not be inferred. Check the [Actions runs](https://github.com/zharia/Biognosis/actions) for current status.
+
+See [BGN-PI-0002 — programme and sprint plan](Research/Programmes/BGN-PI-0002-upstream-formalisation-integration.md) for milestones, gates and progress, and [integration results](Documentation/Integration-Results-BGN-PI-0002.md) for exact revisions, provenance and detailed evidence.
 
 ## Relationship to Computational Xenobiology
 
