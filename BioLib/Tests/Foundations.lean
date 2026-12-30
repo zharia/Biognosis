@@ -26,9 +26,7 @@ example (d : ℕ) :
     BioLib.Integration.Physlib.MassDensity d =
       FluidDynamics.MassDensity d := rfl
 
-example (d : ℕ) (ρ : BioLib.Integration.Physlib.MassDensity d)
-    (t : ℝ) (x : Space.Space d) :
-    ρ t x = FluidDynamics.ScalarField d ρ t x := by
-  rfl
+example (d : ℕ) (ρ : BioLib.Integration.Physlib.MassDensity d) :
+    (ρ : FluidDynamics.ScalarField d) = ρ := rfl
 
 end BioLib.Tests
