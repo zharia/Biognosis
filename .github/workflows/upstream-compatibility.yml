@@ -24,6 +24,7 @@ jobs:
           printf '%s\n' 'leanprover/lean4:v4.37.1' > lean-toolchain
           sed -i 's/rev = "v4.34.0"/rev = "v4.37.1"/' lakefile.toml
           sed -i 's/MATHLIB_REV = "v4.34.0"/MATHLIB_REV = "v4.37.1"/' scripts/gen_lakefile.py
+          rm -f lake-manifest.json
           grep -nE 'rev = "v4\.(34|37)\.1"' lakefile.toml
 
       - name: Build CRNT core, frontier, scaffold and analyzer
@@ -57,6 +58,7 @@ jobs:
           printf '%s\n' 'leanprover/lean4:v4.37.1' > lean-toolchain
           sed -i 's/rev = "v4.31.0"/rev = "v4.37.1"/' lakefile.toml
           sed -i 's/99137993e729c8add247388718a22a0e0f393dab/7386777488a41efd92e6abc2bccf889fb611660e/' lakefile.toml
+          rm -f lake-manifest.json
           grep -nE 'rev = "v4.37.1"|7386777488a41efd92e6abc2bccf889fb611660e' lakefile.toml
 
       - name: Build GRN and analyzer against migrated CRNT
