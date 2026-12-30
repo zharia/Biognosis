@@ -1,0 +1,77 @@
+name: Upstream compatibility probes
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  crnt-lean-4371:
+    name: CRNT-Lean migration probe (Lean 4.37.1)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out reviewed CRNT-Lean revision
+        uses: actions/checkout@v4
+        with:
+          repository: marpaia/crnt-lean
+          ref: 7386777488a41efd92e6abc2bccf889fb611660e
+          path: crnt-lean
+
+      - name: Apply isolated toolchain migration
+        working-directory: crnt-lean
+        run: |
+          printf '%s\n' 'leanprover/lean4:v4.37.1' > lean-toolchain
+          sed -i 's/rev = "v4.34.0"/rev = "v4.37.1"/' lakefile.toml
+          grep -nE 'rev = "v4\.(34|37)\.1"' lakefile.toml
+
+      - name: Build CRNT core, frontier, scaffold and analyzer
+        uses: leanprover/lean-action@v1
+        with:
+          working-directory: crnt-lean
+          build-args: 'CRNT CRNTFrontier Scaffold analyze'
+          test: true
+          use-mathlib-cache: true
+
+      - name: Run upstream static integrity audits
+        working-directory: crnt-lean
+        run: |
+          python3 -m pip install --disable-pip-version-check --quiet
+          python3 scripts/check_imports.py
+          python3 scripts/check_stubs.py
+          python3 scripts/check_undefined_names.py
+          python3 scripts/gen_lakefile.py --check
+          python3 scripts/check_exclusions.py
+
+  grn-lean-4371:
+    name: GRN-Lean migration probe (Lean 4.37.1)
+    runs-on: ubuntu-latest
+    needs: crnt-lean-4371
+    steps:
+      - name: Check out reviewed GRN-Lean revision
+        uses: actions/checkout@v4
+        with:
+          repository: marpaia/grn-lean
+          ref: 070ba8da6a09bdc4b0550396c61611668768bc0b
+          path: grn-lean
+
+      - name: Apply isolated toolchain and CRNT migration
+        working-directory: grn-lean
+        run: |
+          printf '%s\n' 'leanprover/lean4:v4.37.1' > lean-toolchain
+          sed -i 's/rev = "v4.31.0"/rev = "v4.37.1"/' lakefile.toml
+          sed -i 's/99137993e729c8add247388718a22a0e0f393dab/7386777488a41efd92e6abc2bccf889fb611660e/' lakefile.toml
+          grep -nE 'rev = "v4.37.1"|7386777488a41efd92e6abc2bccf889fb611660e' lakefile.toml
+
+      - name: Build GRN and analyzer against migrated CRNT
+        uses: leanprover/lean-action@v1
+        with:
+          working-directory: grn-lean
+          build-args: 'GRN analyze'
+          use-mathlib-cache: true
+
+      - name: Run GRN certificate conformance
+        working-directory: grn-lean
+        run: python3 conformance/check.py
