@@ -90,7 +90,7 @@ theorem persistentlyViable_of_supportsMaintenance (S : OpenSystem)
     (hMaint : S.SupportsMaintenance safe)
     (hsafeAdmissible : ∀ ⦃x⦄, safe x → S.internal.admissible x)
     {s : S.internal.State}
-    (hs : S.internal.admissible s) (hsafe : safe s) :
+    (hsafe : safe s) :
     (S.maintenanceSystem safe).PersistentlyViable safe s :=
   DynamicalSystem.persistentlyViable_of_invariant_and_total
     (S.maintenanceSystem safe) safe
