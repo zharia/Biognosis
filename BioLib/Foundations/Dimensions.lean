@@ -1,4 +1,4 @@
-import Mathlib.Data.Real.Basic
+import Mathlib
 
 /-!
 # Dimension-indexed quantities
@@ -13,7 +13,6 @@ universe u
 
 namespace BioLib
 
-/-- A real-valued quantity indexed by its physical dimension. -/
 structure DimensionedQuantity (Dimension : Type u) (d : Dimension) where
   magnitude : ℝ
 

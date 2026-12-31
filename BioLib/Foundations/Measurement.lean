@@ -10,7 +10,7 @@ probability distribution. Identifiability is injectivity of a specified
 parameter-to-observation map, not a synonym for state observability.
 -/
 
-universe u v w
+universe u v
 
 namespace BioLib
 
@@ -22,7 +22,7 @@ structure MeasurementRelation (State : Type u) (Observation : Type v) where
 
 structure ParameterUncertainty (Parameter : Type u) where
   admissible : Set Parameter
-  nonempty : ∃ p, admissible p
+  nonempty : ∃ p, p ∈ admissible
 
 namespace Observable
 
@@ -36,7 +36,6 @@ theorem equivalentUnder_refl (O : Observable State Observation) (x : State) :
 
 end Observable
 
-/-- A parameter is identifiable when equal observations force equal parameters. -/
 def Identifiable {Parameter : Type u} {Observation : Type v}
     (observe : Parameter → Observation) : Prop :=
   Function.Injective observe

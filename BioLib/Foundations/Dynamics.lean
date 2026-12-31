@@ -1,5 +1,5 @@
 import BioLib.Foundations.Systems
-import Mathlib.Topology.Order.Real
+import Mathlib
 
 /-!
 # Distinct dynamical regimes
@@ -14,7 +14,6 @@ universe u
 
 namespace BioLib
 
-/-- A deterministic discrete-time evolution law. -/
 structure DiscreteEvolution (State : Type u) where
   next : State → State
 
@@ -22,7 +21,6 @@ namespace DiscreteEvolution
 
 variable {State : Type u}
 
-/-- The state after a natural-number number of discrete steps. -/
 def iterate (D : DiscreteEvolution State) : Nat → State → State
   | 0, x => x
   | n + 1, x => D.next (D.iterate n x)
@@ -36,7 +34,6 @@ def iterate (D : DiscreteEvolution State) : Nat → State → State
 
 end DiscreteEvolution
 
-/-- A continuous-time flow with identity, composition, and continuous orbits. -/
 structure ContinuousEvolution (State : Type u) [TopologicalSpace State] where
   evolve : ℝ → State → State
   evolve_zero : ∀ x, evolve 0 x = x
