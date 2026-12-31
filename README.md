@@ -30,10 +30,10 @@ This repository remains in its foundation phase, but its first upstream-integrat
 | Biological domain modules | Not yet implemented as BioLib domain theories |
 | Scientific literature register | Initial ecosystem references and provenance records |
 | Evidence and provenance model | Defined, with structured references and claim validation |
-| Research programme | BGN-RP-0001 foundation programme; BGN-PI-0002 integration increment implemented and documented |
+| Research programme | BGN-RP-0001 foundation programme; BGN-PI-0002 upstream-reuse increment; BGN-PI-0003 mathematical-foundation completion plan established |
 | Continuous integration | Lean build, metadata validation and isolated upstream migration workflows configured; final BioLib build/probe results pending |
 
-See [the roadmap](Documentation/Roadmap.md), [research programme register](Research/README.md), and [BGN-PI-0002](Research/Programmes/BGN-PI-0002-upstream-formalisation-integration.md).
+See [the roadmap](Documentation/Roadmap.md), [research programme register](Research/README.md), [BGN-PI-0002](Research/Programmes/BGN-PI-0002-upstream-formalisation-integration.md), and [BGN-PI-0003 — Mathematical Foundations and Compositional Core](Research/Programmes/BGN-PI-0003-mathematical-foundations-and-compositional-core.md).
 
 ## Why this project exists
 
