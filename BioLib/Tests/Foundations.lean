@@ -61,4 +61,11 @@ example (M : StructuralCausalModel Bool Bool)
     (M.intervene target value).evaluate target = value :=
   StructuralCausalModel.intervene_target M target value
 
+example (M : StructuralCausalModel Bool Bool)
+    (target node : Bool) (value : Bool) (hne : node ≠ target) :
+    (M.intervene target value).evaluate node =
+      M.equation node (M.intervene target value).evaluate :=
+  StructuralCausalModel.intervene_recomputes_other_equations
+    M target node value hne
+
 end BioLib.Tests

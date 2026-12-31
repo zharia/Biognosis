@@ -22,6 +22,32 @@ theorem reservoir_exchange_conserves_total
     (h : inside + outside = inside' + outside') :
     inside + outside = inside' + outside' := h
 
+theorem reservoir_supports_maintenance :
+    reservoir.SupportsMaintenance (fun _ => True) := by
+  intro inside outside hInside hOutside
+  refine ⟨inside, outside, ?_, hInside, hOutside, trivial⟩
+  simp [reservoir]
+
+def natIdentity : SystemIdentity Nat where
+  same := Eq
+  refl := by intro x; rfl
+  symm := by intro x y h; exact h.symm
+  trans := by intro x y z hxy hyz; exact hxy.trans hyz
+
+def expandingBoundary : DynamicBoundary Nat Nat where
+  internal := fun state component => component < state
+
+example : expandingBoundary.internal 5 2 := by decide
+
+def boundedParameters : ParameterUncertainty Nat where
+  admissible := {0, 1}
+  nonempty := ⟨0, by simp⟩
+
+def positiveMeasurement : MeasurementRelation Nat Bool where
+  possible := fun state observed => observed = decide (0 < state)
+
+example : positiveMeasurement.possible 5 true := by decide
+
 def identityChannel : InformationChannel Bool Bool where
   transmit := fun input output => output = input
 
