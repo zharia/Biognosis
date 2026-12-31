@@ -11,15 +11,15 @@ probability distribution.
 namespace BioLib
 
 /-- A deterministic observable from latent state to an observation space. -/
-structure Observable (State Observation : Type*) where
+structure Observable (State Observation : Type) where
   measure : State → Observation
 
 /-- A set-valued measurement relation permits multiple readings per state. -/
-structure MeasurementRelation (State Observation : Type*) where
+structure MeasurementRelation (State Observation : Type) where
   possible : State → Observation → Prop
 
 /-- A nonempty set of admissible parameter values represents bounded uncertainty. -/
-structure ParameterUncertainty (Parameter : Type*) where
+structure ParameterUncertainty (Parameter : Type) where
   admissible : Set Parameter
   nonempty : ∃ p, admissible p
 
