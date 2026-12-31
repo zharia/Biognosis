@@ -1,5 +1,6 @@
 import BioLib.Foundations.Systems
 import Mathlib.Topology.Basic
+import Mathlib.Topology.Instances.Real
 import Mathlib.Data.Real.Basic
 
 /-!
@@ -14,7 +15,7 @@ are not silently identified with either interface.
 namespace BioLib
 
 /-- A deterministic discrete-time evolution law. -/
-structure DiscreteEvolution (State : Type*) where
+structure DiscreteEvolution (State : Type) where
   next : State → State
 
 namespace DiscreteEvolution
@@ -34,13 +35,15 @@ def iterate (D : DiscreteEvolution State) : Nat → State → State
 end DiscreteEvolution
 
 /-- A continuous-time flow with identity, composition, and continuous orbits. -/
-structure ContinuousEvolution (State : Type*) [TopologicalSpace State] where
+structure ContinuousEvolution (State : Type) [TopologicalSpace State] where
   evolve : ℝ → State → State
   evolve_zero : ∀ x, evolve 0 x = x
   evolve_add : ∀ t s x, evolve (t + s) x = evolve t (evolve s x)
   continuous_orbit : ∀ x, Continuous (fun t : ℝ => evolve t x)
 
 namespace ContinuousEvolution
+
+variable {State : Type} [TopologicalSpace State]
 
 theorem evolve_three (F : ContinuousEvolution State)
     (t s r : ℝ) (x : State) :
