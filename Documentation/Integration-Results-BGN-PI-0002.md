@@ -1,7 +1,7 @@
 # BGN-PI-0002 — Integration results and evidence
 
-**Programme:** [BGN-PI-0002 — Upstream Formalisation Reuse and BioLib Integration](../Research/Programmes/BGN-PI-0002-upstream-formalisation-integration.md)  
-**Evidence snapshot:** 2026-12-31  
+**Programme:** [BGN-PI-0002 — Upstream Formalisation Reuse and BioLib Integration](../Research/Programmes/BGN-PI-0002-upstream-formalisation-integration.md)
+**Evidence snapshot:** 2026-12-31
 **Repository branch:** `main`
 
 This record contains the implementation decisions and evidence for the bounded upstream-reuse increment. An integration decision is not a claim that every upstream theorem has been independently audited.
