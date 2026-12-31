@@ -21,6 +21,7 @@ jobs:
         with:
           use-mathlib-cache: true
           build: true
+          axiom-audit: true
 
   scientific-metadata:
     name: Scientific metadata
@@ -34,5 +35,7 @@ jobs:
           python-version: "3.12"
       - name: Validate references and claims
         run: python Scripts/validate_science.py
+      - name: Audit Lean source for proof holes and unsafe declarations
+        run: python Scripts/audit_lean_surface.py
       - name: Check whitespace errors
         run: git show --check --oneline HEAD
