@@ -10,7 +10,7 @@ Mathlib is the default source of general mathematical infrastructure. BioLib add
 
 Important boundaries:
 - A product is synchronous; a constrained composition includes an explicit joint compatibility relation.
-- An open exchange relation does not imply conservation unless a model states it.
+- An open exchange relation does not imply conservation unless a model states it. A maintenance contract induces a safe internal transition system; its all-finite-horizon viability theorem requires safe states to be internally admissible.
 - A continuous flow requires identity, composition and continuous orbits, not differentiability or an ODE.
 - A PMF kernel is discrete and normalised by Mathlib; no continuous measurable kernel is implied.
 - Hybrid guards and resets do not prove non-Zeno time progress.
