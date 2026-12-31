@@ -80,7 +80,7 @@ example : (booleanCausalModel.intervene false true).evaluate true = true := by
       (booleanCausalModel.intervene false true).evaluate false = true :=
     booleanCausalModel.intervene_target false true
   rw [(booleanCausalModel.intervene false true).evaluate_satisfies_equation true]
-  simp [StructuralCausalModel.intervene, booleanCausalModel, htarget]
+  exact htarget
 
 def identityChannel : InformationChannel Bool Bool where
   transmit := fun input output => output = input
@@ -99,24 +99,27 @@ example : increment.iterate 3 0 = 3 := by decide
 /-- A resource process and a Boolean signal process are distinct model classes. -/
 def resourceDynamics : DynamicalSystem where
   states := StateSpace.unrestricted Nat
-  step := fun before after => after = before + 1
+  step := fun (before after : Nat) => after = before + 1
 
 def signalDynamics : DynamicalSystem where
   states := StateSpace.unrestricted Bool
-  step := fun before after => after = !before
+  step := fun (before after : Bool) => after = !before
 
 /-- Their synchronous product is a genuinely cross-domain composite system. -/
 def integratedDynamics := resourceDynamics.product signalDynamics
 
-example : integratedDynamics.step (2, true) (3, false) := by
-  simp [integratedDynamics, resourceDynamics, signalDynamics, DynamicalSystem.product]
+example : integratedDynamics.step ((2 : Nat), true) ((3 : Nat), false) := by
+  change resourceDynamics.step 2 3 ∧ signalDynamics.step true false
+  simp [resourceDynamics, signalDynamics]
 
 /-- The same components can be coupled by a joint resource-bound constraint. -/
 def boundedIntegratedDynamics :=
-  resourceDynamics.coupled signalDynamics (fun _ after => after.1 ≤ 10)
+  resourceDynamics.coupled signalDynamics
+    (fun (_ : Nat × Bool) (after : Nat × Bool) => after.1 ≤ 10)
 
-example : boundedIntegratedDynamics.step (2, true) (3, false) := by
-  simp [boundedIntegratedDynamics, resourceDynamics, signalDynamics, DynamicalSystem.coupled]
+example : boundedIntegratedDynamics.step ((2 : Nat), true) ((3 : Nat), false) := by
+  change 3 ≤ 10 ∧ resourceDynamics.step 2 3 ∧ signalDynamics.step true false
+  simp [resourceDynamics, signalDynamics]
 
 def identityFlow : ContinuousEvolution ℝ where
   evolve := fun _ x => x
