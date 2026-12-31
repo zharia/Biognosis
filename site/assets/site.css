@@ -45,3 +45,5 @@
 .palette-example .sample-secondary{border:1px solid var(--line-accent);color:var(--ice);padding:9px 13px;font-size:11px}
 .palette-note{padding:18px 20px;border-left:2px solid var(--cyan);background:var(--surface);color:var(--text-soft);font-size:12px;margin-top:25px}
 @media(max-width:760px){.palette-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.palette-rules{grid-template-columns:1fr}}
+
+.swatch-ink{background:var(--ink)}.swatch-ink-deep{background:var(--ink-deep)}.swatch-ink-raised{background:var(--ink-raised)}.swatch-surface{background:var(--surface)}.swatch-surface-raised{background:var(--surface-raised)}.swatch-surface-high{background:var(--surface-high)}.swatch-blue{background:var(--blue)}.swatch-cyan{background:var(--cyan)}.swatch-ice{background:var(--ice)}.swatch-text{background:var(--text)}.swatch-text-soft{background:var(--text-soft)}.swatch-muted{background:var(--muted)}
