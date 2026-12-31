@@ -35,7 +35,7 @@ example (inside : Nat) :
       (fun _ => True) inside :=
   reservoir.persistentlyViable_of_supportsMaintenance
     (fun _ => True) reservoir_supports_maintenance
-    (by intro x hx; simpa [reservoir] using hx) trivial
+    (by intro x _; change True; trivial) trivial
 
 def natIdentity : SystemIdentity Nat where
   same := Eq
@@ -70,7 +70,7 @@ def booleanCausalModel : StructuralCausalModel Bool Bool where
         exact hzero
   acyclic := by
     change ∀ child : Bool,
-      Acc (fun (parent child : Bool) => parent ∈ (if child = true then ({false} : Set Bool) else ∅)) child
+      Acc (fun (parent child : Bool) => parent ∈ (if child = true then ({false} : Set Bool) else (∅ : Set Bool))) child
     intro child
     cases child with
     | false =>
