@@ -1,5 +1,6 @@
 import BioLib.Foundations.Systems
-import Mathlib
+import Mathlib.Topology.Basic
+import Mathlib.Topology.Instances.Real.Lemmas
 
 /-!
 # Distinct dynamical regimes
