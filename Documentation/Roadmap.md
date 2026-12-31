@@ -24,11 +24,15 @@ Acceptance: each candidate has scope, licence, toolchain, proof-status and API a
 
 ## M3 — General mathematical foundations
 
+**Execution plan:** [BGN-PI-0003 — Mathematical Foundations and Compositional Core](../Research/Programmes/BGN-PI-0003-mathematical-foundations-and-compositional-core.md) is the active proposed increment for closing the gaps in system semantics, composition, dynamics, measurement, physical/informational processes and life-relevant properties.
+
 Candidate subjects: state spaces and admissibility; systems, boundaries and environments; transitions, reachability and invariants; interactions, coupling and composition; observables and measurement; continuous, discrete and stochastic dynamics; uncertainty and parameter spaces.
 
 Acceptance: definitions have explicit semantics; foundations are composable and tested; no biological interpretation is smuggled into substrate-neutral abstractions; public APIs reviewed before stable domain modules depend on them.
 
 ## M4 — Initial biological domains
+
+Selection and validation examples must follow the mathematical coverage and upstream-reuse gates in [BGN-PI-0003](../Research/Programmes/BGN-PI-0003-mathematical-foundations-and-compositional-core.md).
 
 Initial candidates: chemical species and reaction networks; molecular information and sequence transformations; gene regulation; energy and thermodynamic constraints; persistence, viability and adaptation.
 
