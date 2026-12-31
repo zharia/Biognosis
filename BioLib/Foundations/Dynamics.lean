@@ -1,6 +1,5 @@
 import BioLib.Foundations.Systems
-import Mathlib.Topology.Basic
-import Mathlib.Topology.Instances.Real
+import Mathlib.Topology.Order.Real
 
 /-!
 # Distinct dynamical regimes
