@@ -1,4 +1,5 @@
 import BioLib.Foundations.States
+import Mathlib.Algebra.Group.Defs
 
 /-!
 # Physical resource flows and information channels
