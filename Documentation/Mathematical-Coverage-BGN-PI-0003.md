@@ -1,7 +1,7 @@
 # Mathematical coverage and reuse audit — BGN-PI-0003
 
-**Audit date:** 2026-12-31  
-**Baseline:** `main` at `546e0ed5c0d504769a97dcf2f4171409a5284935`  
+**Audit date:** 2026-12-31
+**Baseline:** `main` at `546e0ed5c0d504769a97dcf2f4171409a5284935`
 **Baseline CI:** [53023234371](https://github.com/zharia/Biognosis/actions/runs/53023234371), both Lean build and scientific-metadata jobs succeeded.
 
 ## Baseline inventory
