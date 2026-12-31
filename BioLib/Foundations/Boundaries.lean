@@ -88,13 +88,16 @@ theorem maintenanceSystem_total_of_supportsMaintenance (S : OpenSystem)
 theorem persistentlyViable_of_supportsMaintenance (S : OpenSystem)
     (safe : S.internal.State → Prop)
     (hMaint : S.SupportsMaintenance safe)
+    (hsafeAdmissible : ∀ ⦃x⦄, safe x → S.internal.admissible x)
     {s : S.internal.State}
     (hs : S.internal.admissible s) (hsafe : safe s) :
     (S.maintenanceSystem safe).PersistentlyViable safe s :=
   DynamicalSystem.persistentlyViable_of_invariant_and_total
     (S.maintenanceSystem safe) safe
     (S.maintenanceSystem_safe_invariant safe)
-    (S.maintenanceSystem_total_of_supportsMaintenance safe hMaint)
+    (fun hsafeState =>
+      S.maintenanceSystem_total_of_supportsMaintenance safe hMaint
+        (hsafeAdmissible hsafeState))
     hsafe
 
 end OpenSystem
