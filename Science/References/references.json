@@ -127,8 +127,8 @@
     "year": 1995,
     "type": "book",
     "status": "published",
-    "url": "https://www.cambridge.org/core/books/introduction-to-the-modern-theory-of-dynamical-systems/7C1B8E1C9B7B1F9B9B5A9E2B6D8A9A6F",
-    "doi": null,
+    "url": "https://doi.org/10.1017/CBO9780511623708",
+    "doi": "10.1017/CBO9780511623708",
     "notes": "Mathematical reference for topological and discrete dynamical systems; cited as background for separating discrete evolution and continuous flows."
   },
   {
