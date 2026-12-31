@@ -26,7 +26,9 @@ Establish a small, semantically precise, machine-checked and compositional mathe
 - [x] Static and state-dependent non-geometric component boundary predicates.
 - [x] Open system with internal/environment admissibility and exchange relation.
 - [x] Well-formedness condition and admissibility-preservation theorem.
-- [x] Explicit environmental support-for-maintenance predicate requiring admissible successor state and environment.
+- [x] Explicit nonempty admissible environment witness.
+- [x] Environmental maintenance predicate requiring admissible successor state/environment and safe successor.
+- [x] Maintenance-induced internal transition system and conditional all-finite-horizon viability theorem.
 
 ### M2 — Interaction and composition
 - [x] Synchronous independent product.
@@ -61,6 +63,7 @@ Establish a small, semantically precise, machine-checked and compositional mathe
 ### M6 — Viability and persistence
 - [x] Finite-horizon viability predicate and safe self-loop theorem.
 - [x] All-finite-horizons persistence predicate with invariant and total-continuation theorem.
+- [x] Open-system maintenance derives finite-horizon viability when safe states are internally admissible.
 - [x] Invariant safety along reachability.
 - [ ] Resource-constrained self-maintenance theorem and infinite-path existence under general branching assumptions remain open.
 
@@ -88,3 +91,12 @@ Exact implemented semantics and limits are recorded in the [coverage audit](../.
 ## Completion report
 
 Record exact release commit, successful workflow runs, theorem/axiom/dependency audit, independent review, accepted deferrals and remaining limitations only after M7 gates pass.
+
+
+### 2026-12-31 — Open-system maintenance and viability refinement
+
+- Added an explicit nonempty-admissible-environment condition to `OpenSystem`.
+- Added an internal transition relation existentially abstracting over admissible environments, with a safe maintenance transition system.
+- Proved invariant safety and total continuation from the maintenance contract.
+- Derived all-finite-horizon viability under the explicit condition that safe states are internally admissible.
+- Added a vertical example exercising the derivation. CI is being rerun after proof corrections; the result is not yet accepted.
