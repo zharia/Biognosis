@@ -22,7 +22,6 @@ structure SystemIdentity (Entity : Type u) where
 structure SystemBoundary (Component : Type u) where
   internal : Component → Prop
 
-/-- A boundary whose membership may vary with the system state. -/
 structure DynamicBoundary (State : Type u) (Component : Type v) where
   internal : State → Component → Prop
 
@@ -49,12 +48,13 @@ theorem exchange_preserves_admissibility (S : OpenSystem)
     S.internal.admissible s' ∧ S.environmentAdmissible e' :=
   h hs he hex
 
-/-- An explicit environmental exchange can support a safe continuation. -/
+/-- Every admissible state/environment pair has a safe, admissible continuation. -/
 def SupportsMaintenance (S : OpenSystem)
     (safe : S.internal.State → Prop) : Prop :=
   ∀ ⦃s e⦄, S.internal.admissible s →
     S.environmentAdmissible e →
-    ∃ s' e', S.exchange s e s' e' ∧ safe s'
+    ∃ s' e', S.exchange s e s' e' ∧
+      S.internal.admissible s' ∧ S.environmentAdmissible e' ∧ safe s'
 
 end OpenSystem
 end BioLib

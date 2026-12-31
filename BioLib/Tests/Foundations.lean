@@ -20,6 +20,14 @@ example (A B : DynamicalSystem)
     (A.product B).IsInvariant (fun p => PA p.1 ∧ PB p.2) :=
   DynamicalSystem.product_invariant A B PA PB hA hB
 
+example (A B : DynamicalSystem)
+    (compatible : (A.states.State × B.states.State) →
+      (A.states.State × B.states.State) → Prop)
+    (PA : A.states.State → Prop) (PB : B.states.State → Prop)
+    (hA : A.IsInvariant PA) (hB : B.IsInvariant PB) :
+    (A.coupled B compatible).IsInvariant (fun p => PA p.1 ∧ PB p.2) :=
+  DynamicalSystem.coupled_invariant A B compatible PA PB hA hB
+
 example (S : DynamicalSystem) (safe : S.states.State → Prop)
     (x : S.states.State) (hs : safe x) (hl : S.step x x) :
     ∀ n, S.ViableFor safe n x :=
@@ -49,8 +57,8 @@ example (C : StochasticInformationChannel Bool Bool) (x : Bool) :
   StochasticInformationChannel.output_mass_one C x
 
 example (M : StructuralCausalModel Bool Bool)
-    (target : Bool) (value : Bool) (assignment : Bool → Bool) :
-    M.intervene target value assignment target = value :=
-  StructuralCausalModel.intervene_target M target value assignment
+    (target : Bool) (value : Bool) :
+    (M.intervene target value).evaluate target = value :=
+  StructuralCausalModel.intervene_target M target value
 
 end BioLib.Tests

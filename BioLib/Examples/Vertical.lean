@@ -44,10 +44,10 @@ def identityFlow : ContinuousEvolution ℝ where
 
 example : identityFlow.evolve 12 7 = 7 := rfl
 
-/-- A trivial automaton exercises the mode/guard/reset interface. -/
 def trivialHybrid : HybridAutomaton Bool ℝ where
   flow := fun _ => identityFlow
   invariant := fun _ _ => True
+  flow_preserves_invariant := by intro mode x t h; trivial
   guard := fun _ _ _ => True
   reset := fun _ _ x => x
   reset_preserves_invariant := by intro m m' x hInv hGuard; trivial
