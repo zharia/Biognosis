@@ -29,7 +29,7 @@ jobs:
           from pathlib import Path
           root = Path("site")
           required = [
-              "index.html", "pillars.html", "biolib.html",
+              "index.html", "pillars.html", "biolib.html", "palette.html",
               "science.html", "research.html", "contribute.html",
               "assets/site.css", "assets/site.js", "assets/favicon.svg",
           ]
