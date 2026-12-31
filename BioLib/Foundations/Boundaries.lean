@@ -95,9 +95,9 @@ theorem persistentlyViable_of_supportsMaintenance (S : OpenSystem)
   DynamicalSystem.persistentlyViable_of_invariant_and_total
     (S.maintenanceSystem safe) safe
     (S.maintenanceSystem_safe_invariant safe)
-    (fun hsafeState =>
+    (fun {x} (hx : safe x) =>
       S.maintenanceSystem_total_of_supportsMaintenance safe hMaint
-        (hsafeAdmissible hsafeState))
+        (hsafeAdmissible hx))
     hsafe
 
 end OpenSystem
