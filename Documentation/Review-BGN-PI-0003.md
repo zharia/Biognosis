@@ -29,7 +29,7 @@
 
 **Finding:** the first maintenance predicate required a safe successor but did not require successor admissibility for the internal state and environment.
 
-**Disposition:** corrected. `SupportsMaintenance` now requires the exchange relation, internal admissibility, environmental admissibility and the safe-state predicate at the successor.
+**Disposition:** corrected. `OpenSystem` now requires a nonempty admissible environment witness. `SupportsMaintenance` requires the exchange relation, internal admissibility, environmental admissibility and the safe-state predicate at the successor. It induces an internal safe transition system; all-finite-horizon viability follows when safe states are explicitly assumed internally admissible.
 
 ### 5. Composition
 
