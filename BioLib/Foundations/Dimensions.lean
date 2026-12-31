@@ -1,4 +1,4 @@
-import Mathlib
+import Mathlib.Basic.Real.Basic
 
 /-!
 # Dimension-indexed quantities
