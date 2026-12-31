@@ -6,7 +6,7 @@ Biognosis is a scientific research monorepo. BioLib is its primary Lean 4 librar
 
 ## Mathematical and systems foundations
 
-Mathlib is the default source of general mathematical infrastructure. BioLib adds semantically bounded interfaces: state spaces and admissibility; entity identity; non-geometric boundaries; open-system exchange; transition relations, reachability and invariants; independent and constrained composition; discrete and continuous-time dynamics; discrete stochastic kernels; hybrid automata; observables and measurement; parameter uncertainty and identifiability; structural causal models and interventions; dimension-indexed quantities; resource balances; information channels; and finite-horizon viability.
+Mathlib is the default source of general mathematical infrastructure. BioLib adds semantically bounded interfaces: state spaces and admissibility; entity identity; non-geometric boundaries; open-system exchange; transition relations, reachability and invariants; independent and constrained composition; discrete and continuous-time dynamics; discrete stochastic kernels; hybrid automata; observables and measurement; parameter uncertainty and identifiability; acyclic structural causal models with well-founded evaluation and interventions; dimension-indexed quantities; resource and energy balances; relational and probabilistic information channels; and finite-horizon viability.
 
 Important boundaries:
 - A product is synchronous; a constrained composition includes an explicit joint compatibility relation.
