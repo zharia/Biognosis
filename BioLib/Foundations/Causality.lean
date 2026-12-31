@@ -30,17 +30,21 @@ variable {Variable : Type u} {Value : Type v} [DecidableEq Variable]
 
 /-- Evaluate an acyclic structural model in parent-before-child order. -/
 noncomputable def evaluate (M : StructuralCausalModel Variable Value)
-    [Inhabited Value] : Variable → Value :=
-  WellFounded.fix M.acyclic (fun node recurse =>
+    [Inhabited Value] : Variable → Value := by
+  classical
+  exact WellFounded.fix M.acyclic (fun node recurse =>
     M.equation node (fun parent =>
       if h : parent ∈ M.parents node then recurse parent h else default))
 
 theorem evaluate_satisfies_equation (M : StructuralCausalModel Variable Value)
     [Inhabited Value] (node : Variable) :
     M.evaluate node = M.equation node M.evaluate := by
+  classical
+  unfold evaluate
+  rw [WellFounded.fix_eq]
   apply M.depends_only_on_parents
   intro parent hparent
-  simp [evaluate, WellFounded.fix_eq, hparent]
+  simp [hparent]
 
 /-- The intervention model replaces the target equation and preserves the DAG. -/
 def intervene (M : StructuralCausalModel Variable Value)
