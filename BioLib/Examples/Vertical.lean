@@ -57,7 +57,7 @@ def booleanCausalModel : StructuralCausalModel Bool Bool where
     cases node with
     | false => rfl
     | true =>
-        have hzero : x false = y false := hparents false (by simp [parents])
+        have hzero : x false = y false := hparents false (by simp)
         exact hzero
   acyclic := by
     intro child
@@ -65,11 +65,11 @@ def booleanCausalModel : StructuralCausalModel Bool Bool where
     | false =>
         apply Acc.intro
         intro parent h
-        simp [parents] at h
+        simp at h
     | true =>
         apply Acc.intro
         intro parent h
-        have hparent : parent = false := by simpa [parents] using h
+        have hparent : parent = false := by simpa using h
         subst parent
         apply Acc.intro
         intro parent h
