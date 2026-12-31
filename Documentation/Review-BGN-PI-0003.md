@@ -68,3 +68,4 @@ Finite-horizon viability is explicit. All-finite-horizons viability follows from
 ## Review conclusion
 
 The abstraction boundaries are materially more precise after the corrections above. The implemented core is suitable for continued domain formalisation once the exact latest CI and axiom-audit gates pass. BGN-PI-0003 must not be marked fully complete until the post-review build is green and the independent mathematical review is recorded.
+
