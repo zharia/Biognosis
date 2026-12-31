@@ -9,9 +9,10 @@ example (S : DynamicalSystem) (x : S.states.State) :
 example (S : DynamicalSystem) {x y : S.states.State}
     (h : S.step x y) : S.Reachable x y := .step h
 
-example : BioLib.Examples.integratedDynamics.step (2, true) (3, false) := by
-  simp [BioLib.Examples.integratedDynamics, BioLib.Examples.resourceDynamics,
-    BioLib.Examples.signalDynamics, DynamicalSystem.product]
+example : BioLib.Examples.integratedDynamics.step ((2 : Nat), true) ((3 : Nat), false) := by
+  dsimp [BioLib.Examples.integratedDynamics, DynamicalSystem.product,
+    BioLib.Examples.resourceDynamics, BioLib.Examples.signalDynamics]
+  norm_num
 
 example (S : DynamicalSystem) (P : S.states.State → Prop)
     (hInv : S.IsInvariant P) {x y : S.states.State}
