@@ -318,4 +318,3 @@ Do not mark the increment complete while any mandatory acceptance criterion is u
 - The final BioLib CI and isolated migration probe runs are still queued with no runner assigned. GitHub's official status page reports an Actions run-start-delay incident caused by a backlog of runner-update events and says mitigation is being rolled out: https://www.githubstatus.com/.
 - This is an external execution blocker, not a reported Lean build failure. Do not mark S0/S1 or migration probes green until the jobs actually start and finish.
 - Final source commit before this log update: `5da67f03babb9ae16fa26cac83e0d4c076c6d31f`. Latest CI evidence and the run links are maintained in the integration-results record.
-
