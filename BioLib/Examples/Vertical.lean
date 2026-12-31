@@ -96,6 +96,28 @@ def increment : DiscreteEvolution Nat where
 
 example : increment.iterate 3 0 = 3 := by decide
 
+/-- A resource process and a Boolean signal process are distinct model classes. -/
+def resourceDynamics : DynamicalSystem where
+  states := StateSpace.unrestricted Nat
+  step := fun before after => after = before + 1
+
+def signalDynamics : DynamicalSystem where
+  states := StateSpace.unrestricted Bool
+  step := fun before after => after = !before
+
+/-- Their synchronous product is a genuinely cross-domain composite system. -/
+def integratedDynamics := resourceDynamics.product signalDynamics
+
+example : integratedDynamics.step (2, true) (3, false) := by
+  simp [integratedDynamics, resourceDynamics, signalDynamics, DynamicalSystem.product]
+
+/-- The same components can be coupled by a joint resource-bound constraint. -/
+def boundedIntegratedDynamics :=
+  resourceDynamics.coupled signalDynamics (fun _ after => after.1 ≤ 10)
+
+example : boundedIntegratedDynamics.step (2, true) (3, false) := by
+  simp [boundedIntegratedDynamics, resourceDynamics, signalDynamics, DynamicalSystem.coupled]
+
 def identityFlow : ContinuousEvolution ℝ where
   evolve := fun _ x => x
   evolve_zero := by intro x; rfl

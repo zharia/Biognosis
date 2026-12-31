@@ -20,6 +20,7 @@ foundational theorems in the Lean build.
 #print axioms BioLib.StructuralCausalModel.intervene_target
 #print axioms BioLib.StructuralCausalModel.intervene_recomputes_other_equations
 #print axioms BioLib.parameter_eq_of_observation_eq
+#print axioms BioLib.Observable.state_eq_of_equal_observation
 #print axioms BioLib.OpenSystem.exchange_preserves_admissibility
 #print axioms BioLib.ResourceBalance.total_conserved
 #print axioms BioLib.EnergyBalance.energy_accounting

@@ -9,6 +9,10 @@ example (S : DynamicalSystem) (x : S.states.State) :
 example (S : DynamicalSystem) {x y : S.states.State}
     (h : S.step x y) : S.Reachable x y := .step h
 
+example : BioLib.Examples.integratedDynamics.step (2, true) (3, false) := by
+  simp [BioLib.Examples.integratedDynamics, BioLib.Examples.resourceDynamics,
+    BioLib.Examples.signalDynamics, DynamicalSystem.product]
+
 example (S : DynamicalSystem) (P : S.states.State → Prop)
     (hInv : S.IsInvariant P) {x y : S.states.State}
     (hReach : S.Reachable x y) (hx : P x) : P y :=
@@ -55,6 +59,10 @@ example (K : StochasticEvolution Bool) (x : Bool) :
 example (C : StochasticInformationChannel Bool Bool) (x : Bool) :
     ∑' y, C.transmit x y = 1 :=
   StochasticInformationChannel.output_mass_one C x
+
+example (O : Observable Nat Bool) (h : O.Separating) {x y : Nat}
+    (heq : O.measure x = O.measure y) : x = y :=
+  O.state_eq_of_equal_observation h heq
 
 example (M : StructuralCausalModel Bool Bool)
     (target : Bool) (value : Bool) :

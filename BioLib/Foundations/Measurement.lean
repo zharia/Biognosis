@@ -34,6 +34,15 @@ def equivalentUnder (O : Observable State Observation) (x y : State) : Prop :=
 theorem equivalentUnder_refl (O : Observable State Observation) (x : State) :
     O.equivalentUnder x x := rfl
 
+/-- An observable separates states when no distinct states share a reading. -/
+def Separating (O : Observable State Observation) : Prop :=
+  Function.Injective O.measure
+
+theorem state_eq_of_equal_observation (O : Observable State Observation)
+    (h : O.Separating) {x y : State}
+    (heq : O.measure x = O.measure y) : x = y :=
+  h heq
+
 end Observable
 
 def Identifiable {Parameter : Type u} {Observation : Type v}
