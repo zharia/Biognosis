@@ -25,9 +25,15 @@ example (S : DynamicalSystem) (safe : S.states.State → Prop)
     ∀ n, S.ViableFor safe n x :=
   DynamicalSystem.viableFor_of_safe_self_loop S safe x hs hl
 
+example (S : DynamicalSystem) (safe : S.states.State → Prop)
+    (hinv : S.IsInvariant safe)
+    (htotal : ∀ ⦃x⦄, safe x → ∃ y, S.step x y)
+    {x : S.states.State} (hx : safe x) :
+    S.PersistentlyViable safe x :=
+  S.persistentlyViable_of_invariant_and_total safe hinv htotal hx
+
 example (R : ResourceBalance Nat) :
-    R.before + R.inflow = R.after + R.outflow :=
-  R.balanced
+    R.before + R.inflow = R.after + R.outflow := R.balanced
 
 example (K : StochasticEvolution Bool) (x : Bool) :
     ∑' y, K.kernel x y = 1 :=

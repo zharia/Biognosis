@@ -1,35 +1,30 @@
 #!/usr/bin/env python3
-"""Static assurance gate for the production Lean surface.
+"""Static assurance gate for production, examples, and test Lean sources.
 
-This is deliberately a conservative source audit, not a substitute for Lean's
-kernel or theorem-level axiom inspection. It rejects proof holes and explicit
-axiom/unsafe declarations in production BioLib modules.
+This source scan is intentionally conservative and complements (never replaces)
+Lean kernel checking and theorem-level axiom inspection.
 """
 from pathlib import Path
 import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "BioLib"
-FILES = sorted(SOURCE.rglob("*.lean"))
+FILES = sorted((ROOT / "BioLib").rglob("*.lean"))
+FILES += [ROOT / "BioLib.lean", ROOT / "BioLibTests.lean"]
+FILES = [p for p in FILES if p.is_file()]
 if not FILES:
-    print("No production Lean files found", file=sys.stderr)
+    print("No Lean source files found", file=sys.stderr)
     raise SystemExit(1)
 
 def strip_comments(text: str) -> str:
-    out = []
-    i = 0
-    depth = 0
+    out, i, depth = [], 0, 0
     while i < len(text):
         if depth == 0 and text.startswith("/-", i):
-            depth = 1
-            i += 2
+            depth, i = 1, i + 2
         elif depth and text.startswith("/-", i):
-            depth += 1
-            i += 2
+            depth, i = depth + 1, i + 2
         elif depth and text.startswith("-/", i):
-            depth -= 1
-            i += 2
+            depth, i = depth - 1, i + 2
         elif depth == 0 and text.startswith("--", i):
             end = text.find("\n", i)
             if end < 0:
@@ -60,4 +55,4 @@ if violations:
     print("\n".join(violations))
     raise SystemExit(1)
 
-print(f"Lean source assurance audit passed: {len(FILES)} production modules; no proof holes, explicit axioms, or unsafe declarations.")
+print(f"Lean source assurance audit passed: {len(FILES)} Lean source files; no proof holes, explicit axioms, or unsafe declarations.")
