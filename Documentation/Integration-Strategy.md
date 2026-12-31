@@ -1,6 +1,6 @@
 # External Formalisation Integration Strategy
 
-**Review snapshot:** 2026-12-30  
+**Review snapshot:** 2026-12-30
 **Status:** Initial technical assessment; dependency decisions are provisional until BioLib integration builds are verified.
 
 ## 1. Governing policy: reuse before redefinition
