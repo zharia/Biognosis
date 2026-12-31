@@ -89,7 +89,7 @@ The source contains the expected nucleotide, amino-acid, transcription, translat
 - Static source audit of all seven BioLib Lean files found no `sorry` or `admit` tokens and no duplicate declaration names.
 - Upstream baseline CI is green for the exact reviewed CRNT-Lean commit ([run 41677887006](https://github.com/marpaia/crnt-lean/actions/runs/41677887006)) and GRN-Lean commit ([run 29940342145](https://github.com/marpaia/grn-lean/actions/runs/29940342145)); Physlib's pinned revision has a successful build/cache workflow ([run 52771798054](https://github.com/leanprover-community/physlib/actions/runs/52771798054)). These upstream runs do not replace BioLib's own integration CI.
 - No local Lean/Lake executable was available in the execution environment; therefore a local clean build could not be performed.
-- CI is the authoritative remaining check for the final commit. The current BioLib and compatibility jobs are queued without runner assignment during GitHub's reported Actions run-start-delay incident; do not report the increment as fully green until those workflows have completed successfully.
+- The latest BioLib CI is tracked independently under BGN-PI-0003. The CRNT migration probe [run 53026318144](https://github.com/zharia/Biognosis/actions/runs/53026318144) failed before compilation because the isolated checkout had no `lake-manifest.json`; this is a workflow setup defect, not evidence of CRNT incompatibility. The workflow now installs the pinned Lean toolchain and runs `lake update` to generate the manifest before invoking `lean-action`. The corrected CRNT/GRN probe is pending execution. Do not claim upstream compatibility until both build and conformance gates pass.
 
 ## 7. Explicit limitations and follow-on work
 
