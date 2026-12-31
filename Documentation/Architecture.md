@@ -2,50 +2,26 @@
 
 ## Purpose
 
-Biognosis is a scientific research monorepo. BioLib is its primary Lean 4 library. The repository is broader than the code: scientific literature, evidence records, research programmes, conceptual definitions and formal results must remain connected.
+Biognosis is a scientific research monorepo. BioLib is its primary Lean 4 library. Scientific literature, evidence records, research programmes, conceptual definitions and formal results remain connected while retaining distinct epistemic roles.
 
-The architecture must support reusable abstraction across biological domains and possible substrates while keeping formal models accountable to evidence and explicit assumptions.
+## Mathematical and systems foundations
 
-## Repository layers
+Mathlib is the default source of general mathematical infrastructure. BioLib adds semantically bounded interfaces: state spaces and admissibility; entity identity; non-geometric boundaries; open-system exchange; transition relations, reachability and invariants; independent and constrained composition; discrete and continuous-time dynamics; discrete stochastic kernels; hybrid automata; observables and measurement; parameter uncertainty and identifiability; structural causal models and interventions; dimension-indexed quantities; resource balances; information channels; and finite-horizon viability.
 
-### Mathematical dependency layer
+Important boundaries:
+- A product is synchronous; a constrained composition includes an explicit joint compatibility relation.
+- An open exchange relation does not imply conservation unless a model states it.
+- A continuous flow requires identity, composition and continuous orbits, not differentiability or an ODE.
+- A PMF kernel is discrete and normalised by Mathlib; no continuous measurable kernel is implied.
+- Hybrid guards and resets do not prove non-Zeno time progress.
+- Measurement differs from latent state; set uncertainty differs from probability.
+- Causal interventions are structural-model operations, not observational associations.
+- Dimension indices prevent cross-dimension arithmetic; canonical units and conversions require a metrology layer.
+- Finite-horizon viability is not infinite persistence.
 
-Mathlib is the default source of general mathematical infrastructure. BioLib should add biological and systems-oriented abstractions, not duplicate established algebra, topology, analysis, probability or category-theoretic developments.
+## Scientific and research infrastructure
 
-Other Lean libraries may be adopted where their abstractions are mature, compatible and appropriately licensed. Adoption is an explicit architectural decision.
-
-### BioLib foundations
-
-The foundational layer is substrate-neutral and should make as few ontological commitments as possible. The current implemented surface includes state spaces, admissibility, entity identity, non-geometric boundaries, open-system exchange, transition relations, reachability, invariants, synchronous product composition, discrete evolution, continuous-time flows, observables, set-valued measurement, epistemic parameter sets, resource balances, relational information channels and finite-horizon viability.
-
-These abstractions have deliberately bounded semantics. A product system is synchronous and independent; open-system exchange does not imply conservation; a continuous flow requires identity, composition and continuous orbits but not differentiability; measurement is not state; uncertainty sets are not probability distributions; and finite-horizon viability is not infinite persistence.
-
-### Physical and informational processes
-
-This layer represents processes that may occur in biological systems but are not, by themselves, sufficient definitions of life: matter and chemical species; reaction networks and kinetics; energy, work and dissipation; information, encoding and transmission; continuous, discrete and stochastic dynamics; spatial, temporal and network structures.
-
-### Biological organisation
-
-Domain modules may include genetics, gene regulation, metabolism, cellular organisation, morphogenesis, evolution, neural systems, communication and ecology. A domain module must state empirical scope and mathematical assumptions. Terrestrial biology is a rich evidence base, not a universal ontological constraint.
-
-### System properties and integrated models
-
-Properties such as persistence, viability, adaptation, regulation, homeostasis and emergence require careful definitions; their meanings vary by discipline. Integrated models may compose modules across scales or substrates. Validity depends on component assumptions and bridge results.
-
-## Scientific infrastructure
-
-The `Science/` tree is first-class:
-- `References/` maintains stable bibliographic records.
-- `Evidence/` maintains atomic claims and evidence status.
-- `Concepts/` maintains terminology and ontology decisions.
-
-A reference is not a claim. A claim is not automatically a theorem. A theorem is not empirical confirmation. Provenance links these artefacts without collapsing their epistemic status.
-
-## Research infrastructure
-
-The `Research/` tree records programmes, milestones, sprints, reviews and reports. A programme can span multiple BioLib modules; a module can support multiple programmes.
-
-Research records should specify the question, rationale, scope, exclusions, hypotheses, literature, mathematical/formalisation objectives, validation, acceptance criteria, dependencies and completion evidence.
+The `Science/` tree maintains references, atomic evidence claims and concepts. A reference is not a claim; a claim is not automatically a theorem; a theorem is not empirical confirmation. The `Research/` tree records programmes, milestones, reviews and reproducibility.
 
 ## Dependency direction
 
@@ -60,31 +36,19 @@ BioLib biological domains
   ↓
 BioLib integrated models and properties
 
-Science + Research
-  ↕ provenance and research links
-BioLib declarations, examples and theorem results
+Science + Research ↔ provenance and research links
 ```
 
-Lean modules must not depend on prose research records at compile time. Scientific provenance is maintained through documentation and structured metadata.
+Lean modules do not depend on prose research records at compile time. Provenance is maintained in documentation and structured metadata.
 
-## Package strategy
+## Package and release strategy
 
-Start with one Lake package and one monorepo. Do not split into multiple packages until concrete dependency, release or maintenance constraints justify it. Keep imports modular so future extraction remains possible.
+Keep one Lake package until concrete dependency or maintenance constraints justify splitting it. The public `BioLib` root exposes stable foundational APIs; the test root imports examples and theorem tests. Experimental modules must not enter the public root before their semantics and verification are adequate.
 
-The public root import `BioLib` exposes stable foundational APIs. Experimental or incomplete work must not be re-exported until it meets acceptance criteria.
+Physlib is adopted narrowly at its pinned revision. CRNT-Lean and GRN-Lean remain deferred pending compatible migration and direct-use verification. Unlicensed source code is not copied.
 
 ## Computational and proof boundary
 
-Executable numerical models and machine-checked proofs serve different purposes. Floating-point simulation, numerical optimisation and data analysis may be essential, but they are not automatically proofs of mathematical properties.
+Numerical simulation, floating-point computation and machine-checked proofs serve different purposes. A proof establishes a conditional mathematical statement; it does not validate empirical premises. Record assumptions, units, data, seeds, numerical error and provenance for computational results.
 
-Where computation is used, state semantics and numerical assumptions; record parameters, units, data, seeds and environment; quantify numerical error where relevant; distinguish approximate results from exact certificates; prove soundness of certificates where they establish propositions.
-
-## Specialist libraries and upstream reuse
-
-BioLib is a compositional layer over Mathlib and selected specialist Lean libraries, not a replacement for them. The default is to reuse an upstream definition directly when its semantics fit. BioLib may add adapters, aliases, bridge theorems or domain-specific extensions, but must not introduce structurally duplicate types solely to obtain a local namespace.
-
-Physlib is adopted narrowly at exact commit `cd4d4e0bf5056da7e13cb1b739535c4a08d4cb39`. CRNT-Lean and GRN-Lean remain deferred pending compatible migration and direct-use verification. Genetic-code source code remains excluded pending licence permission.
-
-## Architecture evolution
-
-Material changes require an Architecture Decision Record under `Documentation/Decisions/`.
+Material architecture changes require an Architecture Decision Record.

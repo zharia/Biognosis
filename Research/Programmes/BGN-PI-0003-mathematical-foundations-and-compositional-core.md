@@ -1,7 +1,7 @@
 # BGN-PI-0003 — Mathematical Foundations and Compositional Core
 
 - **Type:** Programme increment under BGN-RP-0001
-- **Status:** Active implementation; foundation release review outstanding
+- **Status:** Active implementation; final verification and independent review outstanding
 - **Priority:** Critical / foundational
 - **Owner:** Biognosis maintainers
 - **Created:** 2026-12-31
@@ -9,77 +9,77 @@
 - **Parent:** [BGN-RP-0001](BGN-RP-0001-foundation.md)
 - **Predecessor:** [BGN-PI-0002](BGN-PI-0002-upstream-formalisation-integration.md)
 
-## Objective and completion principle
+## Objective
 
-Establish a small, semantically precise, machine-checked and compositional mathematical foundation. Completion requires useful theorems, multiple distinct examples, clean builds, proof/dependency audits, documentation and independent review. A catalogue of definitions or a green CI run alone is insufficient.
+Establish a small, semantically precise, machine-checked and compositional mathematical foundation. Completion requires useful theorems, distinct examples, clean builds, proof/dependency audits, documentation and independent review. A catalogue of definitions or a green CI run alone is insufficient.
 
-## Implemented work
+## Work-package status
 
 ### M0 — Baseline and coverage audit
-- [x] Inspected the full Lean source/test roots and pinned Lean/Mathlib manifest.
-- [x] Baseline commit `546e0ed5c0d504769a97dcf2f4171409a5284935` passed CI run [53023234371](https://github.com/zharia/Biognosis/actions/runs/53023234371): Lean build and scientific metadata jobs both succeeded.
-- [x] Inventoried the original public declarations and identified reuse boundaries.
+- [x] Inspected the Lean source/test roots and pinned Lean/Mathlib manifest.
+- [x] Baseline commit `546e0ed5c0d504769a97dcf2f4171409a5284935` passed CI [53023234371](https://github.com/zharia/Biognosis/actions/runs/53023234371).
+- [x] Inventoried the original public declarations and upstream reuse boundaries.
 - [x] Published [Mathematical Coverage and Reuse Audit](../../Documentation/Mathematical-Coverage-BGN-PI-0003.md).
 
 ### M1 — Identity, boundaries and environments
-- [x] Added `SystemIdentity` as an explicit equivalence relation on entities, distinct from equality of states.
-- [x] Added non-geometric `SystemBoundary`.
-- [x] Added `OpenSystem` with internal state, environment admissibility and exchange relation.
-- [x] Added a well-formedness predicate and theorem exposing admissibility preservation as an explicit assumption.
+- [x] Entity identity is an explicit equivalence relation, distinct from state equality.
+- [x] Non-geometric component boundary predicate.
+- [x] Open system with internal/environment admissibility and exchange relation.
+- [x] Well-formedness condition and admissibility-preservation theorem.
 
 ### M2 — Interaction and composition
-- [x] Added a synchronous product construction for independent transition systems.
-- [x] Proved product step and admissibility characterisations.
-- [x] Proved component invariant preservation under product composition.
-- [x] Proved reachability projection to both components.
-- [ ] General coupled/shared-resource composition remains separate; it requires an explicit joint relation and compatibility semantics.
+- [x] Synchronous independent product.
+- [x] Constrained composition with explicit joint compatibility predicate.
+- [x] Product admissibility/step characterisations.
+- [x] Product and constrained-product invariant-preservation theorems.
+- [ ] More general hierarchical/n-ary composition remains a candidate for a later extension; binary composition is the primitive.
 
 ### M3 — Dynamical regimes
-- [x] Added deterministic discrete-time evolution and iteration.
-- [x] Added continuous-time flow interface with identity, semigroup law and continuous orbits.
-- [ ] Probability kernels and measurable Markov dynamics remain unimplemented.
-- [ ] Hybrid automata, guards, resets and time-progress semantics remain unimplemented.
-- [ ] ODE/vector-field existence and uniqueness theory remains outside this core.
+- [x] Deterministic discrete-time evolution and iteration.
+- [x] Continuous-time topological flow with identity and semigroup laws.
+- [x] Discrete stochastic transition kernel using Mathlib `PMF` and its normalisation theorem.
+- [x] Hybrid automaton interface with mode-indexed flow, guards, resets and reset-invariant theorem.
+- [ ] Continuous-state measurable Markov kernels, ODE existence/uniqueness and non-Zeno/time-divergence theorems remain outside the current core.
 
-### M4 — Observables and uncertainty
-- [x] Added deterministic observables and set-valued measurement relations.
-- [x] Added nonempty parameter uncertainty sets.
-- [ ] Causal models, intervention semantics, identifiability and observability results remain open.
-- [ ] Dimensional/unit-safe measurement conventions remain open.
+### M4 — Observables, measurement, uncertainty and causality
+- [x] Deterministic observable and set-valued measurement relation.
+- [x] Nonempty epistemic parameter-uncertainty sets.
+- [x] Structural identifiability predicate and injectivity theorem.
+- [x] Structural causal model with parent dependence, well-founded acyclicity and intervention operator.
+- [ ] Empirical causal discovery, counterfactual inference and statistical identifiability remain outside the mathematical core.
 
 ### M5 — Physical and informational processes
-- [x] Added additive resource balance equation.
-- [x] Added relational information channel with separate input/output types.
-- [x] Added distinct open-reservoir and information-channel examples.
-- [ ] Dimensional analysis, energy/entropy, thermodynamics and specialised reaction-network semantics remain open and upstream-gated.
+- [x] Additive resource-balance equation.
+- [x] Relational information channel with separate input/output types.
+- [x] Dimension-indexed physical magnitude type.
+- [ ] Unit conversion/metrology, energy/entropy, thermodynamic laws and reaction-network kinetics remain domain extensions; CRNT integration remains gated by BGN-PI-0002.
 
 ### M6 — Viability and persistence
-- [x] Added finite-horizon viability predicate.
-- [x] Proved safe self-loop viability for every finite horizon.
-- [x] Proved invariant safety along reachability.
-- [ ] Infinite-horizon viability, robust persistence and resource-constrained self-maintenance remain open.
+- [x] Finite-horizon viability predicate and safe self-loop theorem.
+- [x] Invariant safety along reachability.
+- [ ] Infinite-horizon viability and resource-constrained self-maintenance remain open; finite-horizon viability is not presented as a substitute.
 
 ### M7 — Integration and release review
-- [x] Added separate open-resource and information-channel vertical fixtures.
-- [x] Added semantic tests for composition, resource balance and viability.
-- [ ] Run final CI on the completed source commit and resolve all failures.
-- [ ] Complete proof/axiom/dependency/licence audit against final tree.
-- [ ] Obtain independent mathematical review and record disposition.
-- [ ] Complete clean-checkout reproducibility check and publish final release decision.
+- [x] Distinct open-resource and information-channel fixtures.
+- [x] Discrete, continuous and stochastic interface tests.
+- [x] Proof-hole/axiom/unsafe-source audit added to CI.
+- [ ] Final post-change CI must pass on the exact head commit.
+- [ ] Independent mathematical review and disposition.
+- [ ] Clean-checkout reproducibility and release decision.
 
-## Semantic boundaries and deferred work
+## Semantics and exclusions
 
-The exact semantics and limitations are in [the mathematical coverage audit](../../Documentation/Mathematical-Coverage-BGN-PI-0003.md). In particular, stochastic kernels, hybrid automata, general ODE theory, causal inference, dimensional analysis and infinite-horizon persistence are not claimed as implemented. They require separate specifications and appropriate Mathlib reuse. This increment does not define life.
+Exact implemented semantics and limits are recorded in the [coverage audit](../../Documentation/Mathematical-Coverage-BGN-PI-0003.md). The increment does not claim a universal definition of life, a general simulator, empirical validation, continuous-state probability kernels, ODE theory, statistical causal discovery, unit conversion, thermodynamic closure or infinite-horizon persistence.
 
-## Verification and progress log
+## Progress log
 
-### 2026-12-31 — M0 audit and foundational implementation batch
+### 2026-12-31 — Baseline audit and implementation batches
 
-- Added modular Lean foundations for boundaries/open systems, synchronous composition, discrete and continuous-time evolution, measurement/uncertainty, resource and information interfaces, and bounded viability.
-- Added distinct vertical fixtures and semantic tests.
-- Added coverage/reuse audit and updated architecture, roadmap and public project status.
-- Baseline CI was green before these changes. The implementation batch is **awaiting CI**; no post-change compilation claim is made here.
+- Baseline CI passed at `546e0ed5c0d504769a97dcf2f4171409a5284935`.
+- Added identity/boundary/open-system semantics; independent and constrained composition; discrete, continuous, stochastic and hybrid interfaces; measurement, uncertainty, identifiability and causal models; dimension-indexed quantities; resource and information interfaces; and finite-horizon viability.
+- Added vertical examples, theorem tests, coverage/reuse audit, architecture and roadmap updates, and a static source assurance gate in CI.
+- First implementation CI exposed Lean syntax/import/proof issues; fixes were applied. Do not infer final verification until the latest run completes.
 
 ## Completion report
 
-To be filled only after M7 release gates pass. Exact commit, workflow evidence, audit results, review disposition and accepted limitations must be recorded.
+Record exact release commit, successful workflow runs, theorem/axiom/dependency audit, independent review, accepted deferrals and remaining limitations only after M7 gates pass.

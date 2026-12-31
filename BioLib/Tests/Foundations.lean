@@ -1,14 +1,6 @@
 import BioLib
 import BioLib.Examples.Vertical
 
-/-!
-# Foundational tests
-
-The test root exercises system admissibility, transitions, invariants,
-composition, continuous/discrete interfaces, measurement, resource accounting,
-information channels and bounded viability.
--/
-
 namespace BioLib.Tests
 
 example (S : DynamicalSystem) (x : S.states.State) :
@@ -36,5 +28,14 @@ example (S : DynamicalSystem) (safe : S.states.State → Prop)
 example (R : ResourceBalance Nat) :
     R.before + R.inflow = R.after + R.outflow :=
   R.balanced
+
+example (K : StochasticEvolution Bool) (x : Bool) :
+    ∑' y, K.kernel x y = 1 :=
+  StochasticEvolution.transition_mass_one K x
+
+example (M : StructuralCausalModel Bool Bool)
+    (target : Bool) (value : Bool) (assignment : Bool → Bool) :
+    M.intervene target value assignment target = value :=
+  StructuralCausalModel.intervene_target M target value assignment
 
 end BioLib.Tests

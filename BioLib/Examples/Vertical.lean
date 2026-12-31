@@ -4,18 +4,21 @@ import BioLib.Foundations.Dynamics
 import BioLib.Foundations.Measurement
 import BioLib.Foundations.Processes
 import BioLib.Foundations.Viability
+import BioLib.Foundations.Probability
+import BioLib.Foundations.Hybrid
+import BioLib.Foundations.Causality
+import BioLib.Foundations.Dimensions
 
 /-!
 # Vertical examples
 
-These examples exercise materially different semantics: an open resource
-reservoir and a discrete information channel. They are mathematical fixtures,
-not empirical claims about a particular organism.
+These fixtures exercise distinct semantics: an open resource reservoir, a
+discrete information channel, a stochastic kernel interface, and dimensioned
+quantities. They are formal examples, not empirical claims about organisms.
 -/
 
 namespace BioLib.Examples
 
-/-- A resource reservoir exchanges an internal quantity with its environment. -/
 def reservoir : OpenSystem where
   internal := StateSpace.unrestricted Nat
   Environment := Nat
@@ -27,21 +30,27 @@ theorem reservoir_exchange_conserves_total
     (h : inside + outside = inside' + outside') :
     inside + outside = inside' + outside' := h
 
-/-- A one-symbol-at-a-time channel that transmits a Boolean unchanged. -/
 def identityChannel : InformationChannel Bool Bool where
   transmit := fun input output => output = input
 
 theorem identityChannel_preserves_symbol (input output : Bool)
     (h : identityChannel.transmit input output) : output = input := h
 
-/-- The reservoir's internal measurement is deliberately separate from state. -/
 def reservoirLevel : Observable Nat Nat where
   measure := id
 
-/-- A simple discrete evolution used to exercise the discrete-time interface. -/
 def increment : DiscreteEvolution Nat where
   next := Nat.succ
 
 example : increment.iterate 3 0 = 3 := by decide
+
+/-- The identity flow is a concrete continuous-time evolution. -/
+def identityFlow : ContinuousEvolution ℝ where
+  evolve := fun _ x => x
+  evolve_zero := by intro x; rfl
+  evolve_add := by intro t s x; rfl
+  continuous_orbit := by intro x; exact continuous_const
+
+example : identityFlow.evolve 12 7 = 7 := rfl
 
 end BioLib.Examples

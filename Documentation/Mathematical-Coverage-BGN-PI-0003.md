@@ -2,70 +2,61 @@
 
 **Audit date:** 2026-12-31
 **Baseline:** `main` at `546e0ed5c0d504769a97dcf2f4171409a5284935`
-**Baseline CI:** [53023234371](https://github.com/zharia/Biognosis/actions/runs/53023234371), both Lean build and scientific-metadata jobs succeeded.
+**Baseline CI:** [53023234371](https://github.com/zharia/Biognosis/actions/runs/53023234371), Lean and scientific-metadata jobs succeeded.
 
 ## Baseline inventory
 
-The pre-increment public library contained:
-- `StateSpace`: carrier plus admissibility predicate.
-- `DynamicalSystem`: state space plus one-step relation.
-- `Reachable`: reflexive/transitive closure of the one-step relation.
-- `IsInvariant` and `invariant_of_reachable`.
-- A narrow Physlib adapter with direct aliases for mass-density and velocity fields.
+The pre-increment public library contained `StateSpace`, `DynamicalSystem`, reflexive/transitive `Reachable`, `IsInvariant`, and `invariant_of_reachable`. A narrow Physlib adapter preserved upstream type identity for mass-density and velocity fields. The original test root exercised reachability, invariant preservation and Physlib direct use.
 
-The public declarations above were small and explicit. No existing public declarations were removed or renamed. The baseline test root exercised reflexive reachability, one-step reachability and invariant preservation, plus the Physlib direct-use checks.
+## Implemented coverage and decisions
 
-## Reuse and coverage decisions
-
-| Topic | Existing coverage / reuse target | BioLib decision in this increment | Limits |
-|---|---|---|---|
-| State carriers and predicates | Lean types; Mathlib predicates/sets | Retain `StateSpace` | No topology, finiteness or substrate implied |
-| Relations and reachability | Existing BioLib relation and inductive closure | Retain | Reachability is finite, reflexive/transitive closure |
-| Invariants | Existing BioLib theorem | Retain and extend by product result | One-step preservation is the premise |
-| Identity | Equivalence relations | Add explicit `SystemIdentity` | Identity of entities is not equality of states |
-| Boundary | Predicate over components | Add `SystemBoundary` | No geometry or fixed membership assumption |
-| Open systems | Explicit state/environment exchange relation | Add `OpenSystem` and well-formedness condition | Does not impose conservation without a domain law |
-| Composition | Product types and relations | Add synchronous product | Not arbitrary coupling; no shared-resource semantics |
-| Discrete dynamics | Endomorphism of state carrier | Add `DiscreteEvolution` and iteration | Deterministic discrete-time interface |
-| Continuous dynamics | Topological spaces and continuous maps | Add `ContinuousEvolution` flow interface | No differentiability, generator or ODE asserted |
-| Stochastic dynamics | Measure theory / probability measures | Defer probability-kernel formalisation | Requires a measurable-state and kernel specification; do not model it as unnormalised weights |
-| Hybrid dynamics | Product state and transition relations | Defer hybrid event/reset semantics | Requires explicit guards, reset maps and time-progress assumptions |
-| Observables | Functions and relations | Add deterministic observable and set-valued measurement | No statistical inference implied |
-| Epistemic uncertainty | Sets | Add nonempty parameter uncertainty set | Distinct from probability distributions and nondeterministic transitions |
-| Resource accounting | Additive commutative monoids | Add balance equation | Units and physical interpretation remain domain-specific |
-| Information channels | Relations between input/output alphabets | Add relational channel | No entropy, capacity or energy equivalence asserted |
-| Viability | Transition relation and predicate | Add finite-horizon viability | Infinite-horizon viability requires stronger assumptions |
-| Persistence/self-maintenance | Domain-specific dynamics and resource constraints | Bounded safety theorem and explicit open-system example | No universal persistence or life criterion claimed |
-| Topology/space | Mathlib topology | Used only for continuous orbit continuity | No spatial embedding is presumed |
+| Topic | Implementation / reuse | Semantics and limits |
+|---|---|---|
+| State and admissibility | Existing `StateSpace` | No topology, finiteness or substrate implied |
+| Identity | `SystemIdentity` equivalence relation | Entity identity is not state equality |
+| Boundary | `SystemBoundary` predicate | No spatial geometry required |
+| Open systems | `OpenSystem` exchange relation and well-formedness | Conservation is not implicit |
+| Reachability/invariants | Existing relation closure and preservation theorem | Finite relational reachability |
+| Independent composition | Synchronous product | Both component transitions occur together |
+| Constrained composition | Joint compatibility predicate plus component transitions | Captures explicit coupling constraints; no implicit shared-resource semantics |
+| Discrete dynamics | Deterministic successor and iteration | Natural-number time |
+| Continuous dynamics | Topological flow with identity, semigroup law and continuous orbits | No differentiability or ODE existence/uniqueness claimed |
+| Stochastic dynamics | Mathlib `PMF`-valued transition kernel | Discrete state distributions; no measurable continuous-state kernel |
+| Hybrid dynamics | Mode-indexed continuous flow, guards and reset maps | Zeno exclusion and time-divergence remain model-specific |
+| Observation | Deterministic observable and set-valued measurement relation | Latent state remains distinct from readings |
+| Uncertainty | Nonempty parameter set | Epistemic range, not probability |
+| Identifiability | Injective parameter-to-observation map | Structural criterion only; no statistical estimation claim |
+| Causality | Structural equations, parent sets, parent-dependence and well-founded acyclicity; intervention operator | Assignment-level semantics; no empirical causal discovery |
+| Resource accounting | Additive balance equation | Units remain domain-specific |
+| Information | Relational input/output channel | No entropy, capacity or energy equivalence claimed |
+| Dimensions | Dimension-indexed real magnitude | Canonical-unit convention; explicit metrology conversion remains open |
+| Viability | Finite-horizon safe continuation | No unqualified infinite persistence claim |
 
 ## Vertical examples
 
-1. **Open resource reservoir:** internal and environmental quantities exchange under a stated total-balance relation. This exercises environment coupling and resource accounting; it does not claim all physical exchange is conservative.
-2. **Information-bearing channel:** a Boolean identity channel preserves its symbol. This exercises input/output semantics without identifying information with physical energy.
-3. A deterministic discrete evolution and continuous flow interface exercise distinct time semantics.
+1. **Open resource reservoir:** internal and environmental quantities exchange under a stated total-balance relation. This exercises environment coupling and conservation as an explicit model law.
+2. **Information-bearing channel:** a Boolean identity channel preserves its symbol, without identifying information with physical energy.
+3. **Continuous and discrete fixtures:** a deterministic increment map and identity continuous flow exercise distinct time regimes.
+4. **Stochastic kernel test:** any Mathlib PMF-valued transition is shown to have total mass one by the upstream PMF theorem.
 
-The examples are formal fixtures. They demonstrate API use and type-level separation, not empirical validation.
+These are formal fixtures and API tests, not empirical validation.
 
-## Upstream integration
+## Upstream reuse and provenance
 
-- Mathlib remains the general mathematics source.
-- Physlib remains the only adopted specialist dependency. Its adapter remains narrow and its upstream type identity is retained.
-- CRNT-Lean and GRN-Lean remain deferred under the migration gates documented in BGN-PI-0002. No unsupported dependency was introduced.
-- No unlicensed source was copied.
+Mathlib supplies general topology, sets, algebra and discrete probability. The stochastic kernel directly uses Mathlib's `PMF` type, preserving its probability normalisation theorem. Physlib remains the only adopted specialist dependency at its pinned Apache-2.0 revision. CRNT-Lean and GRN-Lean remain gated on toolchain migration; no unverified dependency or unlicensed code is introduced.
 
-## Proof and assumption audit
+## Proof and source audit
 
-The newly introduced theorems are proved by definitional reduction, constructor fields, or induction on the explicitly defined finite reachability/viability relations. No additional axiom is introduced by the source in this increment. This statement is to be corroborated by the CI proof-audit script and Lean kernel build before M7 closure.
+The production source assurance script rejects `sorry`, `admit`, explicit axiom declarations and unsafe declarations. The Lean kernel build and test root remain authoritative for type correctness. The static script is not represented as a substitute for theorem-level axiom inspection.
 
-## Explicit outstanding limitations
+## Remaining limitations requiring review or further formalisation
 
-The following are not represented as completed:
-- Probability kernels with measurable dependence and normalisation.
-- Hybrid automata with guards, resets, and time-divergence/non-Zeno conditions.
-- General continuous dynamics from vector fields/ODEs, existence and uniqueness results.
-- Dimensional analysis and unit-safe physical quantities.
-- Causal models, interventions, identifiability and observability theorems.
-- Infinite-horizon viability, robust persistence and self-maintenance under resource constraints.
-- Independent external mathematical review.
+- General measurable Markov kernels over continuous state spaces.
+- Non-Zeno and time-divergence results for hybrid systems.
+- ODE/vector-field existence and uniqueness results.
+- Explicit unit systems, conversions, dimensional equations and thermodynamic laws.
+- Causal graph identification from empirical data, counterfactual semantics and statistical assumptions.
+- Infinite-horizon viability and resource-constrained self-maintenance results.
+- Independent external mathematical review and release decision.
 
-These require dedicated semantic specifications and review; they must not be marked complete merely because adjacent interfaces compile.
+The remaining items are stated as limits, not concealed behind broad module names. The foundation remains a mathematical library, not a simulator or universal definition of life.

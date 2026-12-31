@@ -1,0 +1,46 @@
+import BioLib.Foundations.Dynamics
+
+/-!
+# Hybrid systems
+
+A hybrid automaton combines a continuous flow within each mode with guarded
+discrete jumps and reset maps between modes. The reset-invariant obligation is
+explicit. This interface does not assert time divergence or exclude Zeno
+behaviour; those are model-specific proof obligations.
+-/
+
+universe u v
+
+namespace BioLib
+
+structure HybridAutomaton (Mode : Type u) (ContinuousState : Type v)
+    [TopologicalSpace ContinuousState] where
+  flow : Mode → ContinuousEvolution ContinuousState
+  invariant : Mode → ContinuousState → Prop
+  guard : Mode → Mode → ContinuousState → Prop
+  reset : Mode → Mode → ContinuousState → ContinuousState
+  reset_preserves_invariant :
+    ∀ {m m' x}, invariant m x → guard m m' x →
+      invariant m' (reset m m' x)
+
+namespace HybridAutomaton
+
+variable {Mode : Type u} {ContinuousState : Type v}
+  [TopologicalSpace ContinuousState]
+
+/-- A guarded jump changes mode and applies the corresponding reset map. -/
+def Jump (H : HybridAutomaton Mode ContinuousState)
+    (before after : Mode × ContinuousState) : Prop :=
+  H.guard before.1 after.1 before.2 ∧
+    after.2 = H.reset before.1 after.1 before.2
+
+theorem jump_preserves_invariant (H : HybridAutomaton Mode ContinuousState)
+    {before after : Mode × ContinuousState}
+    (hInv : H.invariant before.1 before.2)
+    (hJump : H.Jump before after) :
+    H.invariant after.1 after.2 := by
+  rw [hJump.2]
+  exact H.reset_preserves_invariant hInv hJump.1
+
+end HybridAutomaton
+end BioLib
