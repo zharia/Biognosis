@@ -1,7 +1,6 @@
 import BioLib.Foundations.Systems
 import Mathlib.Topology.Basic
 import Mathlib.Topology.Instances.Real
-import Mathlib.Data.Real.Basic
 
 /-!
 # Distinct dynamical regimes
@@ -12,13 +11,17 @@ does not assume differentiability or an ODE. Stochastic and hybrid semantics
 are not silently identified with either interface.
 -/
 
+universe u
+
 namespace BioLib
 
 /-- A deterministic discrete-time evolution law. -/
-structure DiscreteEvolution (State : Type) where
+structure DiscreteEvolution (State : Type u) where
   next : State → State
 
 namespace DiscreteEvolution
+
+variable {State : Type u}
 
 /-- The state after a natural-number number of discrete steps. -/
 def iterate (D : DiscreteEvolution State) : Nat → State → State
@@ -35,7 +38,7 @@ def iterate (D : DiscreteEvolution State) : Nat → State → State
 end DiscreteEvolution
 
 /-- A continuous-time flow with identity, composition, and continuous orbits. -/
-structure ContinuousEvolution (State : Type) [TopologicalSpace State] where
+structure ContinuousEvolution (State : Type u) [TopologicalSpace State] where
   evolve : ℝ → State → State
   evolve_zero : ∀ x, evolve 0 x = x
   evolve_add : ∀ t s x, evolve (t + s) x = evolve t (evolve s x)
@@ -43,7 +46,7 @@ structure ContinuousEvolution (State : Type) [TopologicalSpace State] where
 
 namespace ContinuousEvolution
 
-variable {State : Type} [TopologicalSpace State]
+variable {State : Type u} [TopologicalSpace State]
 
 theorem evolve_three (F : ContinuousEvolution State)
     (t s r : ℝ) (x : State) :
