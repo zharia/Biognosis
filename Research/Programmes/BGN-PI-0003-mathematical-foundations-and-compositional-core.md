@@ -298,7 +298,7 @@ Validation must include Lean kernel checking, public and test-root builds, metad
 ### 2026-12-31 — Increment established
 
 - Added BGN-PI-0003 to address the remaining mathematical and engineering foundation gaps identified in the foundation review.
-- Defined seven work packages from baseline audit through independent foundation-release review.
+- Defined eight work packages from baseline audit through independent foundation-release review.
 - Made composition and two materially different vertical examples mandatory evidence of generality.
 - Explicitly separated system semantics, dynamics, measurement, physical processes, information and life-relevant properties.
 - No BioLib implementation or CI result is claimed by this planning document. All work-package tasks begin unchecked; status must change only when supported by repository artefacts and verification evidence.
