@@ -37,5 +37,7 @@ jobs:
         run: python Scripts/validate_science.py
       - name: Audit Lean source for proof holes and unsafe declarations
         run: python Scripts/audit_lean_surface.py
+      - name: Audit pinned dependencies and licences
+        run: python Scripts/audit_dependencies.py
       - name: Check whitespace errors
         run: git show --check --oneline HEAD
