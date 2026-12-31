@@ -16,9 +16,9 @@ Other Lean libraries may be adopted where their abstractions are mature, compati
 
 ### BioLib foundations
 
-The foundational layer is substrate-neutral and should make as few ontological commitments as possible. Initial concepts include state spaces and admissibility; systems and boundaries; transitions and reachability; interactions and coupling; observables and measurement; environments and system–environment relations; composition and decomposition.
+The foundational layer is substrate-neutral and should make as few ontological commitments as possible. The current implemented surface includes state spaces, admissibility, entity identity, non-geometric boundaries, open-system exchange, transition relations, reachability, invariants, synchronous product composition, discrete evolution, continuous-time flows, observables, set-valued measurement, epistemic parameter sets, resource balances, relational information channels and finite-horizon viability.
 
-These concepts should be introduced only when their semantics and mathematical role are clear. A generic name is not a licence to hide assumptions.
+These abstractions have deliberately bounded semantics. A product system is synchronous and independent; open-system exchange does not imply conservation; a continuous flow requires identity, composition and continuous orbits but not differentiability; measurement is not state; uncertainty sets are not probability distributions; and finite-horizon viability is not infinite persistence.
 
 ### Physical and informational processes
 
@@ -45,14 +45,14 @@ A reference is not a claim. A claim is not automatically a theorem. A theorem is
 
 The `Research/` tree records programmes, milestones, sprints, reviews and reports. A programme can span multiple BioLib modules; a module can support multiple programmes.
 
-Research records should specify the question, rationale, scope, exclusions, hypotheses, literature, mathematical/formalisation objectives, validation, acceptance criteria, dependencies and outstanding questions.
+Research records should specify the question, rationale, scope, exclusions, hypotheses, literature, mathematical/formalisation objectives, validation, acceptance criteria, dependencies and completion evidence.
 
 ## Dependency direction
 
 ```text
 Mathlib
   ↓
-BioLib.Prelude / BioLib.Foundations
+BioLib.Foundations
   ↓
 BioLib physical and informational processes
   ↓
@@ -71,7 +71,7 @@ Lean modules must not depend on prose research records at compile time. Scientif
 
 Start with one Lake package and one monorepo. Do not split into multiple packages until concrete dependency, release or maintenance constraints justify it. Keep imports modular so future extraction remains possible.
 
-The public root import `BioLib` should expose stable foundational APIs. Experimental or incomplete work must not be re-exported until it meets acceptance criteria.
+The public root import `BioLib` exposes stable foundational APIs. Experimental or incomplete work must not be re-exported until it meets acceptance criteria.
 
 ## Computational and proof boundary
 
@@ -79,28 +79,12 @@ Executable numerical models and machine-checked proofs serve different purposes.
 
 Where computation is used, state semantics and numerical assumptions; record parameters, units, data, seeds and environment; quantify numerical error where relevant; distinguish approximate results from exact certificates; prove soundness of certificates where they establish propositions.
 
-## Architecture evolution
-
-Material changes require an Architecture Decision Record under `Documentation/Decisions/`.
-
-
 ## Specialist libraries and upstream reuse
 
 BioLib is a compositional layer over Mathlib and selected specialist Lean libraries, not a replacement for them. The default is to reuse an upstream definition directly when its semantics fit. BioLib may add adapters, aliases, bridge theorems or domain-specific extensions, but must not introduce structurally duplicate types solely to obtain a local namespace.
 
-The current integration posture is:
+Physlib is adopted narrowly at exact commit `cd4d4e0bf5056da7e13cb1b739535c4a08d4cb39`. CRNT-Lean and GRN-Lean remain deferred pending compatible migration and direct-use verification. Genetic-code source code remains excluded pending licence permission.
 
-- Mathlib remains the mandatory mathematical foundation.
-- Physlib is adopted at exact commit `cd4d4e0bf5056da7e13cb1b739535c4a08d4cb39` (Lean/Mathlib 4.37.1, Apache-2.0), with a narrow direct-use adapter for FluidDynamics field types; final CI verifies the import.
-- CRNT-Lean is the preferred existing formalisation for finite chemical reaction networks and their kinetics, but its current 4.34.0 pin must be reconciled with BioLib before direct dependency.
-- GRN-Lean is the specialist reference for LOICA-compatible Hill-kinetic gene-regulatory circuits; its 4.31.0 toolchain and pinned CRNT-Lean dependency must be migrated and verified before adoption.
-- The genetic-code source repository is identified as ATOMSLab/LeanGenetics, but has no declared licence; the paper is citable, while code reuse is deferred pending explicit permission.
-- The deprecated SciLean repository is not a dependency candidate; successor projects require separate review.
+## Architecture evolution
 
-The detailed declaration, semantic, licence and compatibility assessments are maintained in [Integration Strategy](Integration-Strategy.md) and the [BGN-PI-0002 execution record](Integration-Results-BGN-PI-0002.md).
-
-### Dependency admission gates
-
-A specialist dependency is admitted only when a concrete BioLib module uses it, its licence is compatible, its Lean/Mathlib graph is compatible, its required imports build from a clean checkout, its relevant declarations and theorem hypotheses have been inspected, and the exact revisions are pinned in the Lake manifest.
-
-Do not resolve incompatible toolchains by silently copying upstream code or maintaining duplicate local definitions. Prefer an upstream migration or a thin, documented bridge. Keep specialist imports out of the public BioLib root unless they are stable and intentionally part of the public API.
+Material changes require an Architecture Decision Record under `Documentation/Decisions/`.
