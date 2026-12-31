@@ -1,9 +1,11 @@
+import Mathlib.Data.Real.Basic
+
 /-!
 # Dimension-indexed quantities
 
-A quantity's dimension is part of its type. Magnitudes in distinct dimensions
-cannot be combined through the operations defined here. Magnitudes are
-understood in a declared canonical unit for each dimension; explicit unit
+A quantity's physical dimension is part of its type. Magnitudes in distinct
+dimensions cannot be combined through the operations defined here. Magnitudes
+are understood in a declared canonical unit for each dimension; explicit unit
 conversion belongs in a later metrology layer.
 -/
 

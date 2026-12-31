@@ -12,18 +12,15 @@ universe u
 
 namespace BioLib
 
-/-- An equivalence relation expressing identity at the entity level. -/
 structure SystemIdentity (Entity : Type u) where
   same : Entity → Entity → Prop
   refl : ∀ x, same x x
   symm : ∀ {x y}, same x y → same y x
   trans : ∀ {x y z}, same x y → same y z → same x z
 
-/-- A boundary classifies components without requiring a spatial embedding. -/
 structure SystemBoundary (Component : Type u) where
   internal : Component → Prop
 
-/-- An open system couples an admissible internal state to an environment. -/
 structure OpenSystem where
   internal : StateSpace
   Environment : Type u
@@ -34,7 +31,6 @@ structure OpenSystem where
 
 namespace OpenSystem
 
-/-- A legal exchange preserves admissibility on both sides of the interface. -/
 def WellFormed (S : OpenSystem) : Prop :=
   ∀ ⦃s e s' e'⦄, S.internal.admissible s →
     S.environmentAdmissible e →
@@ -47,6 +43,13 @@ theorem exchange_preserves_admissibility (S : OpenSystem)
     (hex : S.exchange s e s' e') :
     S.internal.admissible s' ∧ S.environmentAdmissible e' :=
   h hs he hex
+
+/-- An explicit environmental exchange can support a safe continuation. -/
+def SupportsMaintenance (S : OpenSystem)
+    (safe : S.internal.State → Prop) : Prop :=
+  ∀ ⦃s e⦄, S.internal.admissible s →
+    S.environmentAdmissible e →
+    ∃ s' e', S.exchange s e s' e' ∧ safe s'
 
 end OpenSystem
 end BioLib

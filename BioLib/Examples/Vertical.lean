@@ -9,14 +9,6 @@ import BioLib.Foundations.Hybrid
 import BioLib.Foundations.Causality
 import BioLib.Foundations.Dimensions
 
-/-!
-# Vertical examples
-
-These fixtures exercise distinct semantics: an open resource reservoir, a
-discrete information channel, a stochastic kernel interface, and dimensioned
-quantities. They are formal examples, not empirical claims about organisms.
--/
-
 namespace BioLib.Examples
 
 def reservoir : OpenSystem where
@@ -44,7 +36,6 @@ def increment : DiscreteEvolution Nat where
 
 example : increment.iterate 3 0 = 3 := by decide
 
-/-- The identity flow is a concrete continuous-time evolution. -/
 def identityFlow : ContinuousEvolution ℝ where
   evolve := fun _ x => x
   evolve_zero := by intro x; rfl
@@ -52,5 +43,26 @@ def identityFlow : ContinuousEvolution ℝ where
   continuous_orbit := by intro x; exact continuous_const
 
 example : identityFlow.evolve 12 7 = 7 := rfl
+
+/-- A trivial automaton exercises the mode/guard/reset interface. -/
+def trivialHybrid : HybridAutomaton Bool ℝ where
+  flow := fun _ => identityFlow
+  invariant := fun _ _ => True
+  guard := fun _ _ _ => True
+  reset := fun _ _ x => x
+  reset_preserves_invariant := by intro m m' x hInv hGuard; trivial
+
+example (m m' : Bool) (x : ℝ) :
+    trivialHybrid.Jump (m, x) (m', x) := by
+  simp [HybridAutomaton.Jump, trivialHybrid]
+
+inductive PhysicalDimension
+  | length
+  | time
+
+def lengthExample : DimensionedQuantity PhysicalDimension .length := ⟨2⟩
+
+example :
+    (lengthExample.add lengthExample).magnitude = (2 : ℝ) + 2 := rfl
 
 end BioLib.Examples
