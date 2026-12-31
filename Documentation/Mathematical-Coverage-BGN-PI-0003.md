@@ -24,6 +24,7 @@ The pre-increment public library contained `StateSpace`, `DynamicalSystem`, refl
 | Stochastic dynamics | Mathlib `PMF`-valued transition kernel | Discrete state distributions; no measurable continuous-state kernel |
 | Hybrid dynamics | Mode-indexed forward continuous flow with invariant preservation, guards and reset maps | Zeno exclusion and time-divergence remain model-specific |
 | Observation | Deterministic observable and set-valued measurement relation | Latent state remains distinct from readings |
+| Observability | State-separating observable iff its measurement map is injective | A property of the chosen observable, not of the system in isolation |
 | Uncertainty | Nonempty parameter set | Epistemic range, not probability |
 | Identifiability | Injective parameter-to-observation map | Structural criterion only; no statistical estimation claim |
 | Causality | Structural equations, parent sets, parent-dependence and well-founded acyclicity; well-founded evaluator and equation-replacement intervention | Descendant equations are reevaluated; no empirical causal discovery |
@@ -37,8 +38,9 @@ The pre-increment public library contained `StateSpace`, `DynamicalSystem`, refl
 
 1. **Open resource reservoir:** internal and environmental quantities exchange under a stated total-balance relation. This exercises environment coupling and conservation as an explicit model law.
 2. **Information-bearing channel:** a Boolean identity channel preserves its symbol, without identifying information with physical energy.
-3. **Continuous and discrete fixtures:** a deterministic increment map and identity continuous flow exercise distinct time regimes.
-4. **Stochastic kernel tests:** Mathlib PMF normalisation is reused for both state transitions and communication outputs.
+3. **Cross-domain composition:** a natural-number resource process and Boolean signal process are combined by both synchronous product and a resource-bounded constrained product; the composite transition is checked.
+4. **Continuous and discrete fixtures:** a deterministic increment map and identity continuous flow exercise distinct time regimes.
+5. **Stochastic kernel tests:** Mathlib PMF normalisation is reused for both state transitions and communication outputs.
 
 These are formal fixtures and API tests, not empirical validation.
 

@@ -33,17 +33,21 @@
 
 ### 5. Composition
 
-The synchronous product and constrained product have explicit, different semantics. Both preserve component invariants under the stated component invariant assumptions. The constrained product includes a joint compatibility predicate; it does not pretend arbitrary coupling is independent. General n-ary composition can be derived by iteration and is not required as a separate primitive in this increment.
+The synchronous product and constrained product have explicit, different semantics. Both preserve component invariants under the stated component invariant assumptions. The constrained product includes a joint compatibility predicate; it does not pretend arbitrary coupling is independent. A vertical fixture composes a resource-count process with a Boolean signal process, both independently and under a resource bound. General n-ary composition can be derived by iteration and is not required as a separate primitive in this increment.
 
 ### 6. Probability and information
 
 Stochastic state transitions and probabilistic communication channels use Mathlib `PMF`, retaining normalisation by construction. Relational channels remain available when only possibility, not probability, is specified. The library does not conflate information with energy or introduce entropy/capacity results without the requisite probability semantics.
 
-### 7. Dimensions and energy
+### 7. Observability
+
+The observable map separates states exactly when it is injective; the corresponding theorem is proved. This is correctly conditional on the chosen measurement map and does not imply that every biological system is globally observable.
+
+### 8. Dimensions and energy
 
 Dimension-indexed magnitudes prevent cross-dimension addition through the provided operation. The magnitude is interpreted in a canonical unit per dimension. The energy account is a balance structure with explicit heat, work and material-energy inflow/outflow terms. Neither construct claims a complete metrology or thermodynamics library.
 
-### 8. Viability and persistence
+### 9. Viability and persistence
 
 Finite-horizon viability is explicit. All-finite-horizons viability follows from invariant safety plus total continuation. This does not by itself assert a concrete infinite trajectory for arbitrary branching relations, nor does it define life or biological persistence universally.
 

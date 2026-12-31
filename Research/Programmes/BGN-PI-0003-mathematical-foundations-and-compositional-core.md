@@ -33,6 +33,7 @@ Establish a small, semantically precise, machine-checked and compositional mathe
 - [x] Constrained composition with explicit joint compatibility predicate.
 - [x] Product admissibility/step characterisations.
 - [x] Product and constrained-product invariant-preservation theorems.
+- [x] Cross-domain vertical fixture composing a natural-number resource process with a Boolean signal process, both independently and under a joint resource constraint.
 - [ ] More general hierarchical/n-ary composition remains a candidate for a later extension; binary composition is the primitive.
 
 ### M3 — Dynamical regimes
@@ -44,6 +45,7 @@ Establish a small, semantically precise, machine-checked and compositional mathe
 
 ### M4 — Observables, measurement, uncertainty and causality
 - [x] Deterministic observable and set-valued measurement relation.
+- [x] State observability/separation theorem from injectivity of the observation map.
 - [x] Nonempty epistemic parameter-uncertainty sets.
 - [x] Structural identifiability predicate and injectivity theorem.
 - [x] Structural causal model with parent dependence, well-founded acyclicity, recursive evaluator and equation-replacement intervention that reevaluates descendants.
@@ -63,7 +65,7 @@ Establish a small, semantically precise, machine-checked and compositional mathe
 - [ ] Resource-constrained self-maintenance theorem and infinite-path existence under general branching assumptions remain open.
 
 ### M7 — Integration and release review
-- [x] Distinct open-resource and information-channel fixtures.
+- [x] Distinct open-resource and information-channel fixtures, plus a resource/signal composite model.
 - [x] Discrete, continuous, stochastic and hybrid interface tests.
 - [x] Proof-hole/axiom/unsafe-source audit added to CI.
 - [ ] Final post-change CI must pass on the exact head commit.
