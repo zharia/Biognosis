@@ -114,3 +114,45 @@ body.menu-open{overflow:hidden}
 .mega-link[aria-current=page] strong,.resource-tile[aria-current=page] strong,.mega-link.is-current strong,.resource-tile.is-current strong{color:var(--ice)}
 .mega-link[aria-current=page] .mega-link-icon,.mega-link.is-current .mega-link-icon{border-color:var(--cyan);background:rgba(139,234,255,.1)}
 .menu-toggle:focus-visible,.header-github:focus-visible,.mega-menu a:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
+
+/* Navigation control repair: reset the legacy generic span rule inside the new control. */
+.menu-toggle .menu-toggle-label{
+  display:inline-block;
+  width:auto;
+  height:auto;
+  margin:0;
+  padding:0;
+  background:none;
+  color:inherit;
+  font:600 11px var(--display);
+  line-height:1.2;
+  letter-spacing:.04em;
+  white-space:nowrap;
+}
+.menu-toggle .menu-toggle-icon{
+  display:flex;
+  flex:0 0 17px;
+  width:17px;
+  height:14px;
+  margin:0;
+  padding:0;
+  background:none;
+  align-items:stretch;
+  justify-content:center;
+  gap:5px;
+}
+.menu-toggle .menu-toggle-icon i{
+  display:block;
+  flex:0 0 1px;
+  width:17px;
+  height:1px;
+  margin:0;
+  padding:0;
+  background:var(--cyan);
+}
+.menu-toggle .menu-toggle-icon i:last-child{width:11px;margin-left:auto}
+@media(max-width:760px){
+  .menu-toggle .menu-toggle-label{font-size:10px}
+}
+/* Keep the project descriptor subordinate to the actual navigation controls. */
+.header-context{pointer-events:none}
