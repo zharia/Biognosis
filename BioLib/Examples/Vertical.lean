@@ -14,7 +14,7 @@ namespace BioLib.Examples
 def reservoir : OpenSystem where
   internal := StateSpace.unrestricted Nat
   Environment := Nat
-  exchange := fun inside outside inside' outside' =>
+  exchange := fun (inside outside inside' outside' : Nat) =>
     inside + outside = inside' + outside'
 
 theorem reservoir_exchange_conserves_total
