@@ -11,7 +11,7 @@ without a domain-specific quantity model.
 namespace BioLib
 
 /-- A balance equation for an additive resource quantity. -/
-structure ResourceBalance (Quantity : Type*) [AddCommMonoid Quantity] where
+structure ResourceBalance (Quantity : Type) [AddCommMonoid Quantity] where
   before : Quantity
   inflow : Quantity
   after : Quantity
@@ -19,7 +19,7 @@ structure ResourceBalance (Quantity : Type*) [AddCommMonoid Quantity] where
   balanced : before + inflow = after + outflow
 
 /-- A communication channel specifies which outputs are possible for an input. -/
-structure InformationChannel (Input Output : Type*) where
+structure InformationChannel (Input Output : Type) where
   transmit : Input → Output → Prop
 
 namespace ResourceBalance
