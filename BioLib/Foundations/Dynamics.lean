@@ -1,6 +1,6 @@
 import BioLib.Foundations.Systems
 import Mathlib.Topology.Basic
-import Mathlib.Topology.Instances.Real.Lemmas
+import Mathlib.Topology.Instances.NNReal.Lemmas
 
 /-!
 # Distinct dynamical regimes
@@ -36,17 +36,17 @@ def iterate (D : DiscreteEvolution State) : Nat → State → State
 end DiscreteEvolution
 
 structure ContinuousEvolution (State : Type u) [TopologicalSpace State] where
-  evolve : ℝ → State → State
+  evolve : ℝ≥0 → State → State
   evolve_zero : ∀ x, evolve 0 x = x
   evolve_add : ∀ t s x, evolve (t + s) x = evolve t (evolve s x)
-  continuous_orbit : ∀ x, Continuous (fun t : ℝ => evolve t x)
+  continuous_orbit : ∀ x, Continuous (fun t : ℝ≥0 => evolve t x)
 
 namespace ContinuousEvolution
 
 variable {State : Type u} [TopologicalSpace State]
 
 theorem evolve_three (F : ContinuousEvolution State)
-    (t s r : ℝ) (x : State) :
+    (t s r : ℝ≥0) (x : State) :
     F.evolve (t + s + r) x = F.evolve t (F.evolve s (F.evolve r x)) := by
   rw [F.evolve_add, F.evolve_add]
 
