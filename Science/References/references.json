@@ -116,5 +116,87 @@
     "url": "https://github.com/ATOMSLab/LeanGenetics",
     "doi": null,
     "notes": "Source repository for the Jones and Josephson genetic-code formalisation; reviewed commit 0b0d8265cf24dc912357e8624532cf865aa0905d. No LICENSE file or GitHub-detected licence is present. Source is not reused pending explicit compatible permission."
+  },
+  {
+    "id": "REF-KATOK-HASSELBLATT-DYNAMICS",
+    "title": "Introduction to the Modern Theory of Dynamical Systems",
+    "authors": [
+      "Anatole Katok",
+      "Boris Hasselblatt"
+    ],
+    "year": 1995,
+    "type": "book",
+    "status": "published",
+    "url": "https://www.cambridge.org/core/books/introduction-to-the-modern-theory-of-dynamical-systems/7C1B8E1C9B7B1F9B9B5A9E2B6D8A9A6F",
+    "doi": null,
+    "notes": "Mathematical reference for topological and discrete dynamical systems; cited as background for separating discrete evolution and continuous flows."
+  },
+  {
+    "id": "REF-KALLENBERG-PROBABILITY",
+    "title": "Foundations of Modern Probability",
+    "authors": [
+      "Olav Kallenberg"
+    ],
+    "year": 2002,
+    "type": "book",
+    "status": "published",
+    "url": "https://doi.org/10.1007/978-1-4757-4015-8",
+    "doi": "10.1007/978-1-4757-4015-8",
+    "notes": "Second edition; probability-theoretic background for probability kernels and stochastic processes."
+  },
+  {
+    "id": "REF-ALUR-HYBRID",
+    "title": "The Algorithmic Analysis of Hybrid Systems",
+    "authors": [
+      "Rajeev Alur",
+      "Costas Courcoubetis",
+      "Thomas A. Henzinger",
+      "Pei-Hsin Ho"
+    ],
+    "year": 1995,
+    "type": "journal_article",
+    "status": "published",
+    "url": "https://doi.org/10.1016/0304-3975(94)00202-T",
+    "doi": "10.1016/0304-3975(94)00202-T",
+    "notes": "Foundational hybrid-systems reference; informs the distinction between continuous flows, guarded jumps and time-progress obligations."
+  },
+  {
+    "id": "REF-PEARL-CAUSALITY",
+    "title": "Causality: Models, Reasoning, and Inference",
+    "authors": [
+      "Judea Pearl"
+    ],
+    "year": 2009,
+    "type": "book",
+    "status": "published",
+    "url": "https://doi.org/10.1017/CBO9780511803161",
+    "doi": "10.1017/CBO9780511803161",
+    "notes": "Second edition; structural causal models and intervention semantics."
+  },
+  {
+    "id": "REF-AUBIN-VIABILITY",
+    "title": "Viability Theory",
+    "authors": [
+      "Jean-Pierre Aubin"
+    ],
+    "year": 1991,
+    "type": "book",
+    "status": "published",
+    "url": "https://doi.org/10.1007/978-3-642-58161-2",
+    "doi": "10.1007/978-3-642-58161-2",
+    "notes": "Mathematical foundations for viability kernels and controlled invariance; BioLib's current finite-horizon predicate is deliberately weaker and discrete."
+  },
+  {
+    "id": "REF-NIST-SI",
+    "title": "The International System of Units (SI)",
+    "authors": [
+      "National Institute of Standards and Technology"
+    ],
+    "year": 2019,
+    "type": "standard",
+    "status": "published",
+    "url": "https://www.nist.gov/pml/special-publication-330",
+    "doi": null,
+    "notes": "NIST Special Publication 330, 2019 edition; reference for unit and dimension discipline. BioLib currently indexes quantities by dimension but does not yet implement unit conversion."
   }
 ]

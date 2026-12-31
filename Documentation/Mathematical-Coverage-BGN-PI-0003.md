@@ -61,3 +61,15 @@ The CI source assurance script rejects `sorry`, `admit`, explicit axiom declarat
 - Independent external mathematical review and release decision.
 
 The remaining items are stated as limits, not concealed behind broad module names. The foundation remains a mathematical library, not a simulator or universal definition of life.
+
+
+## Mathematical literature basis
+
+The coverage choices are informed by the following canonical sources, without claiming that the current BioLib interfaces reproduce their full theories:
+
+- **Dynamical systems:** Katok and Hasselblatt, *Introduction to the Modern Theory of Dynamical Systems* (1995), [REF-KATOK-HASSELBLATT-DYNAMICS](../Science/References/references.json).
+- **Stochastic processes:** Kallenberg, *Foundations of Modern Probability*, 2nd ed. (2002), [REF-KALLENBERG-PROBABILITY](../Science/References/references.json). BioLib currently reuses Mathlib's discrete PMF rather than introducing a competing probability type.
+- **Hybrid systems:** Alur et al., “The Algorithmic Analysis of Hybrid Systems” (1995), [REF-ALUR-HYBRID](../Science/References/references.json). The current automaton exposes guards and resets but does not establish non-Zeno time progress.
+- **Causal inference:** Pearl, *Causality*, 2nd ed. (2009), [REF-PEARL-CAUSALITY](../Science/References/references.json). The current structural model formalises parent dependence and interventions, not empirical identification.
+- **Viability:** Aubin, *Viability Theory* (1991), [REF-AUBIN-VIABILITY](../Science/References/references.json). BioLib's finite-horizon and all-finite-horizons predicates are deliberately bounded abstractions.
+- **Physical dimensions:** NIST, *The International System of Units (SI)*, SP 330 (2019), [REF-NIST-SI](../Science/References/references.json). The present type index distinguishes dimensions but does not implement metrology or unit conversion.
