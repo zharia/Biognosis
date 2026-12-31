@@ -35,7 +35,7 @@ example (inside : Nat) :
       (fun _ => True) inside :=
   reservoir.persistentlyViable_of_supportsMaintenance
     (fun _ => True) reservoir_supports_maintenance
-    (by intro x; trivial) trivial
+    (by intro x _; exact StateSpace.unrestricted_admissible Nat x) trivial
 
 def natIdentity : SystemIdentity Nat where
   same := Eq
@@ -69,6 +69,8 @@ def booleanCausalModel : StructuralCausalModel Bool Bool where
         have hzero : x false = y false := hparents false (by simp)
         exact hzero
   acyclic := by
+    change ∀ child : Bool,
+      Acc (fun parent child => parent ∈ (if child then {false} else ∅)) child
     intro child
     cases child with
     | false =>
@@ -118,7 +120,7 @@ def signalDynamics : DynamicalSystem where
 def integratedDynamics := resourceDynamics.product signalDynamics
 
 example : integratedDynamics.step ((2 : Nat), true) ((3 : Nat), false) := by
-  change resourceDynamics.step 2 3 ∧ signalDynamics.step true false
+  change resourceDynamics.step (2 : Nat) (3 : Nat) ∧ signalDynamics.step true false
   simp [resourceDynamics, signalDynamics]
 
 /-- The same components can be coupled by a joint resource-bound constraint. -/
@@ -127,7 +129,7 @@ def boundedIntegratedDynamics :=
     (fun (_ : Nat × Bool) (after : Nat × Bool) => after.1 ≤ 10)
 
 example : boundedIntegratedDynamics.step ((2 : Nat), true) ((3 : Nat), false) := by
-  change 3 ≤ 10 ∧ resourceDynamics.step 2 3 ∧ signalDynamics.step true false
+  change (3 : Nat) ≤ 10 ∧ resourceDynamics.step (2 : Nat) (3 : Nat) ∧ signalDynamics.step true false
   simp [resourceDynamics, signalDynamics]
 
 def identityFlow : ContinuousEvolution ℝ where
