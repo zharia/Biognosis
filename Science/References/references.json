@@ -127,8 +127,8 @@
     "year": 1995,
     "type": "book",
     "status": "published",
-    "url": "https://doi.org/10.1017/CBO9780511623708",
-    "doi": "10.1017/CBO9780511623708",
+    "url": "https://doi.org/10.1017/CBO9780511809187",
+    "doi": "10.1017/CBO9780511809187",
     "notes": "Mathematical reference for topological and discrete dynamical systems; cited as background for separating discrete evolution and continuous flows."
   },
   {
@@ -150,8 +150,13 @@
     "authors": [
       "Rajeev Alur",
       "Costas Courcoubetis",
+      "Nicolas Halbwachs",
       "Thomas A. Henzinger",
-      "Pei-Hsin Ho"
+      "Pei-Hsin Ho",
+      "Xavier Nicollin",
+      "Alfredo Olivero",
+      "Joseph Sifakis",
+      "Sergio Yovine"
     ],
     "year": 1995,
     "type": "journal_article",
@@ -182,8 +187,8 @@
     "year": 1991,
     "type": "book",
     "status": "published",
-    "url": "https://doi.org/10.1007/978-3-642-58161-2",
-    "doi": "10.1007/978-3-642-58161-2",
+    "url": "https://books.google.com/books?id=rHkZAQAAIAAJ",
+    "doi": null,
     "notes": "Mathematical foundations for viability kernels and controlled invariance; BioLib's current finite-horizon predicate is deliberately weaker and discrete."
   },
   {
