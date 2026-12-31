@@ -29,6 +29,14 @@ theorem reservoir_supports_maintenance :
   refine ⟨inside, outside, ?_, hInside, hOutside, trivial⟩
   simp [reservoir]
 
+/-- The open-system maintenance contract yields all-finite-horizon viability. -/
+example (inside : Nat) :
+    (reservoir.maintenanceSystem (fun _ => True)).PersistentlyViable
+      (fun _ => True) inside :=
+  reservoir.persistentlyViable_of_supportsMaintenance
+    (fun _ => True) reservoir_supports_maintenance
+    (by intro x; trivial) trivial
+
 def natIdentity : SystemIdentity Nat where
   same := Eq
   refl := by intro x; rfl
