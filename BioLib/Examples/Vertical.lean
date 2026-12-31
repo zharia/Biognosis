@@ -70,7 +70,7 @@ def booleanCausalModel : StructuralCausalModel Bool Bool where
         exact hzero
   acyclic := by
     change ∀ child : Bool,
-      Acc (fun parent child => parent ∈ (if child = true then {false} else ∅)) child
+      Acc (fun (parent child : Bool) => parent ∈ (if child = true then ({false} : Set Bool) else ∅)) child
     intro child
     cases child with
     | false =>
