@@ -34,6 +34,12 @@ jobs:
           rm -f lake-manifest.json
           grep -nE 'rev = "v4\.(34|37)\.1"' lakefile.toml
 
+      - name: Install Lean and generate the migrated dependency manifest
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.37.1
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          lake update
+
       - name: Build CRNT core, frontier, scaffold and analyzer
         uses: leanprover/lean-action@v1
         with:
@@ -80,6 +86,14 @@ jobs:
           cd crnt-lean && python3 scripts/gen_lakefile.py --check
           cd ..
           grep -nE 'rev = "v4.37.1"|path = "crnt-lean"' lakefile.toml
+
+      - name: Install Lean and generate both migrated dependency manifests
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.37.1
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          cd crnt-lean && lake update
+          cd ..
+          lake update
 
       - name: Build GRN and analyzer against migrated CRNT
         uses: leanprover/lean-action@v1
