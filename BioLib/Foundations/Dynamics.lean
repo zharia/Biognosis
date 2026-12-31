@@ -1,4 +1,5 @@
 import BioLib.Foundations.Systems
+import Mathlib.Basic.NNReal.Basic
 import Mathlib.Topology.Basic
 import Mathlib.Topology.Instances.NNReal.Lemmas
 
@@ -36,17 +37,17 @@ def iterate (D : DiscreteEvolution State) : Nat → State → State
 end DiscreteEvolution
 
 structure ContinuousEvolution (State : Type u) [TopologicalSpace State] where
-  evolve : ℝ≥0 → State → State
+  evolve : NNReal → State → State
   evolve_zero : ∀ x, evolve 0 x = x
   evolve_add : ∀ t s x, evolve (t + s) x = evolve t (evolve s x)
-  continuous_orbit : ∀ x, Continuous (fun t : ℝ≥0 => evolve t x)
+  continuous_orbit : ∀ x, Continuous (fun t : NNReal => evolve t x)
 
 namespace ContinuousEvolution
 
 variable {State : Type u} [TopologicalSpace State]
 
 theorem evolve_three (F : ContinuousEvolution State)
-    (t s r : ℝ≥0) (x : State) :
+    (t s r : NNReal) (x : State) :
     F.evolve (t + s + r) x = F.evolve t (F.evolve s (F.evolve r x)) := by
   rw [F.evolve_add, F.evolve_add]
 
