@@ -48,6 +48,40 @@ def positiveMeasurement : MeasurementRelation Nat Bool where
 
 example : positiveMeasurement.possible 5 true := by decide
 
+/-- A two-node acyclic model demonstrates intervention propagation. -/
+def booleanCausalModel : StructuralCausalModel Bool Bool where
+  parents := fun node => if node then {false} else ∅
+  equation := fun node assignment => if node then assignment false else false
+  depends_only_on_parents := by
+    intro node x y hparents
+    cases node with
+    | false => rfl
+    | true =>
+        have hzero : x false = y false := hparents false (by simp [parents])
+        exact hzero
+  acyclic := by
+    intro child
+    cases child with
+    | false =>
+        apply Acc.intro
+        intro parent h
+        simp [parents] at h
+    | true =>
+        apply Acc.intro
+        intro parent h
+        have hparent : parent = false := by simpa [parents] using h
+        subst parent
+        apply Acc.intro
+        intro parent h
+        simp [parents] at h
+
+example : (booleanCausalModel.intervene false true).evaluate true = true := by
+  have htarget :
+      (booleanCausalModel.intervene false true).evaluate false = true :=
+    booleanCausalModel.intervene_target false true
+  rw [(booleanCausalModel.intervene false true).evaluate_satisfies_equation true]
+  simp [StructuralCausalModel.intervene, booleanCausalModel, htarget]
+
 def identityChannel : InformationChannel Bool Bool where
   transmit := fun input output => output = input
 
