@@ -68,10 +68,7 @@ def booleanCausalModel : StructuralCausalModel Bool Bool where
     | true =>
         have hzero : x false = y false := hparents false (by simp)
         exact hzero
-  acyclic := by
-    change ∀ child : Bool,
-      Acc (fun (parent child : Bool) => parent ∈ (if child = true then ({false} : Set Bool) else (∅ : Set Bool))) child
-    intro child
+  acyclic := ⟨fun child => by
     cases child with
     | false =>
         apply Acc.intro
@@ -85,6 +82,7 @@ def booleanCausalModel : StructuralCausalModel Bool Bool where
         apply Acc.intro
         intro parent h
         simp at h
+  ⟩
 
 example : (booleanCausalModel.intervene false true).evaluate true = true := by
   have htarget :
