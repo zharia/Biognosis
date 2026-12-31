@@ -2,11 +2,11 @@
 :root{
   /* Biognosis colour system — edit palette values here, not in component rules. */
   color-scheme:dark;
-  --ink:var(--ink); --ink-raised:var(--ink-raised); --ink-deep:var(--ink-deep);
-  --surface:var(--surface); --surface-raised:var(--surface-raised); --surface-high:var(--surface-high);
-  --blue:var(--blue); --blue-deep:var(--blue-deep); --blue-soft:var(--blue-soft);
-  --cyan:var(--cyan); --cyan-bright:var(--cyan-bright); --ice:var(--ice);
-  --text:var(--text); --text-soft:var(--text-soft); --muted:var(--muted); --muted-deep:var(--muted-deep);
+  --ink:#050d18; --ink-raised:#071321; --ink-deep:#030a12;
+  --surface:#081827; --surface-raised:#0b1b2d; --surface-high:#10243a;
+  --blue:#398bdc; --blue-deep:#2e81ae; --blue-soft:#66b4db;
+  --cyan:#8beaff; --cyan-bright:#72e7ff; --ice:#c7f5ff;
+  --text:#e8f0f7; --text-soft:#b7c8d7; --muted:#9aabba; --muted-deep:#7893a8;
   --line:rgba(151,190,220,.16); --line-accent:rgba(139,234,255,.24);
   --mono:'DM Mono',monospace; --sans:'DM Sans',sans-serif; --display:'Manrope',sans-serif
 }
