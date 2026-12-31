@@ -318,3 +318,10 @@ Do not mark the increment complete while any mandatory acceptance criterion is u
 - The final BioLib CI and isolated migration probe runs are still queued with no runner assigned. GitHub's official status page reports an Actions run-start-delay incident caused by a backlog of runner-update events and says mitigation is being rolled out: https://www.githubstatus.com/.
 - This is an external execution blocker, not a reported Lean build failure. Do not mark S0/S1 or migration probes green until the jobs actually start and finish.
 - Final source commit before this log update: `5da67f03babb9ae16fa26cac83e0d4c076c6d31f`. Latest CI evidence and the run links are maintained in the integration-results record.
+
+
+### 2026-12-31 — Corrected migration probe setup
+
+- The first isolated migration attempt [53026318144](https://github.com/zharia/Biognosis/actions/runs/53026318144) stopped before compilation: the external CRNT checkout had no Lake manifest, and `lean-action` requires one during configuration.
+- Corrected `.github/workflows/upstream-compatibility.yml` to install Lean 4.37.1 and generate a manifest with `lake update` for CRNT and for the GRN/local-CRNT workspace before the build action runs.
+- This failure is classified as workflow setup, not a mathematical or Lean compatibility result. The corrected probe must complete before the migration gate can be accepted.
