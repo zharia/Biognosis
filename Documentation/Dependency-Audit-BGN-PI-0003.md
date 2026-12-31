@@ -1,7 +1,7 @@
 # Dependency and licence audit — BGN-PI-0003
 
-**Audit date:** 2026-12-31  
-**Toolchain:** `leanprover/lean4:v4.37.1`  
+**Audit date:** 2026-12-31
+**Toolchain:** `leanprover/lean4:v4.37.1`
 **Lock source:** repository `lake-manifest.json`
 
 ## Direct dependencies
