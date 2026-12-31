@@ -14,7 +14,7 @@ The ambition is not to translate all biology into code or impose terrestrial bio
 
 BGN-PI-0003 is in active implementation. Its public mathematical core now includes system identity and boundaries, open-system exchange, independent and constrained composition, discrete and forward-time continuous dynamics, discrete stochastic kernels, hybrid automata, observables, measurement and uncertainty, acyclic structural causal interventions, dimension-indexed quantities, resource and energy balances, relational and probabilistic information channels, and finite-horizon viability.
 
-The library explicitly does not claim empirical validation, a universal definition of life, general ODE theory, continuous-state stochastic kernels, non-Zeno results, unit conversion, causal discovery or infinite-horizon persistence. See the [coverage audit](Documentation/Mathematical-Coverage-BGN-PI-0003.md), [roadmap](Documentation/Roadmap.md) and [programme record](Research/Programmes/BGN-PI-0003-mathematical-foundations-and-compositional-core.md).
+The library explicitly does not claim empirical validation, a universal definition of life, general ODE theory, continuous-state stochastic kernels, non-Zeno results, unit conversion, causal discovery or infinite-horizon persistence. See the [coverage audit](Documentation/Mathematical-Coverage-BGN-PI-0003.md), [second-pass review](Documentation/Review-BGN-PI-0003.md), [roadmap](Documentation/Roadmap.md) and [programme record](Research/Programmes/BGN-PI-0003-mathematical-foundations-and-compositional-core.md).
 
 ## Build
 
