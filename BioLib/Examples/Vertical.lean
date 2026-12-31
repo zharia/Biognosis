@@ -73,7 +73,7 @@ def booleanCausalModel : StructuralCausalModel Bool Bool where
         subst parent
         apply Acc.intro
         intro parent h
-        simp [parents] at h
+        simp at h
 
 example : (booleanCausalModel.intervene false true).evaluate true = true := by
   have htarget :
