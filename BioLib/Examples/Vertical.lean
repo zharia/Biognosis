@@ -37,7 +37,7 @@ def natIdentity : SystemIdentity Nat where
 def expandingBoundary : DynamicBoundary Nat Nat where
   internal := fun state component => component < state
 
-example : expandingBoundary.internal 5 2 := by decide
+example : expandingBoundary.internal 5 2 := by simp [expandingBoundary]
 
 def boundedParameters : ParameterUncertainty Nat where
   admissible := {0, 1}
@@ -46,7 +46,7 @@ def boundedParameters : ParameterUncertainty Nat where
 def positiveMeasurement : MeasurementRelation Nat Bool where
   possible := fun state observed => observed = decide (0 < state)
 
-example : positiveMeasurement.possible 5 true := by decide
+example : positiveMeasurement.possible 5 true := by simp [positiveMeasurement]
 
 /-- A two-node acyclic model demonstrates intervention propagation. -/
 def booleanCausalModel : StructuralCausalModel Bool Bool where
