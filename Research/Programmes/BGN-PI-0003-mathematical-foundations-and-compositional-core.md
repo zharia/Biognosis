@@ -26,7 +26,7 @@ Establish a small, semantically precise, machine-checked and compositional mathe
 - [x] Static and state-dependent non-geometric component boundary predicates.
 - [x] Open system with internal/environment admissibility and exchange relation.
 - [x] Well-formedness condition and admissibility-preservation theorem.
-- [x] Explicit environmental support-for-maintenance predicate.
+- [x] Explicit environmental support-for-maintenance predicate requiring admissible successor state and environment.
 
 ### M2 — Interaction and composition
 - [x] Synchronous independent product.
@@ -37,16 +37,16 @@ Establish a small, semantically precise, machine-checked and compositional mathe
 
 ### M3 — Dynamical regimes
 - [x] Deterministic discrete-time evolution and iteration.
-- [x] Continuous-time topological flow with identity and semigroup laws.
+- [x] Forward-time continuous semigroup over nonnegative real time, with identity, composition and continuous-orbit laws.
 - [x] Discrete stochastic transition kernel using Mathlib `PMF` and its normalisation theorem.
-- [x] Hybrid automaton interface with mode-indexed flow, guards, resets and reset-invariant theorem.
+- [x] Hybrid automaton with forward mode-indexed flow, continuous-flow invariant preservation, guards, resets and reset-invariant theorem.
 - [ ] Continuous-state measurable Markov kernels, ODE existence/uniqueness and non-Zeno/time-divergence theorems remain outside the current core.
 
 ### M4 — Observables, measurement, uncertainty and causality
 - [x] Deterministic observable and set-valued measurement relation.
 - [x] Nonempty epistemic parameter-uncertainty sets.
 - [x] Structural identifiability predicate and injectivity theorem.
-- [x] Structural causal model with parent dependence, well-founded acyclicity and intervention operator.
+- [x] Structural causal model with parent dependence, well-founded acyclicity, recursive evaluator and equation-replacement intervention that reevaluates descendants.
 - [ ] Empirical causal discovery, counterfactual inference and statistical identifiability remain outside the mathematical core.
 
 ### M5 — Physical and informational processes

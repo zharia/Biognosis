@@ -15,18 +15,18 @@ The pre-increment public library contained `StateSpace`, `DynamicalSystem`, refl
 | State and admissibility | Existing `StateSpace` | No topology, finiteness or substrate implied |
 | Identity | `SystemIdentity` equivalence relation | Entity identity is not state equality |
 | Boundary | `SystemBoundary`, `DynamicBoundary` | Static and state-dependent membership; no spatial geometry required |
-| Open systems | `OpenSystem` exchange relation and well-formedness | Conservation is not implicit; `SupportsMaintenance` states an explicit continuation obligation |
+| Open systems | `OpenSystem` exchange relation and well-formedness | Conservation is not implicit; `SupportsMaintenance` states an explicit continuation obligation requiring an admissible successor and environment |
 | Reachability/invariants | Existing relation closure and preservation theorem | Finite relational reachability |
 | Independent composition | Synchronous product | Both component transitions occur together |
 | Constrained composition | Joint compatibility predicate plus component transitions | Captures explicit coupling constraints; no implicit shared-resource semantics |
 | Discrete dynamics | Deterministic successor and iteration | Natural-number time |
-| Continuous dynamics | Topological flow with identity, semigroup law and continuous orbits | No differentiability or ODE existence/uniqueness claimed |
+| Continuous dynamics | Forward-time (nonnegative real) topological semigroup with identity, composition law and continuous orbits | No differentiability or ODE existence/uniqueness claimed |
 | Stochastic dynamics | Mathlib `PMF`-valued transition kernel | Discrete state distributions; no measurable continuous-state kernel |
-| Hybrid dynamics | Mode-indexed continuous flow, guards and reset maps | Zeno exclusion and time-divergence remain model-specific |
+| Hybrid dynamics | Mode-indexed forward continuous flow with invariant preservation, guards and reset maps | Zeno exclusion and time-divergence remain model-specific |
 | Observation | Deterministic observable and set-valued measurement relation | Latent state remains distinct from readings |
 | Uncertainty | Nonempty parameter set | Epistemic range, not probability |
 | Identifiability | Injective parameter-to-observation map | Structural criterion only; no statistical estimation claim |
-| Causality | Structural equations, parent sets, parent-dependence and well-founded acyclicity; intervention operator | Assignment-level semantics; no empirical causal discovery |
+| Causality | Structural equations, parent sets, parent-dependence and well-founded acyclicity; well-founded evaluator and equation-replacement intervention | Descendant equations are reevaluated; no empirical causal discovery |
 | Resource accounting | Additive balance equation | Units remain domain-specific |
 | Energy | First-law-style stored-energy/heat/work/material-energy account | Sign convention is explicit; no equilibrium or entropy law is assumed |
 | Information | Relational and PMF-valued input/output channels | No entropy, capacity or energy equivalence claimed |
@@ -73,3 +73,14 @@ The coverage choices are informed by the following canonical sources, without cl
 - **Causal inference:** Pearl, *Causality*, 2nd ed. (2009), [REF-PEARL-CAUSALITY](../Science/References/references.json). The current structural model formalises parent dependence and interventions, not empirical identification.
 - **Viability:** Aubin, *Viability Theory* (1991), [REF-AUBIN-VIABILITY](../Science/References/references.json). BioLib's finite-horizon and all-finite-horizons predicates are deliberately bounded abstractions.
 - **Physical dimensions:** NIST, *The International System of Units (SI)*, SP 330 (2019), [REF-NIST-SI](../Science/References/references.json). The present type index distinguishes dimensions but does not implement metrology or unit conversion.
+
+
+## Second-pass correctness review
+
+The implementation received a separate adversarial review after the first green build. Two semantic refinements were made before release:
+- Continuous-time evolution was changed from a two-sided real-time group action to a forward-time semigroup over nonnegative real time. This avoids imposing reversibility on biological and open-system processes.
+- Structural causal interventions now replace the target equation in a new acyclic model and evaluate the resulting model recursively in parent-before-child order. This allows downstream equations to respond to the intervention; the earlier one-step assignment transformer was removed.
+- Hybrid invariants are now required to be preserved both by within-mode continuous evolution and by guarded reset maps.
+- Open-system maintenance support now requires the successor internal state and successor environment to remain admissible, as well as satisfying the safe-state predicate.
+
+These refinements are included in the current source and are subject to the latest CI run. The full review record is [Review BGN-PI-0003](Review-BGN-PI-0003.md).
