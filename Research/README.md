@@ -6,7 +6,8 @@ Research programmes define questions, boundaries, hypotheses, literature, formal
 
 | ID | Programme | Status |
 |---|---|---|
-| [BGN-RP-0001](Programmes/BGN-RP-0001-foundation.md) | Biognosis foundation and ecosystem integration | In progress |\n| [BGN-PI-0002](Programmes/BGN-PI-0002-upstream-formalisation-integration.md) | Upstream formalisation reuse and BioLib integration | Implementation complete; final CI verification outstanding |
+| [BGN-RP-0001](Programmes/BGN-RP-0001-foundation.md) | Biognosis foundation and ecosystem integration | In progress |
+| [BGN-PI-0002](Programmes/BGN-PI-0002-upstream-formalisation-integration.md) | Upstream formalisation reuse and BioLib integration | Implementation complete; final CI verification outstanding |
 | [BGN-PI-0003](Programmes/BGN-PI-0003-mathematical-foundations-and-compositional-core.md) | Mathematical foundations and compositional core | Proposed for execution; seven gated work packages |
 
 ## Lifecycle
