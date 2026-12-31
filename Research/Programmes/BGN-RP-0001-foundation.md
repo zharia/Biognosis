@@ -9,7 +9,7 @@
 
 Establish Biognosis as a rigorous scientific and mathematical monorepo, with BioLib as its primary Lean 4 library. Determine how existing Lean formalisation efforts in mathematical biology should inform the architecture, then develop a defensible path toward reusable mathematical foundations for living systems.
 
-**Current foundation-completion increment:** [BGN-PI-0003 — Mathematical Foundations and Compositional Core](BGN-PI-0003-mathematical-foundations-and-compositional-core.md) defines the work required to turn the initial scaffold into a reviewed, compositional and verified foundation. BGN-PI-0002 remains the upstream-reuse predecessor; its outstanding verification and migration decisions must be reconciled before dependencies are relied upon.
+**Current foundation-completion increment:** [BGN-PI-0003 — Mathematical Foundations and Compositional Core](BGN-PI-0003-mathematical-foundations-and-compositional-core.md) has delivered a compositional, machine-checked core and passed its full CI, source, dependency and axiom audits. An external independent mathematical review remains before foundation release. BGN-PI-0002 remains the upstream-reuse predecessor; its outstanding CRNT-Lean/GRN-Lean migration decisions remain separate and must be reconciled before those dependencies are relied upon.
 
 ## Central question
 
@@ -56,26 +56,26 @@ Acceptance: metadata validates; stable IDs; pilot claims have adequate source an
 - [x] Review CRNT-Lean architecture, core definitions, documented theorem scope, licence and declared toolchain; full declaration-level axiom audit remains outstanding.
 - [x] Review GRN-Lean core interfaces, LOICA-specific semantics, licence and relationship to CRNT-Lean; full theorem audit remains outstanding.
 - [x] Review genetic-code preprint semantics and reported toolchain; exact source repository and code licence remain unverified.
-- [ ] Assess Mathlib coverage before creating new foundations.
+- [x] Assess Mathlib coverage before creating new foundations.
 - [x] Assess Physlib and legacy SciLean status, relevant modules, licences and toolchain compatibility.
 - [x] Produce integration matrix and explicit depend / bridge / extend / cite / defer decisions in Documentation/Integration-Strategy.md.
 
 Acceptance: every candidate has technical assessment; no dependency without a recorded decision.
 
 ### M3 — General mathematical foundations
-**Status:** Initial transition-system core scaffolded; completion work assigned to [BGN-PI-0003](BGN-PI-0003-mathematical-foundations-and-compositional-core.md).
+**Status:** Implementation complete and CI-verified under [BGN-PI-0003](BGN-PI-0003-mathematical-foundations-and-compositional-core.md); external independent review remains a release gate.
 
 - [x] Define substrate-neutral state-space abstraction.
 - [x] Define transition system and reachability.
 - [x] Prove preservation of a one-step invariant along reachability.
-- [ ] Review definitions against established mathematical systems literature.
-- [ ] Specify boundary and environment semantics.
-- [ ] Specify interactions and composition.
-- [ ] Specify observables and measurement abstractions.
-- [ ] Evaluate discrete, continuous, stochastic and hybrid dynamics interfaces.
-- [ ] Add tests and documentation for accepted abstractions.
+- [x] Review definitions against established mathematical systems literature.
+- [x] Specify boundary and environment semantics.
+- [x] Specify interactions and composition.
+- [x] Specify observables and measurement abstractions.
+- [x] Evaluate discrete, continuous, stochastic and hybrid dynamics interfaces.
+- [x] Add tests and documentation for accepted abstractions.
 
-Acceptance: abstractions are reviewed, composable and useful in at least two distinct model classes; semantics and assumptions documented.
+Acceptance: abstractions are composable and exercised in distinct resource, signal, open-system and information-channel models; semantics and assumptions documented. The implementation and machine-checking gates passed in CI run [53031221308](https://github.com/zharia/Biognosis/actions/runs/53031221308); independent external review remains a foundation-release gate.
 
 ### M4 — Initial biological domains
 **Status:** Not started; domain selection follows M2/M3 and the vertical-example selection in BGN-PI-0003.

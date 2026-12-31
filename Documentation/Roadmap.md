@@ -4,7 +4,7 @@
 
 The repository, scientific metadata, Lean package and initial upstream integration are established. BGN-PI-0003 now has an implemented compositional core covering system identity, boundaries, environments, two composition constructions, discrete/continuous/stochastic/hybrid interfaces, measurement, uncertainty, causality, dimension-indexed quantities, resource and information processes, and finite-horizon viability.
 
-The [mathematical coverage audit](Mathematical-Coverage-BGN-PI-0003.md) records exact semantics and remaining limits. The increment remains open pending final CI, complete proof/dependency audits, clean-checkout reproducibility and independent mathematical review.
+The [mathematical coverage audit](Mathematical-Coverage-BGN-PI-0003.md) records exact semantics and remaining limits. The implementation passed full CI on commit `6296721d1aaf19db45049cbd8b11a0d04fb38aea` ([run 53031221308](https://github.com/zharia/Biognosis/actions/runs/53031221308)), including a 5,445-target clean-checkout build, source/dependency checks and a 417-declaration axiom audit. The remaining foundation-release gate is external independent mathematical review.
 
 ## Programme sequence
 

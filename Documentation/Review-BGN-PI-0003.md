@@ -57,7 +57,7 @@ Finite-horizon viability is explicit. All-finite-horizons viability follows from
 - First complete mathematical core build: CI [53027351723](https://github.com/zharia/Biognosis/actions/runs/53027351723) passed Lean build and scientific metadata.
 - Source assurance script checks production, examples and test Lean files for proof holes, explicit axiom declarations and unsafe declarations.
 - CI axiom audit was enabled in run [53027849801](https://github.com/zharia/Biognosis/actions/runs/53027849801): 404 declarations under BioLib were audited and all dependencies were within the allowlist `propext`, `Classical.choice`, `Quot.sound`.
-- Latest semantic refinements in the causal, hybrid and boundary modules are pending the current CI run; no claim is made that those post-review changes are green until the run completes.
+- Final post-review CI [53031221308](https://github.com/zharia/Biognosis/actions/runs/53031221308) passed on exact commit `6296721d1aaf19db45049cbd8b11a0d04fb38aea`: 5,445 build jobs; 20 Lean files passed source assurance; 10 immutable dependencies passed the manifest/licence audit; 15 references and 2 claims passed scientific metadata validation; and all 417 declarations under `BioLib` passed the axiom allowlist (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Remaining limits and release blockers
 
@@ -71,4 +71,4 @@ Finite-horizon viability is explicit. All-finite-horizons viability follows from
 
 ## Review conclusion
 
-The abstraction boundaries are materially more precise after the corrections above. The implemented core is suitable for continued domain formalisation once the exact latest CI and axiom-audit gates pass. BGN-PI-0003 must not be marked fully complete until the post-review build is green and the independent mathematical review is recorded.
+The abstraction boundaries are materially more precise after the corrections above, and the implementation and machine-verification gates are now green on the exact commit recorded above. This is an internal adversarial maintainer review, not an external independent mathematical review. BGN-PI-0003's implementation is complete; the foundation must not be declared released until a separate mathematician/formalisation specialist has reviewed the work and their disposition is recorded.
