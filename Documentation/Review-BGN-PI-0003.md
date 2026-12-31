@@ -1,8 +1,8 @@
 # BGN-PI-0003 — Second-pass correctness review
 
-**Review date:** 2026-12-31  
-**Reviewed source:** current `main` implementation of BGN-PI-0003  
-**Review type:** adversarial maintainer review; not an external independent mathematical review  
+**Review date:** 2026-12-31
+**Reviewed source:** current `main` implementation of BGN-PI-0003
+**Review type:** adversarial maintainer review; not an external independent mathematical review
 **Purpose:** inspect semantic correctness, abstraction boundaries, theorem strength, test coverage and claims made by the documentation.
 
 ## Findings and dispositions
