@@ -35,9 +35,18 @@ example (S : DynamicalSystem) (safe : S.states.State → Prop)
 example (R : ResourceBalance Nat) :
     R.before + R.inflow = R.after + R.outflow := R.balanced
 
+example (E : EnergyBalance Nat) :
+    E.storedBefore + E.heatIn + E.workIn + E.materialEnergyIn =
+      E.storedAfter + E.heatOut + E.workOut + E.materialEnergyOut :=
+  E.firstLaw
+
 example (K : StochasticEvolution Bool) (x : Bool) :
     ∑' y, K.kernel x y = 1 :=
   StochasticEvolution.transition_mass_one K x
+
+example (C : StochasticInformationChannel Bool Bool) (x : Bool) :
+    ∑' y, C.transmit x y = 1 :=
+  StochasticInformationChannel.output_mass_one C x
 
 example (M : StructuralCausalModel Bool Bool)
     (target : Bool) (value : Bool) (assignment : Bool → Bool) :

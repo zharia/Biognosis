@@ -23,9 +23,10 @@ Establish a small, semantically precise, machine-checked and compositional mathe
 
 ### M1 — Identity, boundaries and environments
 - [x] Entity identity is an explicit equivalence relation, distinct from state equality.
-- [x] Non-geometric component boundary predicate.
+- [x] Static and state-dependent non-geometric component boundary predicates.
 - [x] Open system with internal/environment admissibility and exchange relation.
 - [x] Well-formedness condition and admissibility-preservation theorem.
+- [x] Explicit environmental support-for-maintenance predicate.
 
 ### M2 — Interaction and composition
 - [x] Synchronous independent product.
@@ -50,18 +51,20 @@ Establish a small, semantically precise, machine-checked and compositional mathe
 
 ### M5 — Physical and informational processes
 - [x] Additive resource-balance equation.
-- [x] Relational information channel with separate input/output types.
+- [x] First-law-style energy account with stored energy, heat, work and material-energy transfers.
+- [x] Relational and PMF-valued information channels with separate input/output types.
 - [x] Dimension-indexed physical magnitude type.
-- [ ] Unit conversion/metrology, energy/entropy, thermodynamic laws and reaction-network kinetics remain domain extensions; CRNT integration remains gated by BGN-PI-0002.
+- [ ] Unit conversion/metrology, entropy, full thermodynamic laws and reaction-network kinetics remain domain extensions; CRNT integration remains gated by BGN-PI-0002.
 
 ### M6 — Viability and persistence
 - [x] Finite-horizon viability predicate and safe self-loop theorem.
+- [x] All-finite-horizons persistence predicate with invariant and total-continuation theorem.
 - [x] Invariant safety along reachability.
-- [ ] Infinite-horizon viability and resource-constrained self-maintenance remain open; finite-horizon viability is not presented as a substitute.
+- [ ] Resource-constrained self-maintenance theorem and infinite-path existence under general branching assumptions remain open.
 
 ### M7 — Integration and release review
 - [x] Distinct open-resource and information-channel fixtures.
-- [x] Discrete, continuous and stochastic interface tests.
+- [x] Discrete, continuous, stochastic and hybrid interface tests.
 - [x] Proof-hole/axiom/unsafe-source audit added to CI.
 - [ ] Final post-change CI must pass on the exact head commit.
 - [ ] Independent mathematical review and disposition.
@@ -69,15 +72,15 @@ Establish a small, semantically precise, machine-checked and compositional mathe
 
 ## Semantics and exclusions
 
-Exact implemented semantics and limits are recorded in the [coverage audit](../../Documentation/Mathematical-Coverage-BGN-PI-0003.md). The increment does not claim a universal definition of life, a general simulator, empirical validation, continuous-state probability kernels, ODE theory, statistical causal discovery, unit conversion, thermodynamic closure or infinite-horizon persistence.
+Exact implemented semantics and limits are recorded in the [coverage audit](../../Documentation/Mathematical-Coverage-BGN-PI-0003.md). The increment does not claim a universal definition of life, a general simulator, empirical validation, continuous-state probability kernels, ODE theory, statistical causal discovery, unit conversion, entropy laws, non-Zeno guarantees or unqualified infinite-horizon persistence.
 
 ## Progress log
 
 ### 2026-12-31 — Baseline audit and implementation batches
 
 - Baseline CI passed at `546e0ed5c0d504769a97dcf2f4171409a5284935`.
-- Added identity/boundary/open-system semantics; independent and constrained composition; discrete, continuous, stochastic and hybrid interfaces; measurement, uncertainty, identifiability and causal models; dimension-indexed quantities; resource and information interfaces; and finite-horizon viability.
-- Added vertical examples, theorem tests, coverage/reuse audit, architecture and roadmap updates, and a static source assurance gate in CI.
+- Added identity/boundary/open-system semantics; independent and constrained composition; discrete, continuous, stochastic and hybrid interfaces; measurement, uncertainty, identifiability and causal models; dimension-indexed quantities; resource, energy and information interfaces; and bounded viability/persistence.
+- Added vertical examples, theorem tests, coverage/reuse audit, architecture and roadmap updates, and static source and theorem-axiom audit gates in CI.
 - First implementation CI exposed Lean syntax/import/proof issues; fixes were applied. Do not infer final verification until the latest run completes.
 
 ## Completion report

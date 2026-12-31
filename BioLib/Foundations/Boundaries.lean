@@ -3,12 +3,13 @@ import BioLib.Foundations.States
 /-!
 # System identity, boundaries, and environments
 
-Identity, state, and boundary are separate mathematical data. An open system
-exchanges state with an explicitly represented environment; no geometry or
-fixed component set is assumed.
+Identity, state, and boundary are separate mathematical data. Static and
+state-dependent boundaries are distinct interfaces. An open system exchanges
+state with an explicitly represented environment; no geometry or fixed
+component set is assumed.
 -/
 
-universe u
+universe u v
 
 namespace BioLib
 
@@ -20,6 +21,10 @@ structure SystemIdentity (Entity : Type u) where
 
 structure SystemBoundary (Component : Type u) where
   internal : Component → Prop
+
+/-- A boundary whose membership may vary with the system state. -/
+structure DynamicBoundary (State : Type u) (Component : Type v) where
+  internal : State → Component → Prop
 
 structure OpenSystem where
   internal : StateSpace

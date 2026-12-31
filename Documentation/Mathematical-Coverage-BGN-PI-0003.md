@@ -14,8 +14,8 @@ The pre-increment public library contained `StateSpace`, `DynamicalSystem`, refl
 |---|---|---|
 | State and admissibility | Existing `StateSpace` | No topology, finiteness or substrate implied |
 | Identity | `SystemIdentity` equivalence relation | Entity identity is not state equality |
-| Boundary | `SystemBoundary` predicate | No spatial geometry required |
-| Open systems | `OpenSystem` exchange relation and well-formedness | Conservation is not implicit |
+| Boundary | `SystemBoundary`, `DynamicBoundary` | Static and state-dependent membership; no spatial geometry required |
+| Open systems | `OpenSystem` exchange relation and well-formedness | Conservation is not implicit; `SupportsMaintenance` states an explicit continuation obligation |
 | Reachability/invariants | Existing relation closure and preservation theorem | Finite relational reachability |
 | Independent composition | Synchronous product | Both component transitions occur together |
 | Constrained composition | Joint compatibility predicate plus component transitions | Captures explicit coupling constraints; no implicit shared-resource semantics |
@@ -28,16 +28,17 @@ The pre-increment public library contained `StateSpace`, `DynamicalSystem`, refl
 | Identifiability | Injective parameter-to-observation map | Structural criterion only; no statistical estimation claim |
 | Causality | Structural equations, parent sets, parent-dependence and well-founded acyclicity; intervention operator | Assignment-level semantics; no empirical causal discovery |
 | Resource accounting | Additive balance equation | Units remain domain-specific |
-| Information | Relational input/output channel | No entropy, capacity or energy equivalence claimed |
+| Energy | First-law-style stored-energy/heat/work/material-energy account | Sign convention is explicit; no equilibrium or entropy law is assumed |
+| Information | Relational and PMF-valued input/output channels | No entropy, capacity or energy equivalence claimed |
 | Dimensions | Dimension-indexed real magnitude | Canonical-unit convention; explicit metrology conversion remains open |
-| Viability | Finite-horizon safe continuation | No unqualified infinite persistence claim |
+| Viability | Finite-horizon safe continuation and all-finite-horizons persistence predicate | Requires an explicit total-continuation assumption; not a universal life criterion |
 
 ## Vertical examples
 
 1. **Open resource reservoir:** internal and environmental quantities exchange under a stated total-balance relation. This exercises environment coupling and conservation as an explicit model law.
 2. **Information-bearing channel:** a Boolean identity channel preserves its symbol, without identifying information with physical energy.
 3. **Continuous and discrete fixtures:** a deterministic increment map and identity continuous flow exercise distinct time regimes.
-4. **Stochastic kernel test:** any Mathlib PMF-valued transition is shown to have total mass one by the upstream PMF theorem.
+4. **Stochastic kernel tests:** Mathlib PMF normalisation is reused for both state transitions and communication outputs.
 
 These are formal fixtures and API tests, not empirical validation.
 
@@ -47,16 +48,16 @@ Mathlib supplies general topology, sets, algebra and discrete probability. The s
 
 ## Proof and source audit
 
-The production source assurance script rejects `sorry`, `admit`, explicit axiom declarations and unsafe declarations. The Lean kernel build and test root remain authoritative for type correctness. The static script is not represented as a substitute for theorem-level axiom inspection.
+The CI source assurance script rejects `sorry`, `admit`, explicit axiom declarations and unsafe declarations in production, example and test Lean sources. The theorem axiom-audit module emits `#print axioms` results for the core public results. The Lean kernel build and test root remain authoritative for type correctness. The static scan is not represented as a substitute for theorem-level axiom inspection.
 
 ## Remaining limitations requiring review or further formalisation
 
 - General measurable Markov kernels over continuous state spaces.
 - Non-Zeno and time-divergence results for hybrid systems.
 - ODE/vector-field existence and uniqueness results.
-- Explicit unit systems, conversions, dimensional equations and thermodynamic laws.
+- Explicit unit systems, conversions, full dimensional equations, entropy and thermodynamic laws.
 - Causal graph identification from empirical data, counterfactual semantics and statistical assumptions.
-- Infinite-horizon viability and resource-constrained self-maintenance results.
+- Infinite-horizon viability under non-finitely branching relations and resource-constrained self-maintenance results.
 - Independent external mathematical review and release decision.
 
 The remaining items are stated as limits, not concealed behind broad module names. The foundation remains a mathematical library, not a simulator or universal definition of life.
