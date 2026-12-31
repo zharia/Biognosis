@@ -15,7 +15,7 @@ The pre-increment public library contained `StateSpace`, `DynamicalSystem`, refl
 | State and admissibility | Existing `StateSpace` | No topology, finiteness or substrate implied |
 | Identity | `SystemIdentity` equivalence relation | Entity identity is not state equality |
 | Boundary | `SystemBoundary`, `DynamicBoundary` | Static and state-dependent membership; no spatial geometry required |
-| Open systems | `OpenSystem` exchange relation and well-formedness | Conservation is not implicit; `SupportsMaintenance` states an explicit continuation obligation requiring an admissible successor and environment |
+| Open systems | `OpenSystem` exchange relation, nonempty admissible environment, well-formedness and maintenance-induced transition system | Conservation is not implicit; `SupportsMaintenance` requires an admissible successor state/environment and a safe successor; under safe-state admissibility it derives all-finite-horizon viability |
 | Reachability/invariants | Existing relation closure and preservation theorem | Finite relational reachability |
 | Independent composition | Synchronous product | Both component transitions occur together |
 | Constrained composition | Joint compatibility predicate plus component transitions | Captures explicit coupling constraints; no implicit shared-resource semantics |
@@ -86,3 +86,8 @@ The implementation received a separate adversarial review after the first green 
 - Open-system maintenance support now requires the successor internal state and successor environment to remain admissible, as well as satisfying the safe-state predicate.
 
 These refinements are included in the current source and are subject to the latest CI run. The full review record is [Review BGN-PI-0003](Review-BGN-PI-0003.md).
+
+
+## Open-system viability refinement
+
+The open-system interface now includes an explicit witness that at least one admissible environment state exists. Its maintenance contract induces an internal transition system by existentially abstracting over admissible current and successor environments. The preservation and totality lemmas establish a safe transition relation. Given the explicit premise that safe states are internally admissible, the library derives viability for every finite horizon. This is a conditional theorem: it does not infer safe-state admissibility from the maintenance contract, and it does not establish resource sufficiency or an empirical self-maintenance criterion.
