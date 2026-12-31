@@ -9,6 +9,8 @@
 
 Establish Biognosis as a rigorous scientific and mathematical monorepo, with BioLib as its primary Lean 4 library. Determine how existing Lean formalisation efforts in mathematical biology should inform the architecture, then develop a defensible path toward reusable mathematical foundations for living systems.
 
+**Current foundation-completion increment:** [BGN-PI-0003 — Mathematical Foundations and Compositional Core](BGN-PI-0003-mathematical-foundations-and-compositional-core.md) defines the work required to turn the initial scaffold into a reviewed, compositional and verified foundation. BGN-PI-0002 remains the upstream-reuse predecessor; its outstanding verification and migration decisions must be reconciled before dependencies are relied upon.
+
 ## Central question
 
 What mathematical abstractions and formal interfaces are required to describe living systems across different physical substrates, organisational scales and dynamical regimes, without presupposing terrestrial biological particulars?
@@ -61,7 +63,7 @@ Acceptance: metadata validates; stable IDs; pilot claims have adequate source an
 Acceptance: every candidate has technical assessment; no dependency without a recorded decision.
 
 ### M3 — General mathematical foundations
-**Status:** Initial transition-system core scaffolded.
+**Status:** Initial transition-system core scaffolded; completion work assigned to [BGN-PI-0003](BGN-PI-0003-mathematical-foundations-and-compositional-core.md).
 
 - [x] Define substrate-neutral state-space abstraction.
 - [x] Define transition system and reachability.
@@ -76,7 +78,7 @@ Acceptance: every candidate has technical assessment; no dependency without a re
 Acceptance: abstractions are reviewed, composable and useful in at least two distinct model classes; semantics and assumptions documented.
 
 ### M4 — Initial biological domains
-**Status:** Not started; domain selection follows M2/M3.
+**Status:** Not started; domain selection follows M2/M3 and the vertical-example selection in BGN-PI-0003.
 
 Candidates: chemical species and reaction networks; molecular information and sequence transformations; gene regulation; energy and thermodynamic constraints; persistence, viability and adaptation.
 
